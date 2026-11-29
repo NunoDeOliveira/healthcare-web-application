@@ -32,6 +32,21 @@ resource networkSecurityGroups_nsg_app_gw_name_resource 'Microsoft.Network/netwo
           destinationAddressPrefix: '*'
         }
       }
+      
+      {
+  	name: 'Allow-HTTPS-Inbound'
+  	properties: {
+    	  priority: 105
+    	  direction: 'Inbound'
+    	  access: 'Allow'
+    	  protocol: 'Tcp'
+    	  sourcePortRange: '*'
+    	  destinationPortRange: '443'
+    	  sourceAddressPrefix: 'Internet'
+    	  destinationAddressPrefix: '*'
+  	}
+      }
+      
     ]
   }
 }

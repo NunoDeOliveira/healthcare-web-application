@@ -1,13 +1,25 @@
+@description('Application Gateway name')
 param applicationGateways_app_gw_name string = 'app-gw'
 
-param virtualNetworks_medicore_vnet_externalid string = '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-medicore-net/providers/Microsoft.Network/virtualNetworks/medicore-vnet'
+@description('Existing virtual network resource ID')
+param virtualNetworks_medicore_vnet_externalid string = '/subscriptions/6de510f8-831e-4c02-9f58-a3b95d33fae1/resourceGroups/rg-medicore-net/providers/Microsoft.Network/virtualNetworks/medicore-vnet'
 
-param publicIPAddresses_ip_agw_medicore_externalid string = '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-medicore-net/providers/Microsoft.Network/publicIPAddresses/public-ip-agw'
+@description('Existing public IP resource ID')
+param publicIPAddresses_public_ip_agw_externalid string = '/subscriptions/6de510f8-831e-4c02-9f58-a3b95d33fae1/resourceGroups/rg-medicore-net/providers/Microsoft.Network/publicIPAddresses/public-ip-agw'
 
-param frontendFqdn string
-param backendFqdn string
+@description('Resource ID of the user-assigned managed identity')
+param managedIdentityId string
 
-var appGatewayId = resourceId('Microsoft.Network/applicationGateways', applicationGateways_app_gw_name)
+@description('Versionless Key Vault secret URI containing the TLS certificate')
+@secure()
+param certificateSecretId string
+
+// Application Gateway resource ID.
+// Using resourceId() avoids referencing the resource from its own declaration.
+var appGwId = resourceId(
+  'Microsoft.Network/applicationGateways',
+  applicationGateways_app_gw_name
+)
 
 resource applicationGateways_app_gw_name_resource 'Microsoft.Network/applicationGateways@2025-09-01' = {
   name: applicationGateways_app_gw_name
@@ -19,7 +31,16 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
     '3'
   ]
 
+  // Managed Identity for Key Vault certificate access
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${managedIdentityId}': {}
+    }
+  }
+
   properties: {
+
     sku: {
       name: 'Standard_v2'
       tier: 'Standard_v2'
@@ -29,16 +50,26 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
     gatewayIPConfigurations: [
       {
         name: 'appGatewayIpConfig'
-        id: '${appGatewayId}/gatewayIPConfigurations/appGatewayIpConfig'
+        id: '${appGwId}/gatewayIPConfigurations/appGatewayIpConfig'
         properties: {
           subnet: {
-            id: '${virtualNetworks_medicore_vnet_externalid}/subnets/app-gw-subnet'
+            id: '${virtualNetworks_medicore_vnet_externalid}/subnets/${applicationGateways_app_gw_name}-subnet'
           }
         }
       }
     ]
 
-    sslCertificates: []
+    // TLS certificate stored in Azure Key Vault
+    sslCertificates: [
+      {
+        name: 'cert-medicarecore'
+        id: '${appGwId}/sslCertificates/cert-medicarecore'
+        properties: {
+          keyVaultSecretId: certificateSecretId
+        }
+      }
+    ]
+
     trustedRootCertificates: []
     trustedClientCertificates: []
     sslProfiles: []
@@ -46,11 +77,11 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
     frontendIPConfigurations: [
       {
         name: 'appGwPublicFrontendIpIPv4'
-        id: '${appGatewayId}/frontendIPConfigurations/appGwPublicFrontendIpIPv4'
+        id: '${appGwId}/frontendIPConfigurations/appGwPublicFrontendIpIPv4'
         properties: {
           privateIPAllocationMethod: 'Dynamic'
           publicIPAddress: {
-            id: publicIPAddresses_ip_agw_medicore_externalid
+            id: publicIPAddresses_public_ip_agw_externalid
           }
         }
       }
@@ -58,8 +89,15 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     frontendPorts: [
       {
+        name: 'port_443'
+        id: '${appGwId}/frontendPorts/port_443'
+        properties: {
+          port: 443
+        }
+      }
+      {
         name: 'port_80'
-        id: '${appGatewayId}/frontendPorts/port_80'
+        id: '${appGwId}/frontendPorts/port_80'
         properties: {
           port: 80
         }
@@ -69,22 +107,22 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
     backendAddressPools: [
       {
         name: 'pool-frontend'
-        id: '${appGatewayId}/backendAddressPools/pool-frontend'
+        id: '${appGwId}/backendAddressPools/pool-frontend'
         properties: {
           backendAddresses: [
             {
-              fqdn: frontendFqdn
+              fqdn: 'medicore-frontend.azurewebsites.net'
             }
           ]
         }
       }
       {
         name: 'pool-backend'
-        id: '${appGatewayId}/backendAddressPools/pool-backend'
+        id: '${appGwId}/backendAddressPools/pool-backend'
         properties: {
           backendAddresses: [
             {
-              fqdn: backendFqdn
+              fqdn: 'medicore-backend.azurewebsites.net'
             }
           ]
         }
@@ -96,38 +134,30 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
     backendHttpSettingsCollection: [
       {
         name: 'settings-frontend'
-        id: '${appGatewayId}/backendHttpSettingsCollection/settings-frontend'
+        id: '${appGwId}/backendHttpSettingsCollection/settings-frontend'
         properties: {
           port: 443
           protocol: 'Https'
           cookieBasedAffinity: 'Disabled'
-          hostName: frontendFqdn
-          pickHostNameFromBackendAddress: false
+          pickHostNameFromBackendAddress: true
           dedicatedBackendConnection: false
           validateCertChainAndExpiry: true
           validateSNI: true
           requestTimeout: 20
-          probe: {
-            id: '${appGatewayId}/probes/probe-frontend'
-          }
         }
       }
       {
         name: 'settings-backend'
-        id: '${appGatewayId}/backendHttpSettingsCollection/settings-backend'
+        id: '${appGwId}/backendHttpSettingsCollection/settings-backend'
         properties: {
           port: 443
           protocol: 'Https'
           cookieBasedAffinity: 'Disabled'
-          hostName: backendFqdn
-          pickHostNameFromBackendAddress: false
+          pickHostNameFromBackendAddress: true
           dedicatedBackendConnection: false
           validateCertChainAndExpiry: true
           validateSNI: true
           requestTimeout: 20
-          probe: {
-            id: '${appGatewayId}/probes/probe-backend'
-          }
         }
       }
     ]
@@ -136,19 +166,37 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     httpListeners: [
       {
-        name: 'listener-http'
-        id: '${appGatewayId}/httpListeners/listener-http'
+        name: 'listener-https'
+        id: '${appGwId}/httpListeners/listener-https'
         properties: {
           frontendIPConfiguration: {
-            id: '${appGatewayId}/frontendIPConfigurations/appGwPublicFrontendIpIPv4'
+            id: '${appGwId}/frontendIPConfigurations/appGwPublicFrontendIpIPv4'
           }
           frontendPort: {
-            id: '${appGatewayId}/frontendPorts/port_80'
+            id: '${appGwId}/frontendPorts/port_443'
+          }
+          protocol: 'Https'
+          sslCertificate: {
+            id: '${appGwId}/sslCertificates/cert-medicarecore'
+          }
+          hostNames: []
+          requireServerNameIndication: false
+          customErrorConfigurations: []
+        }
+      }
+      {
+        name: 'listener-http'
+        id: '${appGwId}/httpListeners/listener-http'
+        properties: {
+          frontendIPConfiguration: {
+            id: '${appGwId}/frontendIPConfigurations/appGwPublicFrontendIpIPv4'
+          }
+          frontendPort: {
+            id: '${appGwId}/frontendPorts/port_80'
           }
           protocol: 'Http'
           hostNames: []
           requireServerNameIndication: false
-          customErrorConfigurations: []
         }
       }
     ]
@@ -157,28 +205,30 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     urlPathMaps: [
       {
-        name: 'rule-medicore'
-        id: '${appGatewayId}/urlPathMaps/rule-medicore'
+        name: 'map-medicarecore'
+        id: '${appGwId}/urlPathMaps/map-medicarecore'
         properties: {
           defaultBackendAddressPool: {
-            id: '${appGatewayId}/backendAddressPools/pool-frontend'
+            id: '${appGwId}/backendAddressPools/pool-frontend'
           }
           defaultBackendHttpSettings: {
-            id: '${appGatewayId}/backendHttpSettingsCollection/settings-frontend'
+            id: '${appGwId}/backendHttpSettingsCollection/settings-frontend'
           }
+
           pathRules: [
             {
-              name: 'path-api'
-              id: '${appGatewayId}/urlPathMaps/rule-medicore/pathRules/path-api'
+              name: 'route-api'
+              id: '${appGwId}/urlPathMaps/map-medicarecore/pathRules/route-api'
               properties: {
                 paths: [
+                  '/api'
                   '/api/*'
                 ]
                 backendAddressPool: {
-                  id: '${appGatewayId}/backendAddressPools/pool-backend'
+                  id: '${appGwId}/backendAddressPools/pool-backend'
                 }
                 backendHttpSettings: {
-                  id: '${appGatewayId}/backendHttpSettingsCollection/settings-backend'
+                  id: '${appGwId}/backendHttpSettingsCollection/settings-backend'
                 }
               }
             }
@@ -189,16 +239,30 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     requestRoutingRules: [
       {
-        name: 'rule-medicore'
-        id: '${appGatewayId}/requestRoutingRules/rule-medicore'
+        name: 'rule-medicarecore'
+        id: '${appGwId}/requestRoutingRules/rule-medicarecore'
         properties: {
           ruleType: 'PathBasedRouting'
           priority: 100
           httpListener: {
-            id: '${appGatewayId}/httpListeners/listener-http'
+            id: '${appGwId}/httpListeners/listener-https'
           }
           urlPathMap: {
-            id: '${appGatewayId}/urlPathMaps/rule-medicore'
+            id: '${appGwId}/urlPathMaps/map-medicarecore'
+          }
+        }
+      }
+      {
+        name: 'rule-http-redirect'
+        id: '${appGwId}/requestRoutingRules/rule-http-redirect'
+        properties: {
+          ruleType: 'Basic'
+          priority: 200
+          httpListener: {
+            id: '${appGwId}/httpListeners/listener-http'
+          }
+          redirectConfiguration: {
+            id: '${appGwId}/redirectConfigurations/redirect-https'
           }
         }
       }
@@ -206,51 +270,31 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     routingRules: []
 
-    probes: [
+    // Custom probes will be configured after App Services deployment.
+    probes: []
+
+    rewriteRuleSets: []
+
+    redirectConfigurations: [
       {
-        name: 'probe-frontend'
-        id: '${appGatewayId}/probes/probe-frontend'
+        name: 'redirect-https'
+        id: '${appGwId}/redirectConfigurations/redirect-https'
         properties: {
-          protocol: 'Https'
-          host: frontendFqdn
-          path: '/'
-          interval: 30
-          timeout: 30
-          unhealthyThreshold: 3
-          pickHostNameFromBackendHttpSettings: false
-          enableProbeProxyProtocolHeader: false
-          minServers: 0
-          match: {
-            statusCodes: [
-              '200-399'
-            ]
+          redirectType: 'Permanent'
+          targetListener: {
+            id: '${appGwId}/httpListeners/listener-https'
           }
-        }
-      }
-      {
-        name: 'probe-backend'
-        id: '${appGatewayId}/probes/probe-backend'
-        properties: {
-          protocol: 'Https'
-          host: backendFqdn
-          path: '/health'
-          interval: 30
-          timeout: 30
-          unhealthyThreshold: 3
-          pickHostNameFromBackendHttpSettings: false
-          enableProbeProxyProtocolHeader: false
-          minServers: 0
-          match: {
-            statusCodes: [
-              '200-399'
-            ]
-          }
+          includePath: true
+          includeQueryString: true
+          requestRoutingRules: [
+            {
+              id: '${appGwId}/requestRoutingRules/rule-http-redirect'
+            }
+          ]
         }
       }
     ]
 
-    rewriteRuleSets: []
-    redirectConfigurations: []
     privateLinkConfigurations: []
     entraJWTValidationConfigs: []
 

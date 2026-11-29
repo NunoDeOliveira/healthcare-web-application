@@ -25,3 +25,8 @@ node_modules/
 
 # Temporary files
 *.log
+
+# private file
+.secrets/
+*.pfx
+*.pem

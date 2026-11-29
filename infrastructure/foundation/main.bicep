@@ -43,7 +43,7 @@ param policyEffect string = 'Audit'
 // Management Groups
 //=================================================================
 
-module tenantDeployment './tenant.bicep' = if (deployManagementGroup) {
+module tenantDeployment './governance/tenant.bicep' = if (deployManagementGroup) {
   name: 'medicore-tenant'
   scope: tenant()
   params: {
@@ -55,7 +55,7 @@ module tenantDeployment './tenant.bicep' = if (deployManagementGroup) {
 // Microsoft Entra ID
 //=================================================================
 
-module identities './identities.bicep' = if (deployIdentities) {
+module identities './identity-access/identities.bicep' = if (deployIdentities) {
   name: 'medicore-identities'
 }
 
@@ -63,7 +63,7 @@ module identities './identities.bicep' = if (deployIdentities) {
 // Azure RBAC
 //=================================================================
 
-module rbac './rbac.bicep' = {
+module rbac './identity-access/rbac.bicep' = {
   name: 'medicore-rbac'
 }
 
@@ -71,7 +71,7 @@ module rbac './rbac.bicep' = {
 // Azure Policy
 //=================================================================
 
-module policies './policies.bicep' = {
+module policies './governance/policies.bicep' = {
   name: 'medicore-policies'
   params: {
     allowedLocations: allowedLocations
@@ -83,7 +83,7 @@ module policies './policies.bicep' = {
 // Cost Management
 //=================================================================
 
-module budgets './budgets.bicep' = {
+module budgets './governance/budgets.bicep' = {
   name: 'medicore-budgets'
   params: {
     contactEmails: contactEmails

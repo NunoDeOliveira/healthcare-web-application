@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "5496137520595471312"
+      "templateHash": "2151776553082848291"
     }
   },
   "parameters": {
@@ -13,14 +13,64 @@
       "type": "bool",
       "defaultValue": false,
       "metadata": {
-        "description": "Deploy management group"
+        "description": "Deploy Management Groups"
+      }
+    },
+    "deployIdentities": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Deploy Microsoft Entra security groups"
       }
     },
     "managementGroupName": {
       "type": "string",
       "defaultValue": "mg-medicore",
       "metadata": {
-        "description": "Management group name"
+        "description": "Management Group name"
+      }
+    },
+    "contactEmails": {
+      "type": "array",
+      "metadata": {
+        "description": "Budget notification email addresses"
+      }
+    },
+    "startDate": {
+      "type": "string",
+      "metadata": {
+        "description": "Budget start date"
+      }
+    },
+    "endDate": {
+      "type": "string",
+      "metadata": {
+        "description": "Budget end date"
+      }
+    },
+    "allowedLocations": {
+      "type": "array",
+      "defaultValue": [
+        "spaincentral",
+        "francecentral",
+        "polandcentral",
+        "italynorth",
+        "austriaeast"
+      ],
+      "metadata": {
+        "description": "Allowed Azure regions"
+      }
+    },
+    "policyEffect": {
+      "type": "string",
+      "defaultValue": "Audit",
+      "allowedValues": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ],
+      "metadata": {
+        "description": "Azure Policy effect"
       }
     }
   },
@@ -29,7 +79,7 @@
       "condition": "[parameters('deployManagementGroup')]",
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2025-04-01",
-      "name": "medicore-tenant-deployment",
+      "name": "medicore-tenant",
       "scope": "/",
       "location": "[deployment().location]",
       "properties": {
@@ -110,6 +160,400 @@
                       "type": "string",
                       "value": "[tenantResourceId('Microsoft.Management/managementGroups', parameters('managementGroupName'))]"
                     }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "[parameters('deployIdentities')]",
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "medicore-identities",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+          "languageVersion": "2.0",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "18138144161216544606"
+            }
+          },
+          "parameters": {
+            "groupNames": {
+              "type": "array",
+              "defaultValue": [
+                "grp-owners",
+                "grp-admins",
+                "grp-devs",
+                "grp-clinic"
+              ],
+              "metadata": {
+                "description": "Microsoft Entra security groups"
+              }
+            }
+          },
+          "imports": {
+            "MicrosoftGraph": {
+              "provider": "MicrosoftGraph",
+              "version": "1.0.0"
+            }
+          },
+          "resources": {
+            "groups": {
+              "copy": {
+                "name": "groups",
+                "count": "[length(parameters('groupNames'))]"
+              },
+              "import": "MicrosoftGraph",
+              "type": "Microsoft.Graph/groups@v1.0",
+              "properties": {
+                "uniqueName": "[format('medicore-{0}', parameters('groupNames')[copyIndex()])]",
+                "displayName": "[parameters('groupNames')[copyIndex()]]",
+                "mailEnabled": false,
+                "mailNickname": "[parameters('groupNames')[copyIndex()]]",
+                "securityEnabled": true
+              }
+            }
+          },
+          "outputs": {
+            "groupIds": {
+              "type": "array",
+              "copy": {
+                "count": "[length(parameters('groupNames'))]",
+                "input": {
+                  "name": "[parameters('groupNames')[copyIndex()]]",
+                  "id": "[reference(format('groups[{0}]', copyIndex())).id]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "medicore-rbac",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "14427737647871663394"
+            }
+          },
+          "parameters": {
+            "actions": {
+              "type": "array",
+              "defaultValue": [
+                "Microsoft.Resources/subscriptions/resourceGroups/read"
+              ],
+              "metadata": {
+                "description": "Array of actions for the roleDefinition"
+              }
+            },
+            "notActions": {
+              "type": "array",
+              "defaultValue": [],
+              "metadata": {
+                "description": "Array of notActions for the roleDefinition"
+              }
+            },
+            "roleName": {
+              "type": "string",
+              "defaultValue": "MediCore - Resource Group Reader",
+              "metadata": {
+                "description": "Name of the custom role"
+              }
+            },
+            "roleDescription": {
+              "type": "string",
+              "defaultValue": "Read-only access to Azure resource group information",
+              "metadata": {
+                "description": "Allows reading resource group information"
+              }
+            }
+          },
+          "variables": {
+            "roleDefName": "[guid(parameters('roleName'))]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Authorization/roleDefinitions",
+              "apiVersion": "2022-04-01",
+              "name": "[variables('roleDefName')]",
+              "properties": {
+                "roleName": "[parameters('roleName')]",
+                "description": "[parameters('roleDescription')]",
+                "type": "customRole",
+                "permissions": [
+                  {
+                    "actions": "[parameters('actions')]",
+                    "notActions": "[parameters('notActions')]"
+                  }
+                ],
+                "assignableScopes": [
+                  "[subscription().id]"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "medicore-policies",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "allowedLocations": {
+            "value": "[parameters('allowedLocations')]"
+          },
+          "policyEffect": {
+            "value": "[parameters('policyEffect')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "11633289555140905891"
+            }
+          },
+          "parameters": {
+            "allowedLocations": {
+              "type": "array",
+              "metadata": {
+                "description": "Allowed Azure regions"
+              }
+            },
+            "policyEffect": {
+              "type": "string",
+              "defaultValue": "Audit",
+              "allowedValues": [
+                "Audit",
+                "Deny",
+                "Disabled"
+              ],
+              "metadata": {
+                "description": "Policy effect"
+              }
+            },
+            "policyAssignmentName": {
+              "type": "string",
+              "defaultValue": "medicore-allowed-loc",
+              "metadata": {
+                "description": "Policy assignment name"
+              }
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Authorization/policyAssignments",
+              "apiVersion": "2023-04-01",
+              "name": "[parameters('policyAssignmentName')]",
+              "properties": {
+                "displayName": "MediCore - Allowed Locations",
+                "description": "Restrict Azure resources to approved regions",
+                "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c",
+                "parameters": {
+                  "listOfAllowedLocations": {
+                    "value": "[parameters('allowedLocations')]"
+                  },
+                  "effect": {
+                    "value": "[parameters('policyEffect')]"
+                  }
+                }
+              }
+            }
+          ],
+          "outputs": {
+            "policyAssignmentId": {
+              "type": "string",
+              "value": "[subscriptionResourceId('Microsoft.Authorization/policyAssignments', parameters('policyAssignmentName'))]"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "medicore-budgets",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "contactEmails": {
+            "value": "[parameters('contactEmails')]"
+          },
+          "startDate": {
+            "value": "[parameters('startDate')]"
+          },
+          "endDate": {
+            "value": "[parameters('endDate')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "499483059744128143"
+            }
+          },
+          "parameters": {
+            "budgetName": {
+              "type": "string",
+              "defaultValue": "budget-medicore-p01",
+              "metadata": {
+                "description": "Name of the Budget. It should be unique within a resource group."
+              }
+            },
+            "amount": {
+              "type": "int",
+              "defaultValue": 14,
+              "metadata": {
+                "description": "The total amount of cost or usage to track with the budget"
+              }
+            },
+            "timeGrain": {
+              "type": "string",
+              "defaultValue": "Monthly",
+              "allowedValues": [
+                "Monthly",
+                "Quarterly",
+                "Annually"
+              ],
+              "metadata": {
+                "description": "The time covered by a budget. Tracking of the amount will be reset based on the time grain."
+              }
+            },
+            "startDate": {
+              "type": "string",
+              "defaultValue": "2026-11-01",
+              "metadata": {
+                "description": "The start date must be first of the month in YYYY-MM-DD format. Future start date should not be more than three months. Past start date should be selected within the timegrain preiod."
+              }
+            },
+            "endDate": {
+              "type": "string",
+              "defaultValue": "2027-11-01",
+              "metadata": {
+                "description": "The end date for the budget in YYYY-MM-DD format. If not provided, we default this to 10 years from the start date."
+              }
+            },
+            "firstThreshold": {
+              "type": "int",
+              "defaultValue": 50,
+              "metadata": {
+                "description": "Threshold value associated with a notification. Notification is sent when the cost exceeded the threshold. It is always percent and has to be between 0.01 and 1000."
+              }
+            },
+            "secondThreshold": {
+              "type": "int",
+              "defaultValue": 80,
+              "metadata": {
+                "description": "Threshold value associated with a notification. Notification is sent when the cost exceeded the threshold. It is always percent and has to be between 0.01 and 1000."
+              }
+            },
+            "thirdThreshold": {
+              "type": "int",
+              "defaultValue": 100,
+              "metadata": {
+                "description": "Threshold value associated with a notification. Notification is sent when the cost exceeded the threshold. It is always percent and has to be between 0.01 and 1000."
+              }
+            },
+            "contactEmails": {
+              "type": "array",
+              "metadata": {
+                "description": "The list of email addresses to send the budget notification to when the threshold is exceeded."
+              }
+            },
+            "resourceGroupFilterValues": {
+              "type": "array",
+              "defaultValue": [
+                "rg-medicore-app",
+                "rg-medicore-net",
+                "rg-medicore-monitor"
+              ],
+              "metadata": {
+                "description": "The set of values for the resource group filter."
+              }
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Consumption/budgets",
+              "apiVersion": "2021-10-01",
+              "name": "[parameters('budgetName')]",
+              "properties": {
+                "timePeriod": {
+                  "startDate": "[parameters('startDate')]",
+                  "endDate": "[parameters('endDate')]"
+                },
+                "timeGrain": "[parameters('timeGrain')]",
+                "amount": "[parameters('amount')]",
+                "category": "Cost",
+                "notifications": {
+                  "NotificationForExceededBudget1": {
+                    "enabled": true,
+                    "operator": "GreaterThanOrEqualTo",
+                    "threshold": "[parameters('firstThreshold')]",
+                    "contactEmails": "[parameters('contactEmails')]"
+                  },
+                  "NotificationForExceededBudget2": {
+                    "enabled": true,
+                    "operator": "GreaterThanOrEqualTo",
+                    "threshold": "[parameters('secondThreshold')]",
+                    "contactEmails": "[parameters('contactEmails')]"
+                  },
+                  "NotificationForExceededBudget3": {
+                    "enabled": true,
+                    "operator": "GreaterThanOrEqualTo",
+                    "threshold": "[parameters('thirdThreshold')]",
+                    "contactEmails": "[parameters('contactEmails')]"
+                  }
+                },
+                "filter": {
+                  "dimensions": {
+                    "name": "ResourceGroupName",
+                    "operator": "In",
+                    "values": "[parameters('resourceGroupFilterValues')]"
                   }
                 }
               }

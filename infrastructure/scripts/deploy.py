@@ -39,7 +39,7 @@ def az(command, missing_ok=False):
     if result.returncode != 0:
         if missing_ok and any(
             code in result.stderr
-            for code in ('DeploymentNotFound', 'ResourceNotFound')
+            for code in ('DeploymentNotFound', 'ResourceNotFound', 'ResourceGroupNotFound')
         ):
             return None
 
@@ -48,9 +48,9 @@ def az(command, missing_ok=False):
     return json.loads(result.stdout) if result.stdout.strip() else {}
 
 
-#####################################################################
+############################################################
 # Read the current deployment status
-#####################################################################
+##############################################################
 
 def deployment(subscription, kind):
     if kind == 'sub':
@@ -78,9 +78,9 @@ def state(item):
     return item['properties']['provisioningState']
 
 
-#####################################################################
+################################################################################
 # Read Failed events for one deployment correlation ID
-#####################################################################
+###############################################################################
 
 def failures(subscription, correlation_id, kind):
     command = f"""
@@ -131,9 +131,9 @@ def error_details(event):
     return http_code, str(raw_message)
 
 
-#####################################################################
+###############################################################################
 # Cancel active deployments and verify the cancellation
-#####################################################################
+################################################################################
 
 def cancel(subscription):
     child = deployment(subscription, 'group')
@@ -168,9 +168,9 @@ def cancel(subscription):
     print('WARNING: cancellation requested but not yet confirmed.', flush=True)
 
 
-#####################################################################
+#############################################################################################
 # Monitor current deployments until Azure reports a final status
-#####################################################################
+#############################################################################################
 
 def monitor(subscription, started_new=False):
     printed = set()
@@ -253,9 +253,9 @@ def monitor(subscription, started_new=False):
         time.sleep(POLL_SECONDS)
 
 
-#####################################################################
+##########################################################################################################
 # Validate subscription and preview the deployment
-#####################################################################
+##########################################################################################################
 
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -298,9 +298,9 @@ def run():
         print('Deployment cancelled by user.', flush=True)
         return 0
 
-    #####################################################################
+    ###################################################################################
     # Resume an active deployment or start a new one
-    #####################################################################
+    ####################################################################################
 
     parent = deployment(subscription, 'sub')
     child = deployment(subscription, 'group')
@@ -325,9 +325,9 @@ def run():
     return monitor(subscription, started_new)
 
 
-#####################################################################
+#################################################################################################
 # Error handling
-#####################################################################
+#################################################################################################
 
 if __name__ == '__main__':
     try:

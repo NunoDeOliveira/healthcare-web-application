@@ -6,6 +6,7 @@ param resourceGroupLocation string = 'spaincentral'
 param rgAppName string = 'rg-medicore-app'
 param rgNetworkName string = 'rg-medicore-net'
 param rgMonitorName string = 'rg-medicore-monitor'
+param rgSecurityName string = 'rg-medicore-sec'
 
 // Sql parameter
 @description('Enable Azure SQL deployment')
@@ -14,6 +15,13 @@ param deploySql bool = true
 @secure()
 @description('Azure SQL administrator password')
 param sqlAdminPassword string = ''
+
+@description('Resource ID of the Application Gateway managed identity')
+param managedIdentityId string
+
+@secure()
+@description('Key Vault secret URI for the TLS certificate')
+param certificateSecretId string
 
 // Tags parameters
 param tagResourceGroup object = {
@@ -42,6 +50,12 @@ resource rgNetwork 'Microsoft.Resources/resourceGroups@2025-04-01' = {
 
 resource rgMonitor 'Microsoft.Resources/resourceGroups@2025-04-01' = {
   name: rgMonitorName
+  location: resourceGroupLocation
+  tags: tagResourceGroup
+}
+
+resource rgSecurity 'Microsoft.Resources/resourceGroups@2025-04-01' = {
+  name: rgSecurityName
   location: resourceGroupLocation
   tags: tagResourceGroup
 }
@@ -123,6 +137,66 @@ module publicIpAgw './networking/public-ip-agw.bicep' = {
 }
 
 
+/////////////////////////////////////////////////
+//=======================================//
+// Application - App Services F1
+//=======================================//
+
+// Resource group created previously
+resource rgAppF1 'Microsoft.Resources/resourceGroups@2025-04-01' existing = {
+  name: 'rg-medicarecore-app'
+}
+
+// Existing Linux F1 App Service Plan
+resource planF1 'Microsoft.Web/serverfarms@2024-11-01' existing = {
+  name: 'ASP-rgmedicarecoreapp-91fa'
+  scope: rgAppF1
+}
+
+// Frontend F1
+module frontendF1 './application2/frontend-f1.bicep' = {
+  name: 'deploy-medicore-frontend-f1'
+  scope: rgAppF1
+
+  params: {
+    appName: 'medicore-frontend'
+    location: resourceGroupLocation
+    appServicePlanId: planF1.id
+  }
+}
+
+// Backend F1
+module backendF1 './application2/backend-f1.bicep' = {
+  name: 'deploy-medicore-backend-f1'
+  scope: rgAppF1
+
+  params: {
+    appName: 'medicore-backend'
+    location: resourceGroupLocation
+    appServicePlanId: planF1.id
+  }
+}
+////////////////////////////////////////////////////
+
+
+
+/*
+//=======================================//
+// Security - Azure Key Vault
+//=======================================//
+
+module keyVault '../foundation/security/key-vault.bicep' = {
+  name: 'deploy-medicore-key-vault'
+  scope: rgSecurity
+
+  params: {
+    keyVaultName: 'kv-medicarecore'
+    location: resourceGroupLocation
+  }
+}
+*/
+
+/*
 //=======================================//
 // Application - App Service Plan
 //=======================================//
@@ -162,7 +236,8 @@ module backend './application/app-service-backend.bicep' = {
     appServicePlan
     vnet
   ]
-}
+} 
+*/
 
 //=======================================//
 // Application - Azure SQL Database
@@ -214,6 +289,26 @@ module peDb './networking/pe-db.bicep' = if (deploySql) {
   ]
 }
 
+module peKv './networking/pe-kv.bicep' = {
+  name: 'deploy-pe-kv'
+  scope: rgNetwork
+
+  params: {
+    privateEndpointName: 'pe-kv'
+    location: resourceGroupLocation
+    keyVaultName: 'kv-medicarecore'
+    keyVaultResourceGroup: rgSecurity.name
+    vnetName: 'medicore-vnet'
+    subnetName: 'pe-subnet'
+    privateDnsZoneName: 'privatelink.vaultcore.azure.net'
+  }
+
+  dependsOn: [
+    vnet
+    keyVault
+  ]
+}
+
 
 //=======================================//
 // Networking - Application Gateway
@@ -222,17 +317,20 @@ module peDb './networking/pe-db.bicep' = if (deploySql) {
 module applicationGateway './networking/app-gw.bicep' = {
   name: 'deploy-application-gateway'
   scope: rgNetwork
-  
+
   params: {
-    frontendFqdn: frontend.outputs.fqdn
-    backendFqdn: backend.outputs.fqdn
+    managedIdentityId: managedIdentityId
+    certificateSecretId: certificateSecretId
   }
 
   dependsOn: [
     vnet
     publicIpAgw
-    peFrontend
-    peBackend
+    //peFrontend
+    //peBackend
+    frontendF1
+    backendF1
+    peKv
   ]
 }
 

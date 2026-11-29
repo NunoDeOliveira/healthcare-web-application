@@ -1,6 +1,6 @@
 # Azure Healthcare Web Application
 
-
+Application Gateway · App Service · Private Endpoints · Private DNS · TLS end-to-end ·  Monitoring · Network traffic analysis
 
 
 ## 1. Project Context
@@ -117,6 +117,15 @@ https://learn.microsoft.com/en-us/plans/50nrtozg28d354
 - Microsoft. Basic web application. Architecture Center<br>
 https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app
 
+- Microsoft. Architecture best practices for Azure Application Gateway v2.<br>
+https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-application-gateway
+
+- Microsoft. Tutorial: Configure an Application Gateway with TLS termination using the Azure portal.<br>
+https://learn.microsoft.com/en-us/azure/application-gateway/create-ssl-portal
+
+- Microsoft. Overview of TLS termination and end to end TLS with Application Gateway.<br>
+https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+
 - Microsoft. Baseline highly available zone-redundant web application. Architecture Center<br>
 https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
 
@@ -131,6 +140,9 @@ https://github.com/Azure/azure-quickstart-templates
 
 - Microsoft. Bicep documentation.<br>
 https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install
+
+- Microsoft. What is Azure Application Gateway integration with Azure App Service?<br>
+https://learn.microsoft.com/en-us/azure/app-service/overview-app-gateway-integration
 
 - Microsoft. Delete Azure resources at scale using a script. Azure CLI<br>
 https://learn.microsoft.com/en-us/cli/azure/get-started-tutorial-4-delete-resources?view=azure-cli-latest&tabs=bash
