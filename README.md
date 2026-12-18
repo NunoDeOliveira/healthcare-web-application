@@ -1,6 +1,6 @@
 # Azure Healthcare Web Application
 
-Application Gateway · App Service · Private Endpoints · Private DNS · TLS end-to-end ·  Monitoring · Network traffic analysis
+Application Gateway · App Service · Private Endpoints · Private DNS · TLS end-to-end · Monitoring · Network traffic analysis
 
 
 ## 1. Project Context
@@ -12,35 +12,40 @@ Booking an appointment involves multiple network connections, protocols, and ser
 
 ## 2. Project Objectives
 
-1. Deploy and manage the resources needed to host a web application and its database.
-2. Configure and validate DNS and network connectivity, manage TLS certificates, implement network segmentation, and control access.
-3. Analyze an end-to-end transaction by capturing network traffic with Wireshark and examining the protocols involved in the communication.
-4. Implement logs, metrics, traces, and alerts, and reproduce incidents to investigate their causes.
-5. Automate application updates using CI/CD pipelines. Export Azure configurations to Bicep templates to deploy and remove infrastructure automatically, reducing costs.
-6. Simulate high-demand periods through load testing, monitor response times and resource usage, and identify potential bottlenecks.
+- Design an infrastructure that allows logs, metrics and traces to be correlated to diagnose end-to-end incidents.
+- Detect, diagnose and resolve connectivity, security and availability incidents, verifying service recovery.
+- Implement identity, access and governance controls based on the principle of least privilege to protect the confidentiality, integrity and availability of resources and data.
 
 
-## 3. Architecture of MediCore Health
+## 3. Design Requirements
+
+- **Hosting:** Azure App Service for the frontend and backend, and Azure SQL Database for data storage.
+- **Networking:** Application Gateway, Virtual Network, network segmentation, Private Endpoints, Private DNS and end-to-end TLS encryption.
+- **Observability:** Azure Monitor, Application Insights, OpenTelemetry and Log Analytics for centralised monitoring and alerting.
+- **Security and Governance:** Microsoft Entra ID, RBAC, Managed Identities, Azure Policy, Resource Locks, WAF and administrative auditing.
+
+> **Note:** The infrastructure will be managed using the Azure portal and Azure CLI.
+> Azure configurations will be exported to Bicep templates, allowing resources to be deployed when needed and removed when not in use to reduce costs.
+> Application updates will be deployed using CI/CD pipelines.
+
+
+## 4. Architecture of MediCore Health
 
 ![MediCore Health - Azure Architecture](./docs/medicore-web.png)
 
-> Design of architecture of MediCore Health in Microsoft Azure
+> MediCore Health architecture on Microsoft Azure.
 
 The architecture uses a Virtual Network (VNet) with four separate subnets:
 
 - **appgw-subnet:** Hosts Application Gateway and Web Application Firewall (WAF).
 - **app-int-subnet:** Enables outbound connections from App Service to private resources.
-- **pe-subnet:** Provides private access to App Services, Azure SQL Database, and Key Vault through Private Endpoints.
+- **pe-subnet:** Provides private access to App Services, Azure SQL Database and Key Vault through Private Endpoints.
 - **diag-subnet:** Hosts a Linux VM for network traffic analysis and troubleshooting.
 
-
-## 4. MediCore Health structure
-
-![MediCore Health structure](./screenshots/structure-of-project.png)
+This architecture is adapted from Microsoft's [Baseline highly available zone-redundant web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
 
 
-
-## 5. Security & End-to-End Communication Analysis
+## 5. End-to-End Communication Analysis
 
 Validate network connectivity and security controls while analyzing an appointment booking transaction from the client to the database.
 
@@ -106,48 +111,48 @@ python destroy.py
 
 ## 9. References
 
-- Dignitae. AZ-104T00-A Microsoft Knowledge and Skills with Challenge Labs. Training material<br>
+- [1] Dignitae. AZ-104T00-A Microsoft Knowledge and Skills with Challenge Labs. Training material<br>
 
-- Microsoft. Course AZ-104T00-A: Microsoft Azure Administrator. Microsoft Learn<br>
+- [2] Microsoft. Course AZ-104T00-A: Microsoft Azure Administrator. Microsoft Learn<br>
 https://learn.microsoft.com/en-us/training/courses/az-104t00
 
-- Microsoft. Training for Administrators. Microsoft Learn<br> 
+- [3] Microsoft. Training for Administrators. Microsoft Learn<br> 
 https://learn.microsoft.com/en-us/plans/50nrtozg28d354
 
-- Microsoft. Basic web application. Architecture Center<br>
+- [4] Microsoft. Basic web application. Architecture Center<br>
 https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app
 
-- Microsoft. Architecture best practices for Azure Application Gateway v2.<br>
+- [5] Microsoft. Architecture best practices for Azure Application Gateway v2.<br>
 https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-application-gateway
 
-- Microsoft. Tutorial: Configure an Application Gateway with TLS termination using the Azure portal.<br>
+- [6] Microsoft. Tutorial: Configure an Application Gateway with TLS termination using the Azure portal.<br>
 https://learn.microsoft.com/en-us/azure/application-gateway/create-ssl-portal
 
-- Microsoft. Overview of TLS termination and end to end TLS with Application Gateway.<br>
+- [7] Microsoft. Overview of TLS termination and end to end TLS with Application Gateway.<br>
 https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
 
-- Microsoft. Baseline highly available zone-redundant web application. Architecture Center<br>
+- [8] Microsoft. Baseline highly available zone-redundant web application. Architecture Center<br>
 https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
 
-- Microsoft. Configuración de una aplicación de App Service Microsoft Learn<br>
+- [9] Microsoft. Configuración de una aplicación de App Service Microsoft Learn<br>
 https://learn.microsoft.com/en-us/azure/app-service/configure-common
 
-- Microsoft. Secure your Azure App Service deployment Microsoft Learn<br>
+- [10] Microsoft. Secure your Azure App Service deployment Microsoft Learn<br>
 https://learn.microsoft.com/en-us/azure/app-service/overview-security
 
-- GitHub. azure-quickstart-templates<br>
+- [11] GitHub. azure-quickstart-templates<br>
 https://github.com/Azure/azure-quickstart-templates
 
-- Microsoft. Bicep documentation.<br>
+- [12] Microsoft. Bicep documentation.<br>
 https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install
 
-- Microsoft. What is Azure Application Gateway integration with Azure App Service?<br>
+- [13] Microsoft. What is Azure Application Gateway integration with Azure App Service?<br>
 https://learn.microsoft.com/en-us/azure/app-service/overview-app-gateway-integration
 
-- Microsoft. Delete Azure resources at scale using a script. Azure CLI<br>
+- [14] Microsoft. Delete Azure resources at scale using a script. Azure CLI<br>
 https://learn.microsoft.com/en-us/cli/azure/get-started-tutorial-4-delete-resources?view=azure-cli-latest&tabs=bash
 
-- venv — Creation of virtual environments:<br>
+- [15] venv — Creation of virtual environments:<br>
 https://docs.python.org/3/library/venv.html
 
 
