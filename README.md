@@ -2,34 +2,39 @@
 
 Application Gateway · App Service · Private Endpoints · Private DNS · TLS end-to-end · Monitoring · Network traffic analysis
 
+## 1. Project Overview
 
-## 1. Project Context
+
+### 1.1 Project Context
 
 MediCore Health is a private clinic with a web portal hosted on a local server, where patients can explore medical specialties and book appointments. To simplify updates, scale resources based on demand, and improve service monitoring, the clinic has decided to move its infrastructure to Microsoft Azure.
 
 Booking an appointment involves multiple network connections, protocols, and services. Connectivity issues, security problems, or database access failures can interrupt this process. The IT team needs to analyze end-to-end communications, identify the root cause of incidents, and verify that the issues have been resolved.
 
 
-## 2. Project Objectives
 
-- Design an infrastructure that allows logs, metrics and traces to be correlated to diagnose end-to-end incidents.
-- Detect, diagnose and resolve connectivity, security and availability incidents, verifying service recovery.
+### 1.2 Project Objectives
+
+- Design an infrastructure that enables end-to-end incident diagnosis by correlating logs, metrics and traces.
+- Detect and resolve connectivity, security and availability incidents, verifying service recovery.
 - Implement identity, access and governance controls based on the principle of least privilege to protect the confidentiality, integrity and availability of resources and data.
 
 
-## 3. Design Requirements
+
+### 1.3 Design Requirements
 
 - **Hosting:** Azure App Service for the frontend and backend, and Azure SQL Database for data storage.
-- **Networking:** Application Gateway, Virtual Network, network segmentation, Private Endpoints, Private DNS and end-to-end TLS encryption.
-- **Observability:** Azure Monitor, Application Insights, OpenTelemetry and Log Analytics for centralised monitoring and alerting.
-- **Security and Governance:** Microsoft Entra ID, RBAC, Managed Identities, Azure Policy, Resource Locks, WAF and administrative auditing.
+- **Networking:** Provide DNS resolution, private connectivity, network segmentation and TLS encryption to protect communications and limit public exposure.
+- **Observability:** Centralise logs, metrics and distributed traces using Azure Monitor, Application Insights, OpenTelemetry and Log Analytics to support incident detection and diagnosis.
+- **Security and Governance:** Control access and administrative operations using Microsoft Entra ID, RBAC, Managed Identities, Azure Policy and Resource Locks.
 
 > **Note:** The infrastructure will be managed using the Azure portal and Azure CLI.
 > Azure configurations will be exported to Bicep templates, allowing resources to be deployed when needed and removed when not in use to reduce costs.
 > Application updates will be deployed using CI/CD pipelines.
 
 
-## 4. Architecture of MediCore Health
+
+## 2. Architecture of MediCore Health
 
 ![MediCore Health - Azure Architecture](./docs/medicore-web.png)
 
@@ -42,51 +47,38 @@ The architecture uses a Virtual Network (VNet) with four separate subnets:
 - **pe-subnet:** Provides private access to App Services, Azure SQL Database and Key Vault through Private Endpoints.
 - **diag-subnet:** Hosts a Linux VM for network traffic analysis and troubleshooting.
 
-This architecture is adapted from Microsoft's [Baseline highly available zone-redundant web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
+This architecture is adapted from Microsoft's [Baseline web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
 
 
-## 5. End-to-End Communication Analysis
 
-Validate network connectivity and security controls while analyzing an appointment booking transaction from the client to the database.
+## 3. Experimental Validation
+
+### 3.1. Functional & End-to-End Communication Testing
+
+Perform a test appointment booking and analyse the protocols and communications involved (DNS, HTTPS,), from the client to the database. Use network diagnostic tools, packet captures and application telemetry to verify and explain how the web application operates.
 
 - Validate network connectivity and security controls while analyzing an appointment booking transaction from the client to the database.
 - Verify DNS resolution, TCP connections, TLS encryption, and HTTP communication.
 - Validate network segmentation, NSG rules, and private connectivity.
-- Test authorized and unauthorized access to protected resources.
-- Verify RBAC permissions, managed identities, and secure access to secrets.
 - Capture network traffic with Wireshark and correlate it with application logs and traces.
 - Reconstruct an end-to-end appointment booking transaction and identify communication dependencies.
 
-Expected results: 
+
+### 3.2. Fault Injection & Troubleshooting
+
+Inject controlled faults using Azure Chaos Studio or custom scripts. Investigate alerts, identify root causes, apply corrective actions and measure diagnosis and recovery times.
 
 
-## 6. Automated Deployment & Application Updates
+### 3.3. Governance Testing & Data protection
 
-Automate infrastructure provisioning and application deployments using Bicep, Python scripts, and GitHub Actions.
+Apply additional security and governance controls and repeat selected fault injection scenarios. Compare the results before and after applying these controls to evaluate their effectiveness in preventing unauthorised operations and limiting service disruption.
 
-- Provision and configure Azure resources using Infrastructure as Code (IaC).
-- Build, test, and deploy application updates through CI/CD pipelines.
-- Deploy a new application version using deployment slots.
-- Validate the update and perform a rollback if necessary.
-
-**Expected results:** Verify that infrastructure deployments are reproducible and application updates do not interrupt the service.
+- Test authorized and unauthorized access to protected resources.
+- Verify RBAC permissions, managed identities, and secure access to secrets.
 
 
-## 7. Performance & Availability Testing
 
-Evaluate application performance, scalability, and service availability under controlled workloads and failure scenarios.
-
-- Simulate concurrent appointment bookings.
-- Measure p95 response times, error rates, throughput, and resource utilization.
-- Analyze application and database response times to identify bottlenecks.
-- Evaluate infrastructure scaling and compare performance results.
-- Verify service availability and recovery from controlled interruptions.
-- Validate database restoration and data integrity.
-
-**Expected results:** Verify whether the application meets predefined performance thresholds and demonstrate its ability to recover from service interruptions.
-
-
-## 8. Infrastructure Deployment 
+## 4. Infrastructure Deployment 
 
 ### Prerequisites
 
@@ -109,7 +101,7 @@ python destroy.py
 ```
 
 
-## 9. References
+## 5. References
 
 - [1] Dignitae. AZ-104T00-A Microsoft Knowledge and Skills with Challenge Labs. Training material<br>
 
