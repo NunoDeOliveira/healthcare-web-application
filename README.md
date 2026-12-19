@@ -32,6 +32,7 @@ Booking an appointment involves multiple network connections, protocols, and ser
 > Azure configurations will be exported to Bicep templates, allowing resources to be deployed when needed and removed when not in use to reduce costs.
 > Application updates will be deployed using CI/CD pipelines.
 
+---
 
 
 ## 2. Architecture of MediCore Health
@@ -49,6 +50,7 @@ The architecture uses a Virtual Network (VNet) with four separate subnets:
 
 This architecture is adapted from Microsoft's [Baseline web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
 
+---
 
 
 ## 3. Experimental Validation
@@ -76,6 +78,7 @@ Apply additional security and governance controls and repeat selected fault inje
 - Test authorized and unauthorized access to protected resources.
 - Verify RBAC permissions, managed identities, and secure access to secrets.
 
+---
 
 
 ## 4. Infrastructure Deployment 
