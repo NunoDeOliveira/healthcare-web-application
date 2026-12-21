@@ -68,7 +68,7 @@ Perform a test appointment booking and analyse the protocols and communications 
 
 ### 3.2. Fault Injection & Troubleshooting
 
-Inject controlled faults using Azure Chaos Studio or custom scripts. Investigate alerts, identify root causes, apply corrective actions and measure diagnosis and recovery times.
+Inject controlled faults using Chaosd and Chaos Toolkit and load tests with K6. Investigate alerts, identify root causes, apply corrective actions and measure diagnosis and recovery times.
 
 
 ### 3.3. Governance Testing & Data protection
