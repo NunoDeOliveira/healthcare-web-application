@@ -37,25 +37,29 @@
 
 **Azure CLI**
 
-**Purpose:** Call the Azure REST API from Azure CLI.
+**Azure CLI — Send an Azure REST API request using the Azure CLI**
 
-```bash
+```shell
 az rest
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List Azure VMs in a table.
+---
 
-```bash
+**Azure CLI — List Azure VMs in a table**
+
+```shell
 az vm list -o table
 ```
 
 **Parameters:** `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** List running VMs with their names and resource groups.
+---
 
-```bash
+**Azure CLI — List running VMs with their names and resource groups**
+
+```shell
 az vm list -d --query "[?powerState=='VM running'].{Name:name, RG:resourceGroup}" -o table
 ```
 
@@ -65,9 +69,11 @@ az vm list -d --query "[?powerState=='VM running'].{Name:name, RG:resourceGroup}
 - `--query` — Select running VMs and return their names and resource groups.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** List the names of VMs in West Europe.
+---
 
-```bash
+**Azure CLI — List the names of VMs in West Europe**
+
+```shell
 az vm list --query "[?location=='westeurope'].name" -o tsv
 ```
 
@@ -76,17 +82,21 @@ az vm list --query "[?location=='westeurope'].name" -o tsv
 - `--query` — Select VMs in West Europe and return their names.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Create an Azure virtual machine.
+---
 
-```bash
+**Azure CLI — Create a VM without waiting for the operation to finish**
+
+```shell
 az vm create ... --no-wait
 ```
 
 **Parameters:** `--no-wait` — Return before the long-running Azure operation finishes.
 
-**Purpose:** Show the general structure of an Azure CLI command.
+---
 
-```bash
+**Azure CLI — Show the general structure of an Azure CLI command**
+
+```shell
 az <grupo> <subgrupo> <verbo> --opciones
 ```
 
@@ -95,19 +105,23 @@ az <grupo> <subgrupo> <verbo> --opciones
 - `--opciones` — Placeholder for options in the original syntax example.
 - `<grupo> <subgrupo> <verbo>` — Placeholders for the command group, subgroup and action.
 
+---
+
 **PowerShell**
 
-**Purpose:** Send an authenticated REST request to Azure Resource Manager.
+**PowerShell — Send an authenticated REST request to Azure Resource Manager**
 
-```powershell
+```pwsh
 Invoke-AzRestMethod
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List running VMs and show their names and resource groups.
+---
 
-```powershell
+**PowerShell — List running VMs and show their names and resource groups**
+
+```pwsh
 Get-AzVM -Status | Where-Object { $_.PowerState -eq "VM running" } | Select-Object Name, ResourceGroupName
 ```
 
@@ -117,9 +131,11 @@ Get-AzVM -Status | Where-Object { $_.PowerState -eq "VM running" } | Select-Obje
 - `-eq` — PowerShell equality operator used to compare two values.
 - `PowerShell pipeline` — Filter running VMs and select their names and resource groups.
 
-**Purpose:** Stop the VMs in West Europe using background PowerShell jobs.
+---
 
-```powershell
+**PowerShell — Stop the VMs in West Europe using background PowerShell jobs**
+
+```pwsh
 Get-AzVM | Where-Object Location -eq "westeurope" |
     ForEach-Object { Stop-AzVM -Name $_.Name -ResourceGroupName $_.ResourceGroupName -Force -AsJob }
 ```
@@ -133,9 +149,11 @@ Get-AzVM | Where-Object Location -eq "westeurope" |
 - `-AsJob` — Run the operation as a background PowerShell job.
 - `PowerShell pipeline` — Filter VMs by region, then stop each matching VM.
 
-**Purpose:** List resources tagged Env=Prod and show their names and types.
+---
 
-```powershell
+**PowerShell — List resources tagged Env=Prod and show their names and types**
+
+```pwsh
 Get-AzResource -Tag @{Env="Prod"} | Select-Object Name, ResourceType
 ```
 
@@ -144,9 +162,11 @@ Get-AzResource -Tag @{Env="Prod"} | Select-Object Name, ResourceType
 - `-Tag` — Resource tag key-value pairs.
 - `Name, ResourceType` — Properties returned by Select-Object.
 
-**Purpose:** Show all available properties of the selected VM.
+---
 
-```powershell
+**PowerShell — Show all available properties of the selected VM**
+
+```pwsh
 Get-AzVM -ResourceGroupName RG1 -Name vm1 | Format-List *
 ```
 
@@ -156,87 +176,107 @@ Get-AzVM -ResourceGroupName RG1 -Name vm1 | Format-List *
 - `-Name` — Name of the VM.
 - `*` — Show all properties of the VM object.
 
-**Purpose:** List PowerShell background jobs.
+---
 
-```powershell
+**PowerShell — List PowerShell background jobs**
+
+```pwsh
 Get-Job
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Read the output of a PowerShell background job.
+---
 
-```powershell
+**PowerShell — Read the output of a PowerShell background job**
+
+```pwsh
 Receive-Job
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Filter the objects passed through a PowerShell pipeline.
+---
 
-```powershell
+**PowerShell — Filter the objects passed through a PowerShell pipeline**
+
+```pwsh
 Where-Object
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Sign-in, Modules and Subscription
 
 **Azure CLI**
 
-**Purpose:** List subscriptions available to the signed-in account.
+**Azure CLI — List subscriptions available to the signed-in account**
 
-```bash
+```shell
 az account list -o table
 ```
 
 **Parameters:** `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Select the default Azure subscription for later commands.
+---
 
-```bash
+**Azure CLI — Select the Prod subscription for subsequent Azure CLI commands**
+
+```shell
 az account set -s "Prod"
 ```
 
 **Parameters:** `-s` — Subscription name or ID to make active.
 
-**Purpose:** Sign in to Azure.
+---
 
-```bash
+**Azure CLI — Sign in to Azure**
+
+```shell
 az login
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show the active subscription and account details.
+---
 
-```bash
+**Azure CLI — Show the active subscription and account details**
+
+```shell
 az account show
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** List Azure subscriptions visible to the account.
+**PowerShell — List Azure subscriptions visible to the account**
 
-```powershell
+```pwsh
 Get-AzSubscription
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Select the active Azure PowerShell subscription or context.
+---
 
-```powershell
+**PowerShell — Set the active PowerShell subscription to Prod**
+
+```pwsh
 Set-AzContext -Subscription "Prod"
 ```
 
 **Parameters:** `-Subscription` — Name or ID of the Azure subscription.
 
-**Purpose:** Install a PowerShell module.
+---
 
-```powershell
+**PowerShell — Install a PowerShell module**
+
+```pwsh
 Install-Module Az -Scope CurrentUser
 ```
 
@@ -245,77 +285,95 @@ Install-Module Az -Scope CurrentUser
 - `-Scope` — Install the module only for the current Windows or PowerShell user.
 - `Az` — Name of the PowerShell module to install.
 
-**Purpose:** Update a previously installed PowerShell module.
+---
 
-```powershell
+**PowerShell — Update a previously installed PowerShell module**
+
+```pwsh
 Update-Module Az
 ```
 
 **Parameters:** `Az` — Name of the PowerShell module to update.
 
-**Purpose:** Sign in to Azure PowerShell.
+---
 
-```powershell
+**PowerShell — Sign in to Azure PowerShell**
+
+```pwsh
 Connect-AzAccount
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show the active Azure PowerShell context.
+---
 
-```powershell
+**PowerShell — Show the active Azure PowerShell context**
+
+```pwsh
 Get-AzContext
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Authenticate to the Microsoft Graph PowerShell SDK.
+---
 
-```powershell
+**PowerShell — Authenticate to the Microsoft Graph PowerShell SDK**
+
+```pwsh
 Connect-MgGraph
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Help and Tools
 
 **Azure CLI**
 
-**Purpose:** Configure Azure CLI defaults for later commands.
+**Azure CLI — Set RG1 and West Europe as the default resource group and region**
 
-```bash
+```shell
 az configure --defaults group=RG1 location=westeurope
 ```
 
 **Parameters:** `--defaults` — Set default CLI values such as resource group and location.
 
-**Purpose:** Update Azure CLI to a newer version.
+---
 
-```bash
+**Azure CLI — Update Azure CLI to a newer version**
+
+```shell
 az upgrade
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Find Azure CLI examples and syntax related to VM creation.
+---
 
-```bash
+**Azure CLI — Find Azure CLI examples and syntax related to VM creation**
+
+```shell
 az find "vm create"
 ```
 
 **Parameters:** `"vm create"` — Search phrase for the command examples.
 
-**Purpose:** Start the Azure CLI interactive mode shown in the source.
+---
 
-```bash
+**Azure CLI — Open Azure CLI interactive mode**
+
+```shell
 az interactive
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Display help for the selected Azure CLI command.
+---
 
-```bash
+**Azure CLI — Display help for the selected Azure CLI command**
+
+```shell
 az <cmd> --help
 ```
 
@@ -324,11 +382,13 @@ az <cmd> --help
 - `--help` — Display help for the command.
 - `<cmd>` — Placeholder for the Azure CLI command to look up.
 
+---
+
 **PowerShell**
 
-**Purpose:** Find PowerShell commands in a module.
+**PowerShell — Find PowerShell commands in a module**
 
-```powershell
+```pwsh
 Get-Command -Module Az.Compute -Verb Get
 ```
 
@@ -337,9 +397,11 @@ Get-Command -Module Az.Compute -Verb Get
 - `-Module` — PowerShell module to install or search for commands.
 - `-Verb` — PowerShell command verb used to filter command discovery.
 
-**Purpose:** Show examples from the help documentation for New-AzVM.
+---
 
-```powershell
+**PowerShell — Show examples from the help documentation for New-AzVM**
+
+```pwsh
 Get-Help New-AzVM -Examples
 ```
 
@@ -348,15 +410,19 @@ Get-Help New-AzVM -Examples
 - `-Examples` — Show command help examples.
 - `New-AzVM` — Name of the command for which help is displayed.
 
+---
+
 **Other Tools**
 
-**Purpose:** Open the editor available in the command environment.
+**Command line — Open Visual Studio Code**
 
-```bash
+```shell
 code
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ## 1. Identities and Governance
 
@@ -366,9 +432,9 @@ code
 
 **Azure CLI**
 
-**Purpose:** Send a Microsoft Graph REST request to invite an external user.
+**Azure CLI — Send a Microsoft Graph REST request to invite an external user**
 
-```bash
+```shell
 az rest --method post --url https://graph.microsoft.com/v1.0/invitations --body '{...}'
 ```
 
@@ -378,19 +444,23 @@ az rest --method post --url https://graph.microsoft.com/v1.0/invitations --body 
 - `--url` — Microsoft Graph endpoint for creating B2B invitations.
 - `--body` — HTTP request body sent to the REST API.
 
+---
+
 **PowerShell**
 
-**Purpose:** Invite an external user to the tenant.
+**PowerShell — Invite an external user to the tenant**
 
-```powershell
+```pwsh
 New-MgInvitation
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Invite an external user to the tenant.
+---
 
-```powershell
+**PowerShell — Invite an external user to the tenant**
+
+```pwsh
 New-MgInvitation -InvitedUserEmailAddress -InviteRedirectUrl
 ```
 
@@ -399,13 +469,15 @@ New-MgInvitation -InvitedUserEmailAddress -InviteRedirectUrl
 - `-InvitedUserEmailAddress` — Email address of the external user to invite.
 - `-InviteRedirectUrl` — URL the guest opens after accepting the invitation.
 
+---
+
 #### Licenses
 
 **PowerShell**
 
-**Purpose:** Update properties of a Microsoft Entra user.
+**PowerShell — Update properties of a Microsoft Entra user**
 
-```powershell
+```pwsh
 Update-MgUser -UserId u -UsageLocation ES
 ```
 
@@ -414,9 +486,11 @@ Update-MgUser -UserId u -UsageLocation ES
 - `-UserId` — Microsoft Entra user ID or user principal name.
 - `-UsageLocation` — Country or region where the user's license is used.
 
-**Purpose:** Assign or remove licenses for a Microsoft Entra user.
+---
 
-```powershell
+**PowerShell — Assign a license to a Microsoft Entra user using its SKU ID**
+
+```pwsh
 Set-MgUserLicense -UserId u -AddLicenses @{SkuId="..."} -RemoveLicenses @()
 ```
 
@@ -426,33 +500,41 @@ Set-MgUserLicense -UserId u -AddLicenses @{SkuId="..."} -RemoveLicenses @()
 - `-AddLicenses` — Licenses to assign to the user or group.
 - `-RemoveLicenses` — Licenses to remove from the user or group.
 
-**Purpose:** Assign or remove licenses for members of a Microsoft Entra group.
+---
 
-```powershell
+**PowerShell — Assign or remove licenses for members of a Microsoft Entra group**
+
+```pwsh
 Set-MgGroupLicense
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List license SKUs available in the tenant.
+---
 
-```powershell
+**PowerShell — List license SKUs available in the tenant**
+
+```pwsh
 Get-MgSubscribedSku
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update properties of a Microsoft Entra user.
+---
 
-```powershell
+**PowerShell — Update properties of a Microsoft Entra user**
+
+```pwsh
 Update-MgUser -UsageLocation ES
 ```
 
 **Parameters:** `-UsageLocation` — Country or region where the user's license is used.
 
-**Purpose:** Assign or remove licenses for a Microsoft Entra user.
+---
 
-```powershell
+**PowerShell — Assign a license using its SKU ID**
+
+```pwsh
 Set-MgUserLicense -AddLicenses @{SkuId=...} -RemoveLicenses @()
 ```
 
@@ -461,21 +543,25 @@ Set-MgUserLicense -AddLicenses @{SkuId=...} -RemoveLicenses @()
 - `-AddLicenses` — Licenses to assign to the user or group.
 - `-RemoveLicenses` — Licenses to remove from the user or group.
 
-**Purpose:** Assign or remove licenses for a Microsoft Entra user.
+---
 
-```powershell
+**PowerShell — Assign or remove licenses for a Microsoft Entra user**
+
+```pwsh
 Set-MgUserLicense
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Users
 
 **Azure CLI**
 
-**Purpose:** Create a user in Microsoft Entra ID.
+**Azure CLI — Create a user in Microsoft Entra ID**
 
-```bash
+```shell
 az ad user create --display-name --user-principal-name --password
 ```
 
@@ -485,9 +571,11 @@ az ad user create --display-name --user-principal-name --password
 - `--user-principal-name` — User's sign-in name, normally in email address format.
 - `--password` — Password for the user account.
 
-**Purpose:** Create a user in Microsoft Entra ID.
+---
 
-```bash
+**Azure CLI — Create a user in Microsoft Entra ID**
+
+```shell
 az ad user create --display-name Ana --user-principal-name ana@contoso.com --password ...
 ```
 
@@ -497,19 +585,23 @@ az ad user create --display-name Ana --user-principal-name ana@contoso.com --pas
 - `--user-principal-name` — User's sign-in name, normally in email address format.
 - `--password` — Password for the user account.
 
-**Purpose:** List Microsoft Entra users that match a filter.
+---
 
-```bash
+**Azure CLI — List Microsoft Entra users that match a filter**
+
+```shell
 az ad user list --filter "startswith(displayName,'A')"
 ```
 
 **Parameters:** `--filter` — Expression used to select matching objects or records.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Microsoft Entra user using Microsoft Graph.
+**PowerShell — Create a Microsoft Entra user using Microsoft Graph**
 
-```powershell
+```pwsh
 New-MgUser -DisplayName -UserPrincipalName -MailNickname -AccountEnabled -PasswordProfile @{Password="..."; ForceChangePasswordNextSignIn=$true}
 ```
 
@@ -521,29 +613,35 @@ New-MgUser -DisplayName -UserPrincipalName -MailNickname -AccountEnabled -Passwo
 - `-AccountEnabled` — Enable the user account so it can sign in.
 - `-PasswordProfile` — Initial user password and password change settings.
 
-**Purpose:** Create a Microsoft Entra user using Azure PowerShell.
+---
 
-```powershell
+**PowerShell — Create a Microsoft Entra user using Azure PowerShell**
+
+```pwsh
 New-AzADUser
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a Microsoft Entra user using Microsoft Graph.
+---
 
-```powershell
+**PowerShell — Create a Microsoft Entra user using Microsoft Graph**
+
+```pwsh
 New-MgUser
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Groups and Members
 
 **Azure CLI**
 
-**Purpose:** Create a group in Microsoft Entra ID.
+**Azure CLI — Create a group in Microsoft Entra ID**
 
-```bash
+```shell
 az ad group create --display-name --mail-nickname
 ```
 
@@ -552,9 +650,11 @@ az ad group create --display-name --mail-nickname
 - `--display-name` — Friendly name displayed for the resource or directory object.
 - `--mail-nickname` — Mail alias for the user or group.
 
-**Purpose:** Add a member to a Microsoft Entra group.
+---
 
-```bash
+**Azure CLI — Add a member to a Microsoft Entra group**
+
+```shell
 az ad group member add --group --member-id
 ```
 
@@ -563,9 +663,11 @@ az ad group member add --group --member-id
 - `--group` — Name or object ID of the directory group.
 - `--member-id` — Object ID of the user or service principal to add to the group.
 
-**Purpose:** Create a group in Microsoft Entra ID.
+---
 
-```bash
+**Azure CLI — Create a group in Microsoft Entra ID**
+
+```shell
 az ad group create --display-name g1 --mail-nickname g1
 ```
 
@@ -574,9 +676,11 @@ az ad group create --display-name g1 --mail-nickname g1
 - `--display-name` — Friendly name displayed for the resource or directory object.
 - `--mail-nickname` — Mail alias for the user or group.
 
-**Purpose:** Add a member to a Microsoft Entra group.
+---
 
-```bash
+**Azure CLI — Add a member to a Microsoft Entra group**
+
+```shell
 az ad group member add --group g1 --member-id <id>
 ```
 
@@ -585,11 +689,13 @@ az ad group member add --group g1 --member-id <id>
 - `--group` — Name or object ID of the directory group.
 - `--member-id` — Object ID of the user or service principal to add to the group.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Microsoft Entra group using Microsoft Graph.
+**PowerShell — Create a Microsoft Entra group using Microsoft Graph**
 
-```powershell
+```pwsh
 New-MgGroup -DisplayName -MailNickname -SecurityEnabled -MailEnabled:$false
 ```
 
@@ -600,17 +706,21 @@ New-MgGroup -DisplayName -MailNickname -SecurityEnabled -MailEnabled:$false
 - `-SecurityEnabled` — Whether the group can be used as a security group.
 - `-MailEnabled` — Whether the group supports email.
 
-**Purpose:** Create a Microsoft Entra group using Azure PowerShell.
+---
 
-```powershell
+**PowerShell — Create a Microsoft Entra group using Azure PowerShell**
+
+```pwsh
 New-AzADGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Add a directory object to a group using Microsoft Graph.
+---
 
-```powershell
+**PowerShell — Add a directory object to a group using Microsoft Graph**
+
+```pwsh
 New-MgGroupMember -GroupId -DirectoryObjectId
 ```
 
@@ -619,17 +729,21 @@ New-MgGroupMember -GroupId -DirectoryObjectId
 - `-GroupId` — ID of the Microsoft Entra group.
 - `-DirectoryObjectId` — Directory object ID of the group member or deleted object.
 
-**Purpose:** Add a directory object to a Microsoft Entra group.
+---
 
-```powershell
+**PowerShell — Add a directory object to a Microsoft Entra group**
+
+```pwsh
 Add-AzADGroupMember
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a Microsoft Entra group using Microsoft Graph.
+---
 
-```powershell
+**PowerShell — Create a Microsoft Entra group using Microsoft Graph**
+
+```pwsh
 New-MgGroup -SecurityEnabled -MailEnabled:$false -MailNickname g1 -DisplayName g1
 ```
 
@@ -640,9 +754,11 @@ New-MgGroup -SecurityEnabled -MailEnabled:$false -MailNickname g1 -DisplayName g
 - `-MailNickname` — Mail alias for the user or group.
 - `-DisplayName` — Friendly name displayed for the resource or directory object.
 
-**Purpose:** Add a directory object to a group using Microsoft Graph.
+---
 
-```powershell
+**PowerShell — Add a directory object to a group using Microsoft Graph**
+
+```pwsh
 New-MgGroupMember -GroupId <id> -DirectoryObjectId <id>
 ```
 
@@ -651,85 +767,101 @@ New-MgGroupMember -GroupId <id> -DirectoryObjectId <id>
 - `-GroupId` — ID of the Microsoft Entra group.
 - `-DirectoryObjectId` — Directory object ID of the group member or deleted object.
 
-**Purpose:** Retrieve groups from Microsoft Entra ID.
+---
 
-```powershell
+**PowerShell — Retrieve groups from Microsoft Entra ID**
+
+```pwsh
 Get-MgGroup
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Bulk User Creation
 
 **PowerShell**
 
-**Purpose:** Read user details from the CSV file for bulk operations.
+**PowerShell — Import user records from users.csv for bulk processing**
 
-```powershell
+```pwsh
 Import-Csv .\users.csv
 ```
 
 **Parameters:** `.\users.csv` — Path to the CSV file containing user data.
 
-**Purpose:** Illustrate creating a Microsoft Entra user for each object in a pipeline.
+---
 
-```powershell
+**PowerShell — Illustrate creating a Microsoft Entra user for each object in a pipeline**
+
+```pwsh
 ForEach-Object { New-MgUser ... }
 ```
 
 **Parameters:** `{ New-MgUser ... }` — Script block to run for each input object; user details are omitted in the source.
 
+---
+
 #### Restore Users and Groups
 
 **PowerShell**
 
-**Purpose:** Restore a directory object from the deleted items container.
+**PowerShell — Restore a directory object from the deleted items container**
 
-```powershell
+```pwsh
 Restore-MgDirectoryDeletedItem -DirectoryObjectId
 ```
 
 **Parameters:** `-DirectoryObjectId` — Directory object ID of the group member or deleted object.
 
+---
+
 #### Identity Synchronization
 
 **PowerShell**
 
-**Purpose:** Start a Microsoft Entra Connect synchronization cycle.
+**PowerShell — Start a Microsoft Entra Connect synchronization cycle**
 
-```powershell
+```pwsh
 Start-ADSyncSyncCycle -PolicyType Delta
 ```
 
 **Parameters:** `-PolicyType` — Synchronization cycle type; Delta processes changes since the previous sync.
 
+---
+
 #### Legacy Cmdlets (Retired)
 
 **PowerShell**
 
-**Purpose:** Create a directory user with the legacy AzureAD module (retired).
+**PowerShell — Create a directory user with the legacy AzureAD module (retired)**
 
-```powershell
+```pwsh
 New-AzureADUser
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a user with the legacy MSOnline module (retired).
+---
 
-```powershell
+**PowerShell — Create a user with the legacy MSOnline module (retired)**
+
+```pwsh
 New-MsolUser
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Managed Identities
 
 **Azure CLI**
 
-**Purpose:** Create a user-assigned managed identity.
+**Azure CLI — Create a user-assigned managed identity**
 
-```bash
+```shell
 az identity create -g RG1 -n mi1
 ```
 
@@ -738,9 +870,11 @@ az identity create -g RG1 -n mi1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the managed identity.
 
-**Purpose:** Assign a managed identity to a VM.
+---
 
-```bash
+**Azure CLI — Assign a managed identity to a VM**
+
+```shell
 az vm identity assign -g RG1 -n vm1 [--identities mi1]
 ```
 
@@ -750,23 +884,29 @@ az vm identity assign -g RG1 -n vm1 [--identities mi1]
 - `-n` — Name of the virtual machine.
 - `--identities` — Managed identities to assign to the resource.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a user-assigned managed identity.
+**PowerShell — Create a user-assigned managed identity**
 
-```powershell
+```pwsh
 New-AzUserAssignedIdentity
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Apply VM configuration changes.
+---
 
-```powershell
+**PowerShell — Enable a system-assigned managed identity on a VM**
+
+```pwsh
 Update-AzVM -IdentityType SystemAssigned
 ```
 
 **Parameters:** `-IdentityType` — Type of managed identity assigned to the resource.
+
+---
 
 ### 1.2. RBAC
 
@@ -774,9 +914,9 @@ Update-AzVM -IdentityType SystemAssigned
 
 **Azure CLI**
 
-**Purpose:** List Azure RBAC role assignments.
+**Azure CLI — List Azure RBAC role assignments**
 
-```bash
+```shell
 az role assignment list --assignee ana@contoso.com --all --include-inherited
 ```
 
@@ -786,9 +926,11 @@ az role assignment list --assignee ana@contoso.com --all --include-inherited
 - `--all` — Include all matching assignments or results.
 - `--include-inherited` — Include role assignments inherited from parent scopes.
 
-**Purpose:** Assign an Azure RBAC role to a principal at a scope.
+---
 
-```bash
+**Azure CLI — Assign an Azure RBAC role to a principal at a scope**
+
+```shell
 az role assignment create --assignee ana@contoso.com --role Contributor --resource-group RG1
 ```
 
@@ -798,9 +940,11 @@ az role assignment create --assignee ana@contoso.com --role Contributor --resour
 - `--role` — Name or ID of the RBAC role to assign or retrieve.
 - `--resource-group` — Name of the Azure resource group.
 
-**Purpose:** List Azure RBAC role assignments.
+---
 
-```bash
+**Azure CLI — List Azure RBAC role assignments**
+
+```shell
 az role assignment list --resource-group RG1 --include-inherited
 ```
 
@@ -809,9 +953,11 @@ az role assignment list --resource-group RG1 --include-inherited
 - `--resource-group` — Name of the Azure resource group.
 - `--include-inherited` — Include role assignments inherited from parent scopes.
 
-**Purpose:** Remove an Azure RBAC role assignment.
+---
 
-```bash
+**Azure CLI — Remove an Azure RBAC role assignment**
+
+```shell
 az role assignment delete --assignee ... --role ... --resource-group RG1
 ```
 
@@ -821,9 +967,11 @@ az role assignment delete --assignee ... --role ... --resource-group RG1
 - `--role` — Name or ID of the RBAC role to assign or retrieve.
 - `--resource-group` — Name of the Azure resource group.
 
-**Purpose:** List Azure RBAC role assignments.
+---
 
-```bash
+**Azure CLI — List Azure RBAC role assignments**
+
+```shell
 az role assignment list --assignee --all
 ```
 
@@ -832,9 +980,11 @@ az role assignment list --assignee --all
 - `--assignee` — User, group or service principal that receives the role.
 - `--all` — Include all matching assignments or results.
 
-**Purpose:** List Azure RBAC role assignments.
+---
 
-```bash
+**Azure CLI — List Azure RBAC role assignments**
+
+```shell
 az role assignment list --assignee ana@contoso.com --all
 ```
 
@@ -843,19 +993,23 @@ az role assignment list --assignee ana@contoso.com --all
 - `--assignee` — User, group or service principal that receives the role.
 - `--all` — Include all matching assignments or results.
 
-**Purpose:** Assign an Azure RBAC role to a principal at a scope.
+---
 
-```bash
+**Azure CLI — Assign an Azure RBAC role to a principal at a scope**
+
+```shell
 az role assignment create
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** List Azure RBAC role assignments.
+**PowerShell — List Azure RBAC role assignments**
 
-```powershell
+```pwsh
 Get-AzRoleAssignment -SignInName ana@contoso.com -ExpandPrincipalGroups
 ```
 
@@ -864,17 +1018,21 @@ Get-AzRoleAssignment -SignInName ana@contoso.com -ExpandPrincipalGroups
 - `-SignInName` — Sign-in name of the user whose role assignment is managed.
 - `-ExpandPrincipalGroups` — Include role assignments granted through group membership.
 
-**Purpose:** List Azure RBAC role assignments.
+---
 
-```powershell
+**PowerShell — List Azure RBAC role assignments**
+
+```pwsh
 Get-AzRoleAssignment -ResourceGroupName RG1
 ```
 
 **Parameters:** `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** List Azure RBAC role assignments.
+---
 
-```powershell
+**PowerShell — List Azure RBAC role assignments**
+
+```pwsh
 Get-AzRoleAssignment -SignInName ... -ExpandPrincipalGroups
 ```
 
@@ -883,17 +1041,21 @@ Get-AzRoleAssignment -SignInName ... -ExpandPrincipalGroups
 - `-SignInName` — Sign-in name of the user whose role assignment is managed.
 - `-ExpandPrincipalGroups` — Include role assignments granted through group membership.
 
-**Purpose:** Assign an Azure RBAC role to a principal.
+---
 
-```powershell
+**PowerShell — Assign an Azure RBAC role to a principal**
+
+```pwsh
 New-AzRoleAssignment
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for role assignments.
+**Parameter or command fragment — Specify a principal object ID and subscription scope for a role assignment filter**
 
 ```text
 -ObjectId <id> -Scope /subscriptions/<id>
@@ -904,7 +1066,9 @@ New-AzRoleAssignment
 - `-ObjectId` — Directory object ID of the principal.
 - `-Scope` — Resource or hierarchy level where the role, policy or alert applies.
 
-**Purpose:** Original parameter fragment for role assignments.
+---
+
+**Parameter or command fragment — Limit the role assignment operation to a subscription scope**
 
 ```text
 --scope /subscriptions/<id>
@@ -912,7 +1076,9 @@ New-AzRoleAssignment
 
 **Parameters:** `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 
-**Purpose:** Original parameter fragment for role assignments.
+---
+
+**Parameter or command fragment — Filter assignments by sign-in name and include group assignments**
 
 ```text
 -SignInName ana@contoso.com -ExpandPrincipalGroups
@@ -923,7 +1089,9 @@ New-AzRoleAssignment
 - `-SignInName` — Sign-in name of the user whose role assignment is managed.
 - `-ExpandPrincipalGroups` — Include role assignments granted through group membership.
 
-**Purpose:** Original parameter fragment for role assignments.
+---
+
+**Parameter or command fragment — Filter role assignments by user and include assignments at all scopes**
 
 ```text
 --assignee ana@contoso.com --all
@@ -934,71 +1102,87 @@ New-AzRoleAssignment
 - `--assignee` — User, group or service principal that receives the role.
 - `--all` — Include all matching assignments or results.
 
+---
+
 #### Role Definitions
 
 **Azure CLI**
 
-**Purpose:** Create a custom Azure RBAC role.
+**Azure CLI — Create a custom Azure RBAC role**
 
-```bash
+```shell
 az role definition create --role-definition role.json
 ```
 
 **Parameters:** `--role-definition` — JSON role definition file or role configuration.
 
-**Purpose:** Update a custom Azure RBAC role.
+---
 
-```bash
+**Azure CLI — Update a custom Azure RBAC role**
+
+```shell
 az role definition update
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List Azure RBAC role definitions.
+---
 
-```bash
+**Azure CLI — List Azure RBAC role definitions**
+
+```shell
 az role definition list --name "Virtual Machine Contributor"
 ```
 
 **Parameters:** `--name` — Name of the RBAC role definition to find.
 
-**Purpose:** Update a custom Azure RBAC role.
+---
 
-```bash
+**Azure CLI — Update a custom Azure RBAC role**
+
+```shell
 az role definition update ...
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a custom Azure RBAC role.
+**PowerShell — Create a custom Azure RBAC role**
 
-```powershell
+```pwsh
 New-AzRoleDefinition -InputFile role.json
 ```
 
 **Parameters:** `-InputFile` — Path to the JSON definition file.
 
-**Purpose:** Update an existing custom Azure RBAC role.
+---
 
-```powershell
+**PowerShell — Update an existing custom Azure RBAC role**
+
+```pwsh
 Set-AzRoleDefinition
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Get the permissions defined by an Azure RBAC role.
+---
 
-```powershell
+**PowerShell — Get the permissions defined by an Azure RBAC role**
+
+```pwsh
 Get-AzRoleDefinition "Virtual Machine Contributor"
 ```
 
 **Parameters:** `"Virtual Machine Contributor"` — Name of the RBAC role definition.
 
-**Purpose:** Assign an Azure RBAC role to a principal.
+---
 
-```powershell
+**PowerShell — Assign an Azure RBAC role to a principal**
+
+```pwsh
 New-AzRoleAssignment -SignInName ana@contoso.com -RoleDefinitionName Contributor -ResourceGroupName RG1
 ```
 
@@ -1008,9 +1192,11 @@ New-AzRoleAssignment -SignInName ana@contoso.com -RoleDefinitionName Contributor
 - `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Remove an Azure RBAC role assignment.
+---
 
-```powershell
+**PowerShell — Remove an Azure RBAC role assignment**
+
+```pwsh
 Remove-AzRoleAssignment -SignInName ... -RoleDefinitionName ... -ResourceGroupName RG1
 ```
 
@@ -1020,9 +1206,11 @@ Remove-AzRoleAssignment -SignInName ... -RoleDefinitionName ... -ResourceGroupNa
 - `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Read the control-plane actions excluded by the Contributor role definition.
+---
 
-```powershell
+**PowerShell — Read the control-plane actions excluded by the Contributor role definition**
+
+```pwsh
 (Get-AzRoleDefinition Contributor).NotActions
 ```
 
@@ -1031,17 +1219,21 @@ Remove-AzRoleAssignment -SignInName ... -RoleDefinitionName ... -ResourceGroupNa
 - `Contributor` — Name of the role to retrieve.
 - `.NotActions` — Property containing excluded management actions.
 
-**Purpose:** Update an existing custom Azure RBAC role.
+---
 
-```powershell
+**PowerShell — Update an existing custom Azure RBAC role**
+
+```pwsh
 Set-AzRoleDefinition -InputFile role.json
 ```
 
 **Parameters:** `-InputFile` — Path to the JSON definition file.
 
-**Purpose:** Export the Contributor role definition as JSON text.
+---
 
-```powershell
+**PowerShell — Export the Contributor role definition as JSON text**
+
+```pwsh
 Get-AzRoleDefinition Contributor | ConvertTo-Json -Depth 5
 ```
 
@@ -1050,51 +1242,61 @@ Get-AzRoleDefinition Contributor | ConvertTo-Json -Depth 5
 - `-Depth` — Maximum depth used when converting objects to JSON.
 - `Contributor` — Name of the role definition converted to JSON.
 
+---
+
 #### Provider Operations
 
 **Azure CLI**
 
-**Purpose:** Show the operations supported by a resource provider namespace.
+**Azure CLI — Show the operations supported by a resource provider namespace**
 
-```bash
+```shell
 az provider operation show --namespace Microsoft.Compute
 ```
 
 **Parameters:** `--namespace` — Resource provider namespace, such as Microsoft.Compute.
 
-**Purpose:** Show the operations supported by a resource provider namespace.
+---
 
-```bash
+**Azure CLI — Show the operations supported by a resource provider namespace**
+
+```shell
 az provider operation show --namespace Microsoft.Storage
 ```
 
 **Parameters:** `--namespace` — Resource provider namespace, such as Microsoft.Compute.
 
+---
+
 **PowerShell**
 
-**Purpose:** Get supported management operations for a resource provider.
+**PowerShell — List supported VM management operations**
 
-```powershell
+```pwsh
 Get-AzProviderOperation "Microsoft.Compute/virtualMachines/*"
 ```
 
 **Parameters:** `"Microsoft.Compute/virtualMachines/*"` — Operation pattern for virtual machine management actions.
 
-**Purpose:** Get supported management operations for a resource provider.
+---
 
-```powershell
+**PowerShell — List supported Azure Storage management operations**
+
+```pwsh
 Get-AzProviderOperation "Microsoft.Storage/*"
 ```
 
 **Parameters:** `"Microsoft.Storage/*"` — Operation pattern for storage management actions.
 
+---
+
 #### Elevate Access
 
 **Azure CLI**
 
-**Purpose:** Send a REST API request using Azure CLI authentication.
+**Azure CLI — Send a REST API request using Azure CLI authentication**
 
-```bash
+```shell
 az rest --method post --url "/providers/Microsoft.Authorization/elevateAccess?api-version=2016-07-01"
 ```
 
@@ -1103,9 +1305,11 @@ az rest --method post --url "/providers/Microsoft.Authorization/elevateAccess?ap
 - `--method` — HTTP method used for the REST API request.
 - `--url` — URI of the Azure REST API endpoint.
 
-**Purpose:** Remove an Azure RBAC role assignment.
+---
 
-```bash
+**Azure CLI — Remove an Azure RBAC role assignment**
+
+```shell
 az role assignment delete --assignee ga@contoso.com --role "User Access Administrator" --scope "/"
 ```
 
@@ -1115,11 +1319,13 @@ az role assignment delete --assignee ga@contoso.com --role "User Access Administ
 - `--role` — Name or ID of the RBAC role to assign or retrieve.
 - `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 
+---
+
 **PowerShell**
 
-**Purpose:** Remove an Azure RBAC role assignment.
+**PowerShell — Remove an Azure RBAC role assignment**
 
-```powershell
+```pwsh
 Remove-AzRoleAssignment -SignInName ga@contoso.com -RoleDefinitionName "User Access Administrator" -Scope "/"
 ```
 
@@ -1129,23 +1335,27 @@ Remove-AzRoleAssignment -SignInName ga@contoso.com -RoleDefinitionName "User Acc
 - `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 - `-Scope` — Resource or hierarchy level where the role, policy or alert applies.
 
+---
+
 ### 1.3. Subscriptions, Policies, Locks, Tags and Costs
 
 #### Azure Policy
 
 **Azure CLI**
 
-**Purpose:** Trigger a policy compliance scan.
+**Azure CLI — Trigger a policy compliance scan**
 
-```bash
+```shell
 az policy state trigger-scan
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Assign an Azure Policy definition to a scope.
+---
 
-```bash
+**Azure CLI — Assign an Azure Policy definition to a scope**
+
+```shell
 az policy assignment create --name loc --scope <id> --policy <def> --params '{"listOfAllowedLocations": {"value":["westeurope"]}}'
 ```
 
@@ -1156,25 +1366,31 @@ az policy assignment create --name loc --scope <id> --policy <def> --params '{"l
 - `--policy` — Policy definition ID or name to assign.
 - `--params` — Policy assignment parameter values in JSON format.
 
-**Purpose:** List policy compliance results.
+---
 
-```bash
+**Azure CLI — List policy compliance results**
+
+```shell
 az policy state list --filter "complianceState eq 'NonCompliant'"
 ```
 
 **Parameters:** `--filter` — Expression used to select matching objects or records.
 
-**Purpose:** Start a remediation task for non-compliant resources.
+---
 
-```bash
+**Azure CLI — Start a remediation task for non-compliant resources**
+
+```shell
 az policy remediation create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Assign an Azure Policy definition to a scope.
+---
 
-```bash
+**Azure CLI — Assign an Azure Policy definition to a scope**
+
+```shell
 az policy assignment create -n loc --policy <id o nombre> --scope <id> --params '{...}'
 ```
 
@@ -1185,19 +1401,23 @@ az policy assignment create -n loc --policy <id o nombre> --scope <id> --params 
 - `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 - `--params` — Policy assignment parameter values in JSON format.
 
+---
+
 **PowerShell**
 
-**Purpose:** Start a policy compliance scan.
+**PowerShell — Start a policy compliance scan**
 
-```powershell
+```pwsh
 Start-AzPolicyComplianceScan
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Assign the built-in policy example with West Europe as an allowed location.
+---
 
-```powershell
+**PowerShell — Assign the built-in policy example with West Europe as an allowed location**
+
+```pwsh
 New-AzPolicyAssignment -Name loc -Scope <id> -PolicyDefinition (Get-AzPolicyDefinition -BuiltIn ...) -PolicyParameterObject @{listOfAllowedLocations=@("westeurope")}
 ```
 
@@ -1209,25 +1429,31 @@ New-AzPolicyAssignment -Name loc -Scope <id> -PolicyDefinition (Get-AzPolicyDefi
 - `-BuiltIn` — Select a built-in policy definition.
 - `-PolicyParameterObject` — Values passed to the parameters of the policy definition.
 
-**Purpose:** Read Azure Policy compliance results.
+---
 
-```powershell
+**PowerShell — Read Azure Policy compliance results**
+
+```pwsh
 Get-AzPolicyState -Filter "ComplianceState eq 'NonCompliant'"
 ```
 
 **Parameters:** `-Filter` — Expression used to select matching objects or records.
 
-**Purpose:** Start an Azure Policy remediation task.
+---
 
-```powershell
+**PowerShell — Start an Azure Policy remediation task**
+
+```pwsh
 Start-AzPolicyRemediation
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Assign an Azure Policy definition to the selected scope.
+---
 
-```powershell
+**PowerShell — Assign an Azure Policy definition to the selected scope**
+
+```pwsh
 New-AzPolicyAssignment -Name loc -PolicyDefinition $def -Scope <id> -PolicyParameterObject @{...}
 ```
 
@@ -1238,13 +1464,15 @@ New-AzPolicyAssignment -Name loc -PolicyDefinition $def -Scope <id> -PolicyParam
 - `-Scope` — Resource or hierarchy level where the role, policy or alert applies.
 - `-PolicyParameterObject` — Values passed to the parameters of the policy definition.
 
+---
+
 #### Resource locks
 
 **Azure CLI**
 
-**Purpose:** Create a resource lock to restrict deletion or modification.
+**Azure CLI — Create a ReadOnly resource lock to prevent Azure management changes**
 
-```bash
+```shell
 az lock create --name NoBorrar --lock-type ReadOnly --resource-group RG1 [--resource-name app1 --resource-type Microsoft.Web/sites]
 ```
 
@@ -1256,17 +1484,21 @@ az lock create --name NoBorrar --lock-type ReadOnly --resource-group RG1 [--reso
 - `--resource-name` — Name of the resource targeted by the operation.
 - `--resource-type` — Azure resource type used to identify the target.
 
-**Purpose:** List resource locks.
+---
 
-```bash
+**Azure CLI — List resource locks**
+
+```shell
 az lock list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Remove a resource lock.
+---
 
-```bash
+**Azure CLI — Remove a resource lock**
+
+```shell
 az lock delete --name NoBorrar --resource-group RG1
 ```
 
@@ -1275,9 +1507,11 @@ az lock delete --name NoBorrar --resource-group RG1
 - `--name` — Name of the lock to remove.
 - `--resource-group` — Name of the Azure resource group.
 
-**Purpose:** Create a resource lock to restrict deletion or modification.
+---
 
-```bash
+**Azure CLI — Create a CanNotDelete lock to prevent resource deletion**
+
+```shell
 az lock create -n L1 --lock-type CanNotDelete -g RG1 [--resource-name vm1 --resource-type Microsoft.Compute/virtualMachines]
 ```
 
@@ -1289,19 +1523,23 @@ az lock create -n L1 --lock-type CanNotDelete -g RG1 [--resource-name vm1 --reso
 - `--resource-name` — Name of the resource targeted by the operation.
 - `--resource-type` — Azure resource type used to identify the target.
 
-**Purpose:** Remove a resource lock.
+---
 
-```bash
+**Azure CLI — Remove a resource lock**
+
+```shell
 az lock delete
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a resource lock.
+**PowerShell — Create a resource lock**
 
-```powershell
+```pwsh
 New-AzResourceLock -LockLevel CanNotDelete -LockName NoBorrar -ResourceGroupName RG1
 ```
 
@@ -1311,25 +1549,31 @@ New-AzResourceLock -LockLevel CanNotDelete -LockName NoBorrar -ResourceGroupName
 - `-LockName` — Name of the resource lock.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** List Azure resource locks.
+---
 
-```powershell
+**PowerShell — List Azure resource locks**
+
+```pwsh
 Get-AzResourceLock
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Remove a resource lock.
+---
 
-```powershell
+**PowerShell — Remove a resource lock**
+
+```pwsh
 Remove-AzResourceLock -LockId <id>
 ```
 
 **Parameters:** `-LockId` — Resource ID of the lock to remove.
 
-**Purpose:** Create a resource lock.
+---
 
-```powershell
+**PowerShell — Create a resource lock**
+
+```pwsh
 New-AzResourceLock -LockLevel CanNotDelete -LockName L1 -ResourceGroupName RG1 [-ResourceName vm1 -ResourceType ...]
 ```
 
@@ -1341,13 +1585,15 @@ New-AzResourceLock -LockLevel CanNotDelete -LockName L1 -ResourceGroupName RG1 [
 - `-ResourceName` — Name of the resource targeted by the operation.
 - `-ResourceType` — Azure resource type used to identify the target.
 
+---
+
 #### Resource groups
 
 **Azure CLI**
 
-**Purpose:** Create an Azure resource group.
+**Azure CLI — Create an Azure resource group**
 
-```bash
+```shell
 az group create -n RG1 -l westeurope
 ```
 
@@ -1356,9 +1602,11 @@ az group create -n RG1 -l westeurope
 - `-n` — Name of the resource group.
 - `-l` — Azure region of the resource or operation.
 
-**Purpose:** Delete an Azure resource group and the resources inside it.
+---
 
-```bash
+**Azure CLI — Delete an Azure resource group and the resources inside it**
+
+```shell
 az group delete -n RG1 --yes --no-wait
 ```
 
@@ -1368,9 +1616,11 @@ az group delete -n RG1 --yes --no-wait
 - `--yes` — Skip the confirmation prompt.
 - `--no-wait` — Return before the long-running Azure operation finishes.
 
-**Purpose:** List resource groups with their names and regions.
+---
 
-```bash
+**Azure CLI — List resource groups with their names and regions**
+
+```shell
 az group list --query "[].{name:name, loc:location}" --output table
 ```
 
@@ -1379,19 +1629,23 @@ az group list --query "[].{name:name, loc:location}" --output table
 - `--query` — Return resource group names and locations.
 - `--output` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Check whether a resource group exists.
+---
 
-```bash
+**Azure CLI — Check whether a resource group exists**
+
+```shell
 az group exists -n RG1
 ```
 
 **Parameters:** `-n` — Name of the resource group.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure resource group.
+**PowerShell — Create an Azure resource group**
 
-```powershell
+```pwsh
 New-AzResourceGroup -Name RG1 -Location westeurope
 ```
 
@@ -1400,9 +1654,11 @@ New-AzResourceGroup -Name RG1 -Location westeurope
 - `-Name` — Name of the resource group.
 - `-Location` — Azure region where the resource is managed or created.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for resource groups.
+**Parameter or command fragment — Identify a virtual machine by its name and resource type**
 
 ```text
 -ResourceName vm1 -ResourceType Microsoft.Compute/virtualMachines
@@ -1413,13 +1669,15 @@ New-AzResourceGroup -Name RG1 -Location westeurope
 - `-ResourceName` — Name of the resource targeted by the operation.
 - `-ResourceType` — Azure resource type used to identify the target.
 
+---
+
 #### Tags
 
 **Azure CLI**
 
-**Purpose:** Merge, replace or delete tags at an Azure resource or scope.
+**Azure CLI — Add or update the Owner tag without replacing the other tags**
 
-```bash
+```shell
 az tag update --resource-id <id> --operation Merge --tags Owner=Ana
 ```
 
@@ -1429,9 +1687,11 @@ az tag update --resource-id <id> --operation Merge --tags Owner=Ana
 - `--operation` — Operation to perform, such as Merge or Replace.
 - `--tags` — Resource tag key-value pairs.
 
-**Purpose:** Create or replace the tag set at the selected Azure scope.
+---
 
-```bash
+**Azure CLI — Create or replace the tag set at the selected Azure scope**
+
+```shell
 az tag create --resource-id <id> --tags Env=Prod
 ```
 
@@ -1440,9 +1700,11 @@ az tag create --resource-id <id> --tags Env=Prod
 - `--resource-id` — Full Azure resource ID of the target resource.
 - `--tags` — Resource tag key-value pairs.
 
-**Purpose:** Update properties of a resource group.
+---
 
-```bash
+**Azure CLI — Update properties of a resource group**
+
+```shell
 az group update -n RG1 --set tags.Env=Prod
 ```
 
@@ -1451,9 +1713,11 @@ az group update -n RG1 --set tags.Env=Prod
 - `-n` — Name of the resource group.
 - `--set` — Update resource properties using property paths and values.
 
-**Purpose:** Set resource tags; the shown command can replace existing tags.
+---
 
-```bash
+**Azure CLI — Set resource tags; the shown command can replace existing tags**
+
+```shell
 az resource tag --tags Env=Prod --ids <id>
 ```
 
@@ -1462,25 +1726,31 @@ az resource tag --tags Env=Prod --ids <id>
 - `--tags` — Resource tag key-value pairs.
 - `--ids` — Full Azure resource ID(s) of the resources.
 
-**Purpose:** List Azure resources, optionally filtered by tag.
+---
 
-```bash
+**Azure CLI — List Azure resources, optionally filtered by tag**
+
+```shell
 az resource list --tag Env=Prod
 ```
 
 **Parameters:** `--tag` — Resource tag key-value pairs.
 
-**Purpose:** List resource groups with the specified tag.
+---
 
-```bash
+**Azure CLI — List resource groups with the specified tag**
+
+```shell
 az group list --tag Env=Prod
 ```
 
 **Parameters:** `--tag` — Resource tag key-value pairs.
 
-**Purpose:** Create an Azure resource group.
+---
 
-```bash
+**Azure CLI — Create an Azure resource group**
+
+```shell
 az group create -n RG1 -l westeurope --tags Env=Prod
 ```
 
@@ -1490,11 +1760,13 @@ az group create -n RG1 -l westeurope --tags Env=Prod
 - `-l` — Azure region of the resource or operation.
 - `--tags` — Resource tag key-value pairs.
 
+---
+
 **PowerShell**
 
-**Purpose:** Merge, replace or delete resource tags.
+**PowerShell — Merge the Owner tag into the existing tags**
 
-```powershell
+```pwsh
 Update-AzTag -ResourceId <id> -Tag @{Owner="Ana"} -Operation Merge
 ```
 
@@ -1504,9 +1776,11 @@ Update-AzTag -ResourceId <id> -Tag @{Owner="Ana"} -Operation Merge
 - `-Tag` — Resource tag key-value pairs.
 - `-Operation` — Operation to perform, such as Merge or Replace.
 
-**Purpose:** Create or replace the tag set at the selected Azure scope.
+---
 
-```powershell
+**PowerShell — Create or replace the tag set at the selected Azure scope**
+
+```pwsh
 New-AzTag -ResourceId <id> -Tag @{Env="Prod"}
 ```
 
@@ -1515,9 +1789,11 @@ New-AzTag -ResourceId <id> -Tag @{Env="Prod"}
 - `-ResourceId` — Full Azure resource ID of the target resource.
 - `-Tag` — Resource tag key-value pairs.
 
-**Purpose:** Replace the resource group tags with the specified tag set.
+---
 
-```powershell
+**PowerShell — Replace the resource group tags with the specified tag set**
+
+```pwsh
 Set-AzResourceGroup -Name RG1 -Tag @{Env="Prod"}
 ```
 
@@ -1526,9 +1802,11 @@ Set-AzResourceGroup -Name RG1 -Tag @{Env="Prod"}
 - `-Name` — Name of the resource group.
 - `-Tag` — Resource tag key-value pairs.
 
-**Purpose:** Show the tags on the named Azure resource.
+---
 
-```powershell
+**PowerShell — Show the tags on the named Azure resource**
+
+```pwsh
 (Get-AzResource -Name vm1).Tags
 ```
 
@@ -1537,25 +1815,31 @@ Set-AzResourceGroup -Name RG1 -Tag @{Env="Prod"}
 - `-Name` — Name of the resource whose tags are retrieved.
 - `.Tags` — Property that contains resource tags.
 
-**Purpose:** List resource groups with the specified tag.
+---
 
-```powershell
+**PowerShell — List resource groups with the specified tag**
+
+```pwsh
 Get-AzResourceGroup -Tag @{Env="Prod"}
 ```
 
 **Parameters:** `-Tag` — Resource tag key-value pairs.
 
-**Purpose:** Merge, replace or delete resource tags.
+---
 
-```powershell
+**PowerShell — Merge, replace or delete resource tags**
+
+```pwsh
 Update-AzTag
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure resource group.
+---
 
-```powershell
+**PowerShell — Create an Azure resource group**
+
+```pwsh
 New-AzResourceGroup -Name RG1 -Location westeurope -Tag @{Env="Prod"}
 ```
 
@@ -1565,9 +1849,11 @@ New-AzResourceGroup -Name RG1 -Location westeurope -Tag @{Env="Prod"}
 - `-Location` — Azure region where the resource is managed or created.
 - `-Tag` — Resource tag key-value pairs.
 
-**Purpose:** Replace the resource group tags with the specified tag set.
+---
 
-```powershell
+**PowerShell — Replace the resource group tags with the specified tag set**
+
+```pwsh
 Set-AzResourceGroup -Name RG1 -Tag @{...}
 ```
 
@@ -1576,21 +1862,25 @@ Set-AzResourceGroup -Name RG1 -Tag @{...}
 - `-Name` — Name of the resource group.
 - `-Tag` — Resource tag key-value pairs.
 
-**Purpose:** List Azure resources with the specified tag.
+---
 
-```powershell
+**PowerShell — List Azure resources with the specified tag**
+
+```pwsh
 Get-AzResource -Tag @{Env="Prod"}
 ```
 
 **Parameters:** `-Tag` — Resource tag key-value pairs.
 
+---
+
 #### Management groups
 
 **Azure CLI**
 
-**Purpose:** Create a management group to organize Azure subscriptions.
+**Azure CLI — Create a management group to organize Azure subscriptions**
 
-```bash
+```shell
 az account management-group create --name mg-prod --display-name Prod --parent <id>
 ```
 
@@ -1600,9 +1890,11 @@ az account management-group create --name mg-prod --display-name Prod --parent <
 - `--display-name` — Friendly name displayed for the resource or directory object.
 - `--parent` — Parent management group ID.
 
-**Purpose:** Add a subscription to a management group.
+---
 
-```bash
+**Azure CLI — Add a subscription to a management group**
+
+```shell
 az account management-group subscription add --name mg-prod --subscription <id>
 ```
 
@@ -1611,9 +1903,11 @@ az account management-group subscription add --name mg-prod --subscription <id>
 - `--name` — ID of the management group.
 - `--subscription` — Name or ID of the Azure subscription.
 
-**Purpose:** Create a management group to organize Azure subscriptions.
+---
 
-```bash
+**Azure CLI — Create a management group to organize Azure subscriptions**
+
+```shell
 az account management-group create -n mg1 --display-name "MG 1"
 ```
 
@@ -1622,9 +1916,11 @@ az account management-group create -n mg1 --display-name "MG 1"
 - `-n` — ID of the management group.
 - `--display-name` — Friendly name displayed for the resource or directory object.
 
-**Purpose:** Add a subscription to a management group.
+---
 
-```bash
+**Azure CLI — Add a subscription to a management group**
+
+```shell
 az account management-group subscription add -n mg1 --subscription <id>
 ```
 
@@ -1633,11 +1929,13 @@ az account management-group subscription add -n mg1 --subscription <id>
 - `-n` — ID of the management group.
 - `--subscription` — Name or ID of the Azure subscription.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a management group.
+**PowerShell — Create a management group**
 
-```powershell
+```pwsh
 New-AzManagementGroup -GroupName mg-prod -DisplayName "Prod" -ParentId <id>
 ```
 
@@ -1647,31 +1945,37 @@ New-AzManagementGroup -GroupName mg-prod -DisplayName "Prod" -ParentId <id>
 - `-DisplayName` — Friendly name displayed for the resource or directory object.
 - `-ParentId` — Parent management group ID.
 
+---
+
 #### Subscriptions and Providers
 
 **Azure CLI**
 
-**Purpose:** Register a resource provider in the subscription.
+**Azure CLI — Register a resource provider in the subscription**
 
-```bash
+```shell
 az provider register --namespace Microsoft.Compute
 ```
 
 **Parameters:** `--namespace` — Resource provider namespace, such as Microsoft.Compute.
 
-**Purpose:** List resource providers that are registered in the subscription.
+---
 
-```bash
+**Azure CLI — List resource providers that are registered in the subscription**
+
+```shell
 az provider list --query "[?registrationState=='Registered']"
 ```
 
 **Parameters:** `--query` — Return only registered resource providers.
 
+---
+
 **PowerShell**
 
-**Purpose:** Add a subscription to a management group.
+**PowerShell — Add a subscription to a management group**
 
-```powershell
+```pwsh
 New-AzManagementGroupSubscription -GroupName mg-prod -SubscriptionId <id>
 ```
 
@@ -1680,17 +1984,21 @@ New-AzManagementGroupSubscription -GroupName mg-prod -SubscriptionId <id>
 - `-GroupName` — Name or ID of the management group.
 - `-SubscriptionId` — Name or ID of the Azure subscription.
 
-**Purpose:** Register an Azure resource provider in the subscription.
+---
 
-```powershell
+**PowerShell — Register an Azure resource provider in the subscription**
+
+```pwsh
 Register-AzResourceProvider -ProviderNamespace Microsoft.Compute
 ```
 
 **Parameters:** `-ProviderNamespace` — Resource provider namespace, such as Microsoft.Compute.
 
-**Purpose:** Add a subscription to a management group.
+---
 
-```powershell
+**PowerShell — Add a subscription to a management group**
+
+```pwsh
 New-AzManagementGroupSubscription -GroupName mg1 -SubscriptionId <id>
 ```
 
@@ -1699,13 +2007,15 @@ New-AzManagementGroupSubscription -GroupName mg1 -SubscriptionId <id>
 - `-GroupName` — Name or ID of the management group.
 - `-SubscriptionId` — Name or ID of the Azure subscription.
 
+---
+
 #### Move Resources
 
 **Azure CLI**
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+**Azure CLI — Move a resource to RG2, optionally in another subscription**
 
-```bash
+```shell
 az resource move --destination-group RG2 --ids <id> [--destination-subscription-id <id>]
 ```
 
@@ -1715,17 +2025,21 @@ az resource move --destination-group RG2 --ids <id> [--destination-subscription-
 - `--ids` — Full Azure resource ID(s) of the resources.
 - `--destination-subscription-id` — Subscription that receives resources during a move.
 
-**Purpose:** Call the management action used to validate a resource move.
+---
 
-```bash
+**Azure CLI — Call the management action used to validate a resource move**
+
+```shell
 az resource invoke-action --action validateMoveResources
 ```
 
 **Parameters:** `--action` — Name of the resource management action to invoke.
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+---
 
-```bash
+**Azure CLI — Move two resources to RG2, optionally in another subscription**
+
+```shell
 az resource move --destination-group RG2 --ids <id1> <id2> [--destination-subscription-id <id>]
 ```
 
@@ -1735,11 +2049,13 @@ az resource move --destination-group RG2 --ids <id1> <id2> [--destination-subscr
 - `--ids` — Full Azure resource ID(s) of the resources.
 - `--destination-subscription-id` — Subscription that receives resources during a move.
 
+---
+
 **PowerShell**
 
-**Purpose:** Delete a resource group and the resources inside it.
+**PowerShell — Delete a resource group and the resources inside it**
 
-```powershell
+```pwsh
 Remove-AzResourceGroup -Name RG1 -Force
 ```
 
@@ -1748,9 +2064,11 @@ Remove-AzResourceGroup -Name RG1 -Force
 - `-Name` — Name of the resource group to delete.
 - `-Force` — Proceed without the normal confirmation prompt when supported.
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+---
 
-```powershell
+**PowerShell — Move a resource to RG2, optionally in another subscription**
+
+```pwsh
 Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <id> [-DestinationSubscriptionId <id>]
 ```
 
@@ -1760,17 +2078,21 @@ Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <id> [-Destination
 - `-ResourceId` — Full Azure resource ID of the target resource.
 - `-DestinationSubscriptionId` — Subscription that receives resources during a move.
 
-**Purpose:** Invoke an Azure resource management action.
+---
 
-```powershell
+**PowerShell — Invoke an Azure resource management action**
+
+```pwsh
 Invoke-AzResourceAction -Action validateMoveResources
 ```
 
 **Parameters:** `-Action` — Name of the management action to invoke.
 
-**Purpose:** Delete a resource group and the resources inside it.
+---
 
-```powershell
+**PowerShell — Delete a resource group and the resources inside it**
+
+```pwsh
 Remove-AzResourceGroup -Name RG1 -Force -AsJob
 ```
 
@@ -1780,9 +2102,11 @@ Remove-AzResourceGroup -Name RG1 -Force -AsJob
 - `-Force` — Proceed without the normal confirmation prompt when supported.
 - `-AsJob` — Run the operation as a background PowerShell job.
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+---
 
-```powershell
+**PowerShell — Move two resources to RG2**
+
+```pwsh
 Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <id1>,<id2>
 ```
 
@@ -1791,13 +2115,15 @@ Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <id1>,<id2>
 - `-DestinationResourceGroupName` — Resource group that receives the moved resources.
 - `-ResourceId` — Full Azure resource ID of the target resource.
 
+---
+
 #### Budgets
 
 **Azure CLI**
 
-**Purpose:** Create a cost budget to track Azure spending and trigger configured notifications.
+**Azure CLI — Create a cost budget to track Azure spending and trigger configured notifications**
 
-```bash
+```shell
 az consumption budget create --amount 500 --budget-name b1 --category cost --time-grain monthly --start-date ... --end-date ...
 ```
 
@@ -1810,11 +2136,13 @@ az consumption budget create --amount 500 --budget-name b1 --category cost --tim
 - `--start-date` — Budget start date.
 - `--end-date` — End date of the budget.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a cost budget and notification settings.
+**PowerShell — Create a monthly cost budget of 500 with notifications**
 
-```powershell
+```pwsh
 New-AzConsumptionBudget -Amount 500 -Name b1 -Category Cost -TimeGrain Monthly -StartDate ... -NotificationKey Key1 -NotificationEnabled -NotificationThreshold 80 -ContactEmail ...
 ```
 
@@ -1830,9 +2158,11 @@ New-AzConsumptionBudget -Amount 500 -Name b1 -Category Cost -TimeGrain Monthly -
 - `-NotificationThreshold` — Percentage of the budget that triggers the notification.
 - `-ContactEmail` — Email address that receives budget notifications.
 
-**Purpose:** Create a cost budget and notification settings.
+---
 
-```powershell
+**PowerShell — Create a monthly cost budget of 500**
+
+```pwsh
 New-AzConsumptionBudget -Amount 500 -Name b1 -Category Cost -TimeGrain Monthly -StartDate ...
 ```
 
@@ -1844,17 +2174,21 @@ New-AzConsumptionBudget -Amount 500 -Name b1 -Category Cost -TimeGrain Monthly -
 - `-TimeGrain` — Budget reset interval or metric sampling period.
 - `-StartDate` — Budget start date.
 
+---
+
 #### Subscriptions and Management Groups
 
 **PowerShell**
 
-**Purpose:** Create a management group.
+**PowerShell — Create a management group**
 
-```powershell
+```pwsh
 New-AzManagementGroup -GroupName mg1
 ```
 
 **Parameters:** `-GroupName` — Name or ID of the management group.
+
+---
 
 ## 2. Storage
 
@@ -1864,9 +2198,9 @@ New-AzManagementGroup -GroupName mg1
 
 **Azure CLI**
 
-**Purpose:** Create an Azure Storage account.
+**Azure CLI — Create an Azure Storage account**
 
-```bash
+```shell
 az storage account create -n st1 -g RG1 -l westeurope --sku Standard_GRS --kind StorageV2 --access-tier Hot --min-tls-version TLS1_2 --allow-blob-public-access false
 ```
 
@@ -1881,11 +2215,13 @@ az storage account create -n st1 -g RG1 -l westeurope --sku Standard_GRS --kind 
 - `--min-tls-version` — Lowest TLS version accepted by the service.
 - `--allow-blob-public-access` — Allow or block anonymous public access at storage account level.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a storage account.
+**PowerShell — Create a storage account**
 
-```powershell
+```pwsh
 New-AzStorageAccount -ResourceGroupName RG1 -Name st1 -Location westeurope -SkuName Standard_GRS -Kind StorageV2 -AccessTier Hot -MinimumTlsVersion TLS1_2 -AllowBlobPublicAccess $false
 ```
 
@@ -1900,9 +2236,11 @@ New-AzStorageAccount -ResourceGroupName RG1 -Name st1 -Location westeurope -SkuN
 - `-MinimumTlsVersion` — Lowest TLS version accepted by the service.
 - `-AllowBlobPublicAccess` — Allow or block anonymous public access at storage account level.
 
-**Purpose:** Create a storage account.
+---
 
-```powershell
+**PowerShell — Create a storage account**
+
+```pwsh
 New-AzStorageAccount -ResourceGroupName RG1 -Name st1 -Location westeurope -SkuName Standard_GRS -Kind StorageV2 -AccessTier Hot -MinimumTlsVersion TLS1_2
 ```
 
@@ -1916,13 +2254,15 @@ New-AzStorageAccount -ResourceGroupName RG1 -Name st1 -Location westeurope -SkuN
 - `-AccessTier` — Default access tier for blob data (for example, Hot or Cool).
 - `-MinimumTlsVersion` — Lowest TLS version accepted by the service.
 
+---
+
 #### Redundancy, Access Tiers and Account Upgrades
 
 **Azure CLI**
 
-**Purpose:** Change storage account settings.
+**Azure CLI — Change storage redundancy to read-access geo-redundant storage (RA-GRS)**
 
-```bash
+```shell
 az storage account update -n st1 -g RG1 --sku Standard_RAGRS
 ```
 
@@ -1932,9 +2272,11 @@ az storage account update -n st1 -g RG1 --sku Standard_RAGRS
 - `-g` — Name of the Azure resource group.
 - `--sku` — Storage account redundancy and performance SKU, such as Standard_GRS.
 
-**Purpose:** Start a storage account redundancy migration.
+---
 
-```bash
+**Azure CLI — Start a storage account redundancy migration**
+
+```shell
 az storage account migration start -n st1 -g RG1 --sku Standard_ZRS
 ```
 
@@ -1944,9 +2286,11 @@ az storage account migration start -n st1 -g RG1 --sku Standard_ZRS
 - `-g` — Name of the Azure resource group.
 - `--sku` — Target redundancy SKU for the storage account migration.
 
-**Purpose:** Change storage account settings.
+---
 
-```bash
+**Azure CLI — Change the storage account kind to StorageV2**
+
+```shell
 az storage account update -n st1 -g RG1 --set kind=StorageV2
 ```
 
@@ -1956,27 +2300,33 @@ az storage account update -n st1 -g RG1 --set kind=StorageV2
 - `-g` — Name of the Azure resource group.
 - `--set` — Update resource properties using property paths and values.
 
-**Purpose:** Count storage accounts using the Standard_LRS SKU.
+---
 
-```bash
+**Azure CLI — Count storage accounts using the Standard_LRS SKU**
+
+```shell
 az storage account list --query "[?sku.name=='Standard_LRS'] | length(@)"
 ```
 
 **Parameters:** `--query` — Count storage accounts with the Standard_LRS SKU.
 
-**Purpose:** Change storage account settings.
+---
 
-```bash
+**Azure CLI — Change storage redundancy to zone-redundant storage (ZRS)**
+
+```shell
 az storage account update --sku Standard_ZRS
 ```
 
 **Parameters:** `--sku` — Storage account redundancy and performance SKU, such as Standard_GRS.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change configuration settings of a storage account.
+**PowerShell — Change storage redundancy to geo-redundant storage (GRS)**
 
-```powershell
+```pwsh
 Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -SkuName Standard_GRS
 ```
 
@@ -1986,9 +2336,11 @@ Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -SkuName Standard_GRS
 - `-Name` — Name of the storage account.
 - `-SkuName` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Start a storage account redundancy migration.
+---
 
-```powershell
+**PowerShell — Start a storage account redundancy migration**
+
+```pwsh
 Start-AzStorageAccountMigration -ResourceGroupName RG1 -AccountName st1 -TargetSku Standard_ZRS
 ```
 
@@ -1998,9 +2350,11 @@ Start-AzStorageAccountMigration -ResourceGroupName RG1 -AccountName st1 -TargetS
 - `-AccountName` — Name of the storage account.
 - `-TargetSku` — New storage redundancy SKU for the account migration.
 
-**Purpose:** Change configuration settings of a storage account.
+---
 
-```powershell
+**PowerShell — Upgrade the storage account to general-purpose v2**
+
+```pwsh
 Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -UpgradeToStorageV2
 ```
 
@@ -2010,17 +2364,21 @@ Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -UpgradeToStorageV2
 - `-Name` — Name of the storage account.
 - `-UpgradeToStorageV2` — Upgrade a legacy storage account to general-purpose v2.
 
-**Purpose:** Change configuration settings of a storage account.
+---
 
-```powershell
+**PowerShell — Change storage redundancy to ZRS**
+
+```pwsh
 Set-AzStorageAccount ... -SkuName Standard_ZRS
 ```
 
 **Parameters:** `-SkuName` — Service SKU, which sets the supported features, capacity or redundancy.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for redundancy, access tiers and account upgrades.
+**Parameter or command fragment — Set the storage access tier to Cool**
 
 ```text
 -AccessTier Cool
@@ -2028,7 +2386,9 @@ Set-AzStorageAccount ... -SkuName Standard_ZRS
 
 **Parameters:** `-AccessTier` — Default access tier for blob data (for example, Hot or Cool).
 
-**Purpose:** Original parameter fragment for redundancy, access tiers and account upgrades.
+---
+
+**Parameter or command fragment — Set the storage access tier to Cool**
 
 ```text
 --access-tier Cool
@@ -2036,13 +2396,15 @@ Set-AzStorageAccount ... -SkuName Standard_ZRS
 
 **Parameters:** `--access-tier` — Default access tier for blob data (for example, Hot or Cool).
 
+---
+
 #### Firewall and Network Rules
 
 **Azure CLI**
 
-**Purpose:** Change storage account settings.
+**Azure CLI — Deny unmatched storage network traffic and allow trusted Azure services to bypass the firewall**
 
-```bash
+```shell
 az storage account update -n st1 --default-action Deny --bypass AzureServices
 ```
 
@@ -2052,9 +2414,11 @@ az storage account update -n st1 --default-action Deny --bypass AzureServices
 - `--default-action` — Default Allow or Deny action when no storage network rule matches.
 - `--bypass` — Trusted traffic or services excluded from storage firewall restrictions.
 
-**Purpose:** Add an allowed IP address or virtual network to the storage firewall.
+---
 
-```bash
+**Azure CLI — Allow a specific public IP range through the storage firewall**
+
+```shell
 az storage account network-rule add -n st1 --ip-address 203.0.113.0/24
 ```
 
@@ -2063,9 +2427,11 @@ az storage account network-rule add -n st1 --ip-address 203.0.113.0/24
 - `-n` — Name of the storage account.
 - `--ip-address` — IP address or IP range used by the rule or record.
 
-**Purpose:** Change storage account settings.
+---
 
-```bash
+**Azure CLI — Set the storage firewall default action to Deny, with an Azure services bypass**
+
+```shell
 az storage account update --default-action Deny --bypass AzureServices
 ```
 
@@ -2074,9 +2440,11 @@ az storage account update --default-action Deny --bypass AzureServices
 - `--default-action` — Default Allow or Deny action when no storage network rule matches.
 - `--bypass` — Trusted traffic or services excluded from storage firewall restrictions.
 
-**Purpose:** Add an allowed IP address or virtual network to the storage firewall.
+---
 
-```bash
+**Azure CLI — Allow a specific virtual network subnet through the storage firewall**
+
+```shell
 az storage account network-rule add --vnet-name vnet1 --subnet sub1
 ```
 
@@ -2085,11 +2453,13 @@ az storage account network-rule add --vnet-name vnet1 --subnet sub1
 - `--vnet-name` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change the storage firewall rule set, default action or bypass settings.
+**PowerShell — Configure the storage firewall to deny unmatched traffic and allow trusted Azure services**
 
-```powershell
+```pwsh
 Update-AzStorageAccountNetworkRuleSet -ResourceGroupName RG1 -Name st1 -DefaultAction Deny -Bypass AzureServices
 ```
 
@@ -2100,17 +2470,21 @@ Update-AzStorageAccountNetworkRuleSet -ResourceGroupName RG1 -Name st1 -DefaultA
 - `-DefaultAction` — Default Allow or Deny action when no storage network rule matches.
 - `-Bypass` — Trusted traffic or services excluded from storage firewall restrictions.
 
-**Purpose:** Allow an IP range or subnet in a storage account firewall.
+---
 
-```powershell
+**PowerShell — Allow an IP range through the storage firewall**
+
+```pwsh
 Add-AzStorageAccountNetworkRule ... -IPAddressOrRange 203.0.113.0/24
 ```
 
 **Parameters:** `-IPAddressOrRange` — IP address or IP range used by the rule or record.
 
-**Purpose:** Change the storage firewall rule set, default action or bypass settings.
+---
 
-```powershell
+**PowerShell — Configure the storage firewall default action and trusted-services bypass**
+
+```pwsh
 Update-AzStorageAccountNetworkRuleSet -DefaultAction Deny -Bypass AzureServices
 ```
 
@@ -2119,17 +2493,21 @@ Update-AzStorageAccountNetworkRuleSet -DefaultAction Deny -Bypass AzureServices
 - `-DefaultAction` — Default Allow or Deny action when no storage network rule matches.
 - `-Bypass` — Trusted traffic or services excluded from storage firewall restrictions.
 
-**Purpose:** Allow an IP range or subnet in a storage account firewall.
+---
 
-```powershell
+**PowerShell — Allow a subnet through the storage firewall by its resource ID**
+
+```pwsh
 Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <id>
 ```
 
 **Parameters:** `-VirtualNetworkResourceId` — Virtual network name, ID or object used by the operation.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for firewall and network rules.
+**Parameter or command fragment — Identify an allowed subnet by its resource ID**
 
 ```text
 -VirtualNetworkResourceId <subnet id>
@@ -2137,7 +2515,9 @@ Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <id>
 
 **Parameters:** `-VirtualNetworkResourceId` — Virtual network name, ID or object used by the operation.
 
-**Purpose:** Original parameter fragment for firewall and network rules.
+---
+
+**Parameter or command fragment — Identify an allowed subnet by VNet and subnet name**
 
 ```text
 --vnet-name vnet1 --subnet sub1
@@ -2148,7 +2528,9 @@ Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <id>
 - `--vnet-name` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Original parameter fragment for firewall and network rules.
+---
+
+**Parameter or command fragment — Specify the IP range for a storage firewall rule**
 
 ```text
 --ip-address 203.0.113.0/24
@@ -2156,7 +2538,9 @@ Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <id>
 
 **Parameters:** `--ip-address` — IP address or IP range used by the rule or record.
 
-**Purpose:** Original parameter fragment for firewall and network rules.
+---
+
+**Parameter or command fragment — Specify the IP address or range for a storage firewall rule**
 
 ```text
 -IPAddressOrRange ...
@@ -2164,13 +2548,15 @@ Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <id>
 
 **Parameters:** `-IPAddressOrRange` — IP address or IP range used by the rule or record.
 
+---
+
 #### Failover
 
 **Azure CLI**
 
-**Purpose:** Start storage account failover to the secondary region.
+**Azure CLI — Start storage account failover to the secondary region**
 
-```bash
+```shell
 az storage account failover -n st1 -g RG1
 ```
 
@@ -2179,11 +2565,13 @@ az storage account failover -n st1 -g RG1
 - `-n` — Name of the storage account.
 - `-g` — Name of the Azure resource group.
 
+---
+
 **PowerShell**
 
-**Purpose:** Start geo-redundant storage failover.
+**PowerShell — Start geo-redundant storage failover**
 
-```powershell
+```pwsh
 Invoke-AzStorageAccountFailover -ResourceGroupName RG1 -Name st1
 ```
 
@@ -2192,13 +2580,15 @@ Invoke-AzStorageAccountFailover -ResourceGroupName RG1 -Name st1
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-Name` — Name of the storage account to fail over.
 
+---
+
 #### Endpoints and Keys
 
 **Azure CLI**
 
-**Purpose:** Show the primary endpoints of a storage account.
+**Azure CLI — Show the primary endpoints of a storage account**
 
-```bash
+```shell
 az storage account show -n st1 --query primaryEndpoints
 ```
 
@@ -2208,19 +2598,23 @@ az storage account show -n st1 --query primaryEndpoints
 - `--query` — JMESPath expression used to filter or format the returned JSON.
 - `primaryEndpoints` — Select only the primary service endpoints from the response.
 
-**Purpose:** List access keys for the storage account.
+---
 
-```bash
+**Azure CLI — List access keys for the storage account**
+
+```shell
 az storage account keys list -n st1
 ```
 
 **Parameters:** `-n` — Name of the storage account.
 
+---
+
 **PowerShell**
 
-**Purpose:** Read the primary endpoints from the storage account object.
+**PowerShell — Read the primary endpoints from the storage account object**
 
-```powershell
+```pwsh
 (Get-AzStorageAccount -ResourceGroupName RG1 -Name st1).PrimaryEndpoints
 ```
 
@@ -2230,17 +2624,21 @@ az storage account keys list -n st1
 - `-Name` — Name of the storage account.
 - `.PrimaryEndpoints` — Read primary service endpoint properties.
 
-**Purpose:** Retrieve access keys for a storage account.
+---
 
-```powershell
+**PowerShell — Retrieve access keys for a storage account**
+
+```pwsh
 Get-AzStorageAccountKey
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Read the primary Blob Storage endpoint from the storage account object.
+---
 
-```powershell
+**PowerShell — Read the primary Blob Storage endpoint from the storage account object**
+
+```pwsh
 (Get-AzStorageAccount -ResourceGroupName RG1 -Name st1).PrimaryEndpoints.Blob
 ```
 
@@ -2250,13 +2648,15 @@ Get-AzStorageAccountKey
 - `-Name` — Name of the storage account.
 - `.PrimaryEndpoints.Blob` — Read the primary blob service endpoint URL.
 
+---
+
 #### Object replication
 
 **Azure CLI**
 
-**Purpose:** Create a blob object replication policy between accounts.
+**Azure CLI — Create a blob object replication policy between accounts**
 
-```bash
+```shell
 az storage account or-policy create --account-name dst --source-account src --source-container c1 --destination-container c2
 ```
 
@@ -2267,11 +2667,13 @@ az storage account or-policy create --account-name dst --source-account src --so
 - `--source-container` — Container containing blobs to replicate.
 - `--destination-container` — Container that receives replicated blobs.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a blob object replication policy.
+**PowerShell — Create a blob object replication policy**
 
-```powershell
+```pwsh
 New-AzStorageObjectReplicationPolicy -ResourceGroupName RG1 -StorageAccountName dst -SourceAccount src -Rule <regla>
 ```
 
@@ -2282,13 +2684,15 @@ New-AzStorageObjectReplicationPolicy -ResourceGroupName RG1 -StorageAccountName 
 - `-SourceAccount` — Source storage account for blob replication.
 - `-Rule` — Rule configuration object.
 
+---
+
 #### Storage Context and Authentication
 
 **PowerShell**
 
-**Purpose:** Create a storage context using the signed-in Microsoft Entra account.
+**PowerShell — Create a storage context using the signed-in Microsoft Entra account**
 
-```powershell
+```pwsh
 $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 ```
 
@@ -2297,9 +2701,11 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 - `-StorageAccountName` — Name of the storage account.
 - `-UseConnectedAccount` — Use the signed-in Microsoft Entra account for storage authentication.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+**Parameter or command fragment — Authenticate to storage with an account key**
 
 ```text
 -StorageAccountKey <key>
@@ -2307,7 +2713,9 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `-StorageAccountKey` — Access key for the storage account.
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+---
+
+**Parameter or command fragment — Authenticate to storage using a SAS token**
 
 ```text
 -SasToken <sas>
@@ -2315,7 +2723,9 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `-SasToken` — Shared access signature used to authenticate storage requests.
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+---
+
+**Parameter or command fragment — Use Microsoft Entra authentication for a storage operation**
 
 ```text
 --auth-mode login
@@ -2323,7 +2733,9 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+---
+
+**Parameter or command fragment — Specify the storage account key**
 
 ```text
 --account-key
@@ -2331,7 +2743,9 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `--account-key` — Access key for the storage account.
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+---
+
+**Parameter or command fragment — Specify a SAS token**
 
 ```text
 --sas-token
@@ -2339,7 +2753,9 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `--sas-token` — Shared access signature used to authenticate storage requests.
 
-**Purpose:** Original parameter fragment for storage context and authentication.
+---
+
+**Parameter or command fragment — Specify the storage connection string**
 
 ```text
 --connection-string
@@ -2347,15 +2763,17 @@ $ctx = New-AzStorageContext -StorageAccountName st1 -UseConnectedAccount
 
 **Parameters:** `--connection-string` — Storage connection string containing endpoint and authentication details.
 
+---
+
 ### 2.2. Storage Access, SAS and Permissions
 
 #### Account Keys
 
 **Azure CLI**
 
-**Purpose:** Regenerate a storage account access key.
+**Azure CLI — Regenerate a storage account access key**
 
-```bash
+```shell
 az storage account keys renew -n st1 -g RG1 --key primary
 ```
 
@@ -2365,9 +2783,11 @@ az storage account keys renew -n st1 -g RG1 --key primary
 - `-g` — Name of the Azure resource group.
 - `--key` — Select which storage account access key to renew.
 
-**Purpose:** Change storage account settings.
+---
 
-```bash
+**Azure CLI — Disable Shared Key authorization on a storage account**
+
+```shell
 az storage account update -n st1 --allow-shared-key-access false
 ```
 
@@ -2376,19 +2796,23 @@ az storage account update -n st1 --allow-shared-key-access false
 - `-n` — Name of the storage account.
 - `--allow-shared-key-access` — Allow or block access using storage account keys, including SAS signed with those keys.
 
-**Purpose:** Regenerate a storage account access key.
+---
 
-```bash
+**Azure CLI — Regenerate a storage account access key**
+
+```shell
 az storage account keys renew --key primary
 ```
 
 **Parameters:** `--key` — Select which storage account access key to renew.
 
+---
+
 **PowerShell**
 
-**Purpose:** Regenerate a storage account access key.
+**PowerShell — Regenerate a storage account access key**
 
-```powershell
+```pwsh
 New-AzStorageAccountKey -ResourceGroupName RG1 -Name st1 -KeyName key1
 ```
 
@@ -2398,9 +2822,11 @@ New-AzStorageAccountKey -ResourceGroupName RG1 -Name st1 -KeyName key1
 - `-Name` — Name of the storage account whose key is regenerated.
 - `-KeyName` — Select which storage account access key to renew.
 
-**Purpose:** Change configuration settings of a storage account.
+---
 
-```powershell
+**PowerShell — Disable Shared Key authorization on a storage account**
+
+```pwsh
 Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -AllowSharedKeyAccess $false
 ```
 
@@ -2410,21 +2836,25 @@ Set-AzStorageAccount -ResourceGroupName RG1 -Name st1 -AllowSharedKeyAccess $fal
 - `-Name` — Name of the storage account.
 - `-AllowSharedKeyAccess` — Allow or block access using storage account keys, including SAS signed with those keys.
 
-**Purpose:** Regenerate a storage account access key.
+---
 
-```powershell
+**PowerShell — Regenerate a storage account access key**
+
+```pwsh
 New-AzStorageAccountKey -KeyName key1
 ```
 
 **Parameters:** `-KeyName` — Select which storage account access key to renew.
 
+---
+
 #### SAS and Authentication
 
 **Azure CLI**
 
-**Purpose:** Generate a shared access signature for the storage account.
+**Azure CLI — Generate an HTTPS-only account SAS with read and list permissions for blobs and files**
 
-```bash
+```shell
 az storage account generate-sas --account-name st1 --services bf --resource-types sco --permissions rl --expiry 2026-12-31T00:00Z --https-only
 ```
 
@@ -2437,9 +2867,11 @@ az storage account generate-sas --account-name st1 --services bf --resource-type
 - `--expiry` — Date and time when the SAS becomes invalid.
 - `--https-only` — Require HTTPS instead of plain HTTP.
 
-**Purpose:** Generate a shared access signature for a blob container.
+---
 
-```bash
+**Azure CLI — Generate a container SAS with read and list permissions**
+
+```shell
 az storage container generate-sas -n c1 --permissions rl --expiry ... --account-name st1
 ```
 
@@ -2450,17 +2882,21 @@ az storage container generate-sas -n c1 --permissions rl --expiry ... --account-
 - `--expiry` — Date and time when the SAS becomes invalid.
 - `--account-name` — Name of the storage account.
 
-**Purpose:** Generate a shared access signature for a blob.
+---
 
-```bash
+**Azure CLI — Generate a shared access signature for a blob**
+
+```shell
 az storage blob generate-sas
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Generate a shared access signature for a blob container.
+---
 
-```bash
+**Azure CLI — Generate a user delegation SAS with read permission**
+
+```shell
 az storage container generate-sas -n c1 --permissions r --expiry ... --auth-mode login --as-user
 ```
 
@@ -2472,9 +2908,11 @@ az storage container generate-sas -n c1 --permissions r --expiry ... --auth-mode
 - `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 - `--as-user` — Request a user delegation SAS using Microsoft Entra credentials.
 
-**Purpose:** Generate a shared access signature for the storage account.
+---
 
-```bash
+**Azure CLI — Generate an HTTPS-only account SAS for Blob Storage**
+
+```shell
 az storage account generate-sas --services b --resource-types sco --permissions rl --expiry ... --https-only
 ```
 
@@ -2486,11 +2924,13 @@ az storage account generate-sas --services b --resource-types sco --permissions 
 - `--expiry` — Date and time when the SAS becomes invalid.
 - `--https-only` — Require HTTPS instead of plain HTTP.
 
+---
+
 **PowerShell**
 
-**Purpose:** Generate an account SAS for Azure Storage.
+**PowerShell — Generate an HTTPS-only account SAS for Blob and File services with seven-day expiry**
 
-```powershell
+```pwsh
 New-AzStorageAccountSASToken -Service Blob,File -ResourceType Service,Container,Object -Permission "rl" -ExpiryTime (Get-Date).AddDays(7) -Protocol HttpsOnly -Context $ctx
 ```
 
@@ -2503,9 +2943,11 @@ New-AzStorageAccountSASToken -Service Blob,File -ResourceType Service,Container,
 - `-Protocol` — Transport or application protocol used by the rule or test.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Generate a SAS for a blob container.
+---
 
-```powershell
+**PowerShell — Generate a SAS with read and list permissions for a blob container**
+
+```pwsh
 New-AzStorageContainerSASToken -Name c1 -Permission rl -ExpiryTime ... -Context $ctx
 ```
 
@@ -2516,9 +2958,11 @@ New-AzStorageContainerSASToken -Name c1 -Permission rl -ExpiryTime ... -Context 
 - `-ExpiryTime` — Date and time when the SAS becomes invalid.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Generate a SAS for a blob.
+---
 
-```powershell
+**PowerShell — Generate a read-only SAS for a blob**
+
+```pwsh
 New-AzStorageBlobSASToken -Container c1 -Blob f.txt -Permission r ...
 ```
 
@@ -2528,17 +2972,21 @@ New-AzStorageBlobSASToken -Container c1 -Blob f.txt -Permission r ...
 - `-Blob` — Name of the blob.
 - `-Permission` — Operations allowed by the SAS, such as read or list.
 
-**Purpose:** Generate a SAS for a blob container.
+---
 
-```powershell
+**PowerShell — Generate a SAS for a blob container**
+
+```pwsh
 New-AzStorageContainerSASToken ... -Context $ctx
 ```
 
 **Parameters:** `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Generate an account SAS for Azure Storage.
+---
 
-```powershell
+**PowerShell — Generate an account SAS for Blob Storage with read and list permissions**
+
+```pwsh
 New-AzStorageAccountSASToken -Service Blob -ResourceType Service,Container,Object -Permission rl -ExpiryTime ...
 ```
 
@@ -2549,25 +2997,31 @@ New-AzStorageAccountSASToken -Service Blob -ResourceType Service,Container,Objec
 - `-Permission` — Operations allowed by the SAS, such as read or list.
 - `-ExpiryTime` — Date and time when the SAS becomes invalid.
 
-**Purpose:** Generate a SAS for a blob container.
+---
 
-```powershell
+**PowerShell — Generate a SAS for a blob container**
+
+```pwsh
 New-AzStorageContainerSASToken
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a storage authentication context for data operations.
+---
 
-```powershell
+**PowerShell — Create a storage authentication context for data operations**
+
+```pwsh
 New-AzStorageContext -UseConnectedAccount
 ```
 
 **Parameters:** `-UseConnectedAccount` — Use the signed-in Microsoft Entra account for storage authentication.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for sas and authentication.
+**Parameter or command fragment — Use an existing stored access policy when generating a SAS**
 
 ```text
 -Policy p1
@@ -2575,7 +3029,9 @@ New-AzStorageContext -UseConnectedAccount
 
 **Parameters:** `-Policy` — Policy or policy file used by the operation.
 
-**Purpose:** Original parameter fragment for sas and authentication.
+---
+
+**Parameter or command fragment — Use a named stored access policy when generating a SAS**
 
 ```text
 --policy-name p1
@@ -2583,13 +3039,15 @@ New-AzStorageContext -UseConnectedAccount
 
 **Parameters:** `--policy-name` — Name of the backup policy or stored access policy.
 
+---
+
 #### Azure Files and AD DS
 
 **Azure CLI**
 
-**Purpose:** Change storage account settings.
+**Azure CLI — Configure Microsoft Entra Kerberos authentication for Azure Files**
 
-```bash
+```shell
 az storage account update -n st1 --enable-files-aadkerb true --domain-name contoso.com --domain-guid <guid>
 ```
 
@@ -2600,19 +3058,23 @@ az storage account update -n st1 --enable-files-aadkerb true --domain-name conto
 - `--domain-name` — DNS domain name.
 - `--domain-guid` — GUID that identifies the Active Directory domain.
 
+---
+
 **PowerShell**
 
-**Purpose:** Join the storage account to Active Directory for Azure Files authentication.
+**PowerShell — Join the storage account to Active Directory for Azure Files authentication**
 
-```powershell
+```pwsh
 Join-AzStorageAccount
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Join the storage account to Active Directory for Azure Files authentication.
+---
 
-```powershell
+**PowerShell — Join the storage account to Active Directory for Azure Files authentication**
+
+```pwsh
 Join-AzStorageAccount -ResourceGroupName RG1 -StorageAccountName st1 -DomainAccountType ComputerAccount
 ```
 
@@ -2622,9 +3084,11 @@ Join-AzStorageAccount -ResourceGroupName RG1 -StorageAccountName st1 -DomainAcco
 - `-StorageAccountName` — Name of the storage account.
 - `-DomainAccountType` — Type of Active Directory account used for the domain join.
 
+---
+
 **Other Tools**
 
-**Purpose:** View or manage Windows file and folder permissions (NTFS ACLs).
+**Windows CMD — View or manage Windows file and folder permissions (NTFS ACLs)**
 
 ```bat
 icacls
@@ -2632,7 +3096,9 @@ icacls
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Map an Azure file share to drive Z: on Windows.
+---
+
+**Windows CMD — Map an Azure file share to drive Z: on Windows**
 
 ```bat
 net use Z: \\st1.file.core.windows.net\share1 /user:Azure\st1 <clave>
@@ -2645,9 +3111,11 @@ net use Z: \\st1.file.core.windows.net\share1 /user:Azure\st1 <clave>
 - `/user:Azure\st1` — Account used to connect to the share.
 - `<clave>` — Placeholder for the storage account key.
 
-**Purpose:** Mount an Azure file share on Linux using CIFS/SMB.
+---
 
-```bash
+**Command line — Mount an Azure file share on Linux using CIFS/SMB**
+
+```shell
 mount -t cifs //st1.file.core.windows.net/share1 /mnt/share1 -o username=st1,password=<clave>,serverino
 ```
 
@@ -2661,7 +3129,9 @@ mount -t cifs //st1.file.core.windows.net/share1 /mnt/share1 -o username=st1,pas
 - `password=<clave>` — Storage account key placeholder.
 - `serverino` — Use server-provided inode numbers.
 
-**Purpose:** List or manage Windows network connections.
+---
+
+**Windows CMD — List or manage Windows network connections**
 
 ```bat
 net use
@@ -2669,13 +3139,15 @@ net use
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Stored access policy
 
 **Azure CLI**
 
-**Purpose:** Create a stored access policy for a blob container.
+**Azure CLI — Create a stored access policy for a blob container**
 
-```bash
+```shell
 az storage container policy create -c c1 -n p1 --permissions rl --expiry ...
 ```
 
@@ -2686,11 +3158,13 @@ az storage container policy create -c c1 -n p1 --permissions rl --expiry ...
 - `--permissions` — Allowed SAS operations or access level for the storage container.
 - `--expiry` — Date and time when the SAS becomes invalid.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a stored access policy for a container.
+**PowerShell — Create a stored access policy for a container**
 
-```powershell
+```pwsh
 New-AzStorageContainerStoredAccessPolicy -Container c1 -Policy p1 -Permission rl -ExpiryTime ...
 ```
 
@@ -2701,25 +3175,31 @@ New-AzStorageContainerStoredAccessPolicy -Container c1 -Policy p1 -Permission rl
 - `-Permission` — Operations allowed by the stored access policy.
 - `-ExpiryTime` — Date and time when the SAS becomes invalid.
 
-**Purpose:** Update a stored access policy for a blob container.
+---
 
-```powershell
+**PowerShell — Update a stored access policy for a blob container**
+
+```pwsh
 Set-AzStorageContainerStoredAccessPolicy
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a stored access policy for a container.
+---
 
-```powershell
+**PowerShell — Create a stored access policy for a container**
+
+```pwsh
 New-AzStorageContainerStoredAccessPolicy
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original shorthand for the removal command; the cmdlet name is incomplete.
+**Parameter or command fragment — Incomplete cmdlet name for removing a stored access policy**
 
 ```text
 Remove-...
@@ -2727,7 +3207,9 @@ Remove-...
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for updating the stored access policy.
+---
+
+**Parameter or command fragment — Subcommand fragment for updating a stored access policy**
 
 ```text
 update
@@ -2735,7 +3217,9 @@ update
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for deleting the stored access policy.
+---
+
+**Parameter or command fragment — Subcommand fragment for deleting a stored access policy**
 
 ```text
 delete
@@ -2743,13 +3227,15 @@ delete
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Data Roles and Anonymous Access
 
 **Azure CLI**
 
-**Purpose:** Assign an Azure RBAC role to a principal at a scope.
+**Azure CLI — Assign an Azure RBAC role to a principal at a scope**
 
-```bash
+```shell
 az role assignment create --assignee ana@contoso.com --role "Storage Blob Data Reader" --scope <id>
 ```
 
@@ -2759,17 +3245,21 @@ az role assignment create --assignee ana@contoso.com --role "Storage Blob Data R
 - `--role` — Name or ID of the RBAC role to assign or retrieve.
 - `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 
-**Purpose:** Change storage account settings.
+---
 
-```bash
+**Azure CLI — Allow blob public access to be configured at the storage account level**
+
+```shell
 az storage account update --allow-blob-public-access true
 ```
 
 **Parameters:** `--allow-blob-public-access` — Allow or block anonymous public access at storage account level.
 
-**Purpose:** Set the public access level on a blob container.
+---
 
-```bash
+**Azure CLI — Set the public access level on a blob container**
+
+```shell
 az storage container set-permission -n c1 --public-access blob
 ```
 
@@ -2778,11 +3268,13 @@ az storage container set-permission -n c1 --public-access blob
 - `-n` — Name of the blob container.
 - `--public-access` — Anonymous public access level for the blob container.
 
+---
+
 **PowerShell**
 
-**Purpose:** Assign an Azure RBAC role to a principal.
+**PowerShell — Assign an Azure RBAC role to a principal**
 
-```powershell
+```pwsh
 New-AzRoleAssignment -SignInName ana@contoso.com -RoleDefinitionName "Storage Blob Data Reader" -Scope <id cuenta o contenedor>
 ```
 
@@ -2792,17 +3284,21 @@ New-AzRoleAssignment -SignInName ana@contoso.com -RoleDefinitionName "Storage Bl
 - `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 - `-Scope` — Resource or hierarchy level where the role, policy or alert applies.
 
-**Purpose:** Change configuration settings of a storage account.
+---
 
-```powershell
+**PowerShell — Allow blob public access to be configured at the storage account level**
+
+```pwsh
 Set-AzStorageAccount ... -AllowBlobPublicAccess $true
 ```
 
 **Parameters:** `-AllowBlobPublicAccess` — Allow or block anonymous public access at storage account level.
 
-**Purpose:** Change the anonymous access level of a blob container.
+---
 
-```powershell
+**PowerShell — Change the anonymous access level of a blob container**
+
+```pwsh
 Set-AzStorageContainerAcl -Name c1 -Permission Blob
 ```
 
@@ -2811,23 +3307,27 @@ Set-AzStorageContainerAcl -Name c1 -Permission Blob
 - `-Name` — Name of the storage container.
 - `-Permission` — Public access level of the blob container.
 
+---
+
 ### 2.3. Blob Storage, Azure Files and File Sync
 
 #### AzCopy
 
 **Other Tools**
 
-**Purpose:** Authenticate AzCopy to Azure Storage with Microsoft Entra ID.
+**AzCopy — Authenticate AzCopy to Azure Storage with Microsoft Entra ID**
 
-```bash
+```shell
 azcopy login
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Copy files or blobs between supported source and destination locations.
+---
 
-```bash
+**AzCopy — Recursively copy local files to an Azure blob container**
+
+```shell
 azcopy copy "C:\datos" "https://st1.blob.core.windows.net/cont?<SAS>" --recursive
 ```
 
@@ -2836,9 +3336,11 @@ azcopy copy "C:\datos" "https://st1.blob.core.windows.net/cont?<SAS>" --recursiv
 - `--recursive` — Include files and folders inside subdirectories.
 - `Source and destination` — Local folder and destination blob container URL with its SAS.
 
-**Purpose:** Copy files or blobs between supported source and destination locations.
+---
 
-```bash
+**AzCopy — Recursively copy blobs from one storage container to another**
+
+```shell
 azcopy copy "https://src.blob.core.windows.net/c1?<SAS>" "https://dst.blob.core.windows.net/c2?<SAS>" --recursive
 ```
 
@@ -2847,9 +3349,11 @@ azcopy copy "https://src.blob.core.windows.net/c1?<SAS>" "https://dst.blob.core.
 - `--recursive` — Include files and folders inside subdirectories.
 - `Source and destination` — Blob container URLs and SAS tokens for the source and destination.
 
-**Purpose:** Synchronize files or blobs between a source and a destination.
+---
 
-```bash
+**AzCopy — Synchronize local files to Blob Storage and delete extra destination items**
+
+```shell
 azcopy sync "C:\datos" "https://st1.blob.core.windows.net/cont?<SAS>" --recursive --delete-destination=true
 ```
 
@@ -2859,9 +3363,11 @@ azcopy sync "C:\datos" "https://st1.blob.core.windows.net/cont?<SAS>" --recursiv
 - `--delete-destination` — Control whether files missing from the source are deleted at the destination.
 - `Source and destination` — Local folder and blob container URL to synchronize.
 
-**Purpose:** Copy files or blobs between supported source and destination locations.
+---
 
-```bash
+**AzCopy — Copy PDF files to the Cool tier, add MD5 hashes and limit transfer speed**
+
+```shell
 azcopy copy ... --block-blob-tier Cool --include-pattern "*.pdf" --put-md5 --cap-mbps 100
 ```
 
@@ -2873,65 +3379,81 @@ azcopy copy ... --block-blob-tier Cool --include-pattern "*.pdf" --put-md5 --cap
 - `--cap-mbps` — Maximum transfer bandwidth in megabits per second.
 - `...` — Source and destination arguments omitted in the original example.
 
-**Purpose:** Create a storage container or file share at the specified URL.
+---
 
-```bash
+**AzCopy — Create a storage container or file share at the specified URL**
+
+```shell
 azcopy make "https://st1.blob.core.windows.net/nuevo?<SAS>"
 ```
 
 **Parameters:** `Storage URL` — URL of the new container, with the SAS for authentication.
 
-**Purpose:** List items at a storage location.
+---
 
-```bash
+**AzCopy — List items at a storage location**
+
+```shell
 azcopy list ...
 ```
 
 **Parameters:** `...` — Storage location omitted in the original example.
 
-**Purpose:** Delete items from a storage location.
+---
 
-```bash
+**AzCopy — Delete items from a storage location**
+
+```shell
 azcopy remove ...
 ```
 
 **Parameters:** `...` — Storage location to delete from is omitted in the original example.
 
-**Purpose:** List AzCopy transfer jobs.
+---
 
-```bash
+**AzCopy — List AzCopy transfer jobs**
+
+```shell
 azcopy jobs list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Resume an existing AzCopy job.
+---
 
-```bash
+**AzCopy — Resume an existing AzCopy job**
+
+```shell
 azcopy jobs resume <jobId>
 ```
 
 **Parameters:** `<jobId>` — ID of the existing transfer job to resume.
 
-**Purpose:** Synchronize files or blobs between a source and a destination.
+---
 
-```bash
+**AzCopy — Synchronize files or blobs between a source and a destination**
+
+```shell
 azcopy sync
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Copy files or blobs between supported source and destination locations.
+---
 
-```bash
+**AzCopy — Copy files or blobs between supported source and destination locations**
+
+```shell
 azcopy copy
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Copy files or blobs between supported source and destination locations.
+---
 
-```bash
+**AzCopy — Recursively copy a local directory to Blob Storage**
+
+```shell
 azcopy copy "C:\d" "https://st1.blob.core.windows.net/c1?<SAS>" --recursive
 ```
 
@@ -2940,9 +3462,11 @@ azcopy copy "C:\d" "https://st1.blob.core.windows.net/c1?<SAS>" --recursive
 - `--recursive` — Include files and folders inside subdirectories.
 - `Source and destination` — Local folder and destination storage URL with its SAS.
 
-**Purpose:** Synchronize files or blobs between a source and a destination.
+---
 
-```bash
+**AzCopy — Synchronize storage data and delete extra items at the destination**
+
+```shell
 azcopy sync ... --delete-destination=true
 ```
 
@@ -2951,21 +3475,25 @@ azcopy sync ... --delete-destination=true
 - `--delete-destination` — Control whether files missing from the source are deleted at the destination.
 - `...` — Source and destination omitted in the original example.
 
-**Purpose:** Resume an existing AzCopy job.
+---
 
-```bash
+**AzCopy — Resume an existing AzCopy job**
+
+```shell
 azcopy jobs resume <id>
 ```
 
 **Parameters:** `<id>` — ID of the existing AzCopy job.
 
+---
+
 #### Containers and Blobs
 
 **Azure CLI**
 
-**Purpose:** Create a blob container.
+**Azure CLI — Create a blob container**
 
-```bash
+```shell
 az storage container create -n c1 --account-name st1 --auth-mode login
 ```
 
@@ -2975,9 +3503,11 @@ az storage container create -n c1 --account-name st1 --auth-mode login
 - `--account-name` — Name of the storage account.
 - `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```bash
+**Azure CLI — Upload a local file as a blob**
+
+```shell
 az storage blob upload -f a.pdf -c c1 -n a.pdf --tier Cool --account-name st1 --auth-mode login
 ```
 
@@ -2990,17 +3520,21 @@ az storage blob upload -f a.pdf -c c1 -n a.pdf --tier Cool --account-name st1 --
 - `--account-name` — Name of the storage account.
 - `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 
-**Purpose:** List blobs in a storage container.
+---
 
-```bash
+**Azure CLI — List blobs in a storage container**
+
+```shell
 az storage blob list -c c1
 ```
 
 **Parameters:** `-c` — Name of the blob container.
 
-**Purpose:** Create a blob container.
+---
 
-```bash
+**Azure CLI — Create a blob container**
+
+```shell
 az storage container create -n c1 --account-name st1 --auth-mode login [--public-access blob]
 ```
 
@@ -3011,9 +3545,11 @@ az storage container create -n c1 --account-name st1 --auth-mode login [--public
 - `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 - `--public-access` — Anonymous public access level for the blob container.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```bash
+**Azure CLI — Upload a local file as a blob**
+
+```shell
 az storage blob upload -f a.pdf -c c1 -n a.pdf --tier Cool
 ```
 
@@ -3024,43 +3560,53 @@ az storage blob upload -f a.pdf -c c1 -n a.pdf --tier Cool
 - `-n` — Name of the blob.
 - `--tier` — Blob access tier, such as Hot, Cool or Archive.
 
-**Purpose:** List blobs in a storage container.
+---
 
-```bash
+**Azure CLI — List blobs in a storage container**
+
+```shell
 az storage blob list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Download a blob to a local destination.
+---
 
-```bash
+**Azure CLI — Download a blob to a local destination**
+
+```shell
 az storage blob download
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Start copying a blob to a destination blob.
+---
 
-```bash
+**Azure CLI — Start copying a blob to a destination blob**
+
+```shell
 az storage blob copy start
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```bash
+**Azure CLI — Upload a local file as a blob**
+
+```shell
 az storage blob upload --auth-mode login
 ```
 
 **Parameters:** `--auth-mode` — Authentication method, such as Microsoft Entra sign-in or a storage key.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a blob container.
+**PowerShell — Create a blob container**
 
-```powershell
+```pwsh
 New-AzStorageContainer -Name c1 -Context $ctx
 ```
 
@@ -3069,9 +3615,11 @@ New-AzStorageContainer -Name c1 -Context $ctx
 - `-Name` — Name of the blob container.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```powershell
+**PowerShell — Upload a local file as a blob**
+
+```pwsh
 Set-AzStorageBlobContent -File .\a.pdf -Container c1 -Blob a.pdf -StandardBlobTier Cool -Context $ctx
 ```
 
@@ -3083,9 +3631,11 @@ Set-AzStorageBlobContent -File .\a.pdf -Container c1 -Blob a.pdf -StandardBlobTi
 - `-StandardBlobTier` — Access tier to apply to the block blob.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Get blobs in a storage container.
+---
 
-```powershell
+**PowerShell — Get blobs in a storage container**
+
+```pwsh
 Get-AzStorageBlob -Container c1 -Context $ctx
 ```
 
@@ -3094,9 +3644,11 @@ Get-AzStorageBlob -Container c1 -Context $ctx
 - `-Container` — Storage container name, or container instance object in a container group.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Create a blob container.
+---
 
-```powershell
+**PowerShell — Create a blob container**
+
+```pwsh
 New-AzStorageContainer -Name c1 -Context $ctx -Permission Blob
 ```
 
@@ -3106,9 +3658,11 @@ New-AzStorageContainer -Name c1 -Context $ctx -Permission Blob
 - `-Context` — Storage context containing account and authentication information.
 - `-Permission` — Allowed SAS operations or access level for the storage container.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```powershell
+**PowerShell — Upload a local file as a blob**
+
+```pwsh
 Set-AzStorageBlobContent -File a.pdf -Container c1 -StandardBlobTier Cool -Context $ctx
 ```
 
@@ -3119,45 +3673,55 @@ Set-AzStorageBlobContent -File a.pdf -Container c1 -StandardBlobTier Cool -Conte
 - `-StandardBlobTier` — Access tier to apply to the block blob.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Get blobs in a storage container.
+---
 
-```powershell
+**PowerShell — Get blobs in a storage container**
+
+```pwsh
 Get-AzStorageBlob
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Download a blob to the local file system.
+---
 
-```powershell
+**PowerShell — Download a blob to the local file system**
+
+```pwsh
 Get-AzStorageBlobContent
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Start copying a blob to another blob.
+---
 
-```powershell
+**PowerShell — Start copying a blob to another blob**
+
+```pwsh
 Start-AzStorageBlobCopy
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Upload a local file as a blob.
+---
 
-```powershell
+**PowerShell — Upload a local file as a blob**
+
+```pwsh
 Set-AzStorageBlobContent
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Change Access Tier and Rehydrate
 
 **Azure CLI**
 
-**Purpose:** Change a blob's access tier.
+**Azure CLI — Change a blob's access tier**
 
-```bash
+```shell
 az storage blob set-tier -c c1 -n a.pdf --tier Archive
 ```
 
@@ -3167,19 +3731,23 @@ az storage blob set-tier -c c1 -n a.pdf --tier Archive
 - `-n` — Name of the blob.
 - `--tier` — Blob access tier, such as Hot, Cool or Archive.
 
-**Purpose:** Change a blob's access tier.
+---
 
-```bash
+**Azure CLI — Change a blob's access tier**
+
+```shell
 az storage blob set-tier --tier Archive
 ```
 
 **Parameters:** `--tier` — Blob access tier, such as Hot, Cool or Archive.
 
+---
+
 **PowerShell**
 
-**Purpose:** Read a blob and move it to the Archive access tier.
+**PowerShell — Read a blob and move it to the Archive access tier**
 
-```powershell
+```pwsh
 $b = Get-AzStorageBlob -Container c1 -Blob a.pdf -Context $ctx; $b.BlobClient.SetAccessTier("Archive")
 ```
 
@@ -3191,9 +3759,11 @@ $b = Get-AzStorageBlob -Container c1 -Blob a.pdf -Context $ctx; $b.BlobClient.Se
 - `$b` — Variable holding the blob returned by the first command.
 - `"Archive"` — New blob access tier.
 
-**Purpose:** Illustrate rehydrating an archived blob to the Hot tier with high priority.
+---
 
-```powershell
+**PowerShell — Illustrate rehydrating an archived blob to the Hot tier with high priority**
+
+```pwsh
 SetAccessTier("Hot", $null, "High")
 ```
 
@@ -3203,9 +3773,11 @@ SetAccessTier("Hot", $null, "High")
 - `$null` — No optional request condition is supplied in the example.
 - `"High"` — Rehydration priority.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for change access tier and rehydrate.
+**Parameter or command fragment — Rehydrate an archived blob to the Hot tier with high priority**
 
 ```text
 --tier Hot --rehydrate-priority High
@@ -3216,13 +3788,15 @@ SetAccessTier("Hot", $null, "High")
 - `--tier` — Service pricing tier or blob access tier.
 - `--rehydrate-priority` — Priority of restoring an archived blob to an online tier.
 
+---
+
 #### Protection and Restore
 
 **Azure CLI**
 
-**Purpose:** Update blob service settings, such as versioning or soft delete.
+**Azure CLI — Enable blob and container soft delete and blob versioning**
 
-```bash
+```shell
 az storage account blob-service-properties update --account-name st1 --enable-delete-retention true --delete-retention-days 14 --enable-container-delete-retention true --container-delete-retention-days 14 --enable-versioning true
 ```
 
@@ -3235,9 +3809,11 @@ az storage account blob-service-properties update --account-name st1 --enable-de
 - `--container-delete-retention-days` — Number of days to retain a deleted blob container.
 - `--enable-versioning` — Enable or disable blob versioning.
 
-**Purpose:** Recover a soft-deleted blob.
+---
 
-```bash
+**Azure CLI — Recover a soft-deleted blob**
+
+```shell
 az storage blob undelete -c c1 -n a.pdf
 ```
 
@@ -3246,9 +3822,11 @@ az storage blob undelete -c c1 -n a.pdf
 - `-c` — Name of the blob container.
 - `-n` — Name of the blob.
 
-**Purpose:** Create a read-only point-in-time snapshot of a blob.
+---
 
-```bash
+**Azure CLI — Create a read-only point-in-time snapshot of a blob**
+
+```shell
 az storage blob snapshot -c c1 -n a.pdf
 ```
 
@@ -3257,9 +3835,11 @@ az storage blob snapshot -c c1 -n a.pdf
 - `-c` — Name of the blob container.
 - `-n` — Name of the blob.
 
-**Purpose:** Restore a soft-deleted blob container.
+---
 
-```bash
+**Azure CLI — Restore a soft-deleted blob container**
+
+```shell
 az storage container restore -n c1 --deleted-version <v>
 ```
 
@@ -3268,17 +3848,21 @@ az storage container restore -n c1 --deleted-version <v>
 - `-n` — Name of the blob container.
 - `--deleted-version` — Version identifier of the deleted container to restore.
 
-**Purpose:** Recover a soft-deleted blob.
+---
 
-```bash
+**Azure CLI — Recover a soft-deleted blob**
+
+```shell
 az storage blob undelete
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update blob service settings, such as versioning or soft delete.
+---
 
-```bash
+**Azure CLI — Enable blob and container soft delete and blob versioning**
+
+```shell
 az storage account blob-service-properties update --enable-delete-retention true --delete-retention-days 14 --enable-versioning true --enable-container-delete-retention true
 ```
 
@@ -3289,11 +3873,13 @@ az storage account blob-service-properties update --enable-delete-retention true
 - `--enable-versioning` — Enable or disable blob versioning.
 - `--enable-container-delete-retention` — Enable or disable container soft delete.
 
+---
+
 **PowerShell**
 
-**Purpose:** Enable soft delete for blobs.
+**PowerShell — Enable soft delete for blobs**
 
-```powershell
+```pwsh
 Enable-AzStorageBlobDeleteRetentionPolicy -ResourceGroupName RG1 -StorageAccountName st1 -RetentionDays 14
 ```
 
@@ -3303,25 +3889,31 @@ Enable-AzStorageBlobDeleteRetentionPolicy -ResourceGroupName RG1 -StorageAccount
 - `-StorageAccountName` — Name of the storage account.
 - `-RetentionDays` — Number of days that deleted data is kept before permanent removal.
 
-**Purpose:** Enable soft delete for blob containers.
+---
 
-```powershell
+**PowerShell — Enable soft delete for blob containers**
+
+```pwsh
 Enable-AzStorageContainerDeleteRetentionPolicy ... -RetentionDays 14
 ```
 
 **Parameters:** `-RetentionDays` — Number of days that deleted data is kept before permanent removal.
 
-**Purpose:** Update the blob service properties, such as versioning.
+---
 
-```powershell
+**PowerShell — Enable blob versioning**
+
+```pwsh
 Update-AzStorageBlobServiceProperty ... -IsVersioningEnabled $true
 ```
 
 **Parameters:** `-IsVersioningEnabled` — Enable or disable blob versioning.
 
-**Purpose:** Get blobs in a storage container.
+---
 
-```powershell
+**PowerShell — Get blobs in a storage container**
+
+```pwsh
 Get-AzStorageBlob -Container c1 -IncludeDeleted -Context $ctx
 ```
 
@@ -3331,53 +3923,65 @@ Get-AzStorageBlob -Container c1 -IncludeDeleted -Context $ctx
 - `-IncludeDeleted` — Include soft-deleted blobs in the results.
 - `-Context` — Storage context containing account and authentication information.
 
-**Purpose:** Recover a soft-deleted blob using the blob client object.
+---
 
-```powershell
+**PowerShell — Recover a soft-deleted blob using the blob client object**
+
+```pwsh
 $b.BlobBaseClient.Undelete()
 ```
 
 **Parameters:** `$b` — Blob object whose client performs the undelete operation.
 
-**Purpose:** Create a blob snapshot using the blob client object.
+---
 
-```powershell
+**PowerShell — Create a blob snapshot using the blob client object**
+
+```pwsh
 $b.BlobClient.CreateSnapshot()
 ```
 
 **Parameters:** `$b` — Blob object whose client creates the snapshot.
 
-**Purpose:** Enable soft delete for blobs.
+---
 
-```powershell
+**PowerShell — Enable soft delete for blobs**
+
+```pwsh
 Enable-AzStorageBlobDeleteRetentionPolicy -RetentionDays 14
 ```
 
 **Parameters:** `-RetentionDays` — Number of days that deleted data is kept before permanent removal.
 
-**Purpose:** Enable soft delete for blob containers.
+---
 
-```powershell
+**PowerShell — Enable soft delete for blob containers**
+
+```pwsh
 Enable-AzStorageContainerDeleteRetentionPolicy
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update the blob service properties, such as versioning.
+---
 
-```powershell
+**PowerShell — Enable blob versioning**
+
+```pwsh
 Update-AzStorageBlobServiceProperty -IsVersioningEnabled $true
 ```
 
 **Parameters:** `-IsVersioningEnabled` — Enable or disable blob versioning.
 
+---
+
 #### Lifecycle management
 
 **Azure CLI**
 
-**Purpose:** Create a lifecycle management policy for blob data.
+**Azure CLI — Create a lifecycle management policy for blob data**
 
-```bash
+```shell
 az storage account management-policy create --account-name st1 -g RG1 --policy @policy.json
 ```
 
@@ -3387,19 +3991,23 @@ az storage account management-policy create --account-name st1 -g RG1 --policy @
 - `-g` — Name of the Azure resource group.
 - `--policy` — JSON file containing the blob lifecycle management policy.
 
-**Purpose:** Create a lifecycle management policy for blob data.
+---
 
-```bash
+**Azure CLI — Create a lifecycle management policy for blob data**
+
+```shell
 az storage account management-policy create --policy @policy.json
 ```
 
 **Parameters:** `--policy` — JSON file containing the blob lifecycle management policy.
 
+---
+
 **PowerShell**
 
-**Purpose:** Apply a blob lifecycle policy built from a management policy rule.
+**PowerShell — Apply a blob lifecycle policy built from a management policy rule**
 
-```powershell
+```pwsh
 Set-AzStorageAccountManagementPolicy -ResourceGroupName RG1 -StorageAccountName st1 -Policy (New-AzStorageAccountManagementPolicyRule ...)
 ```
 
@@ -3409,17 +4017,21 @@ Set-AzStorageAccountManagementPolicy -ResourceGroupName RG1 -StorageAccountName 
 - `-StorageAccountName` — Name of the storage account.
 - `-Policy` — Lifecycle policy rule object applied to the storage account.
 
-**Purpose:** Apply a lifecycle management policy to a storage account.
+---
 
-```powershell
+**PowerShell — Apply a lifecycle management policy to a storage account**
+
+```pwsh
 Set-AzStorageAccountManagementPolicy
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for lifecycle management.
+**Parameter or command fragment — Specify a lifecycle management policy**
 
 ```text
 -Policy
@@ -3427,13 +4039,15 @@ Set-AzStorageAccountManagementPolicy
 
 **Parameters:** `-Policy` — Policy or policy file used by the operation.
 
+---
+
 #### Azure Files
 
 **Azure CLI**
 
-**Purpose:** Create an Azure file share through the management plane.
+**Azure CLI — Create an Azure file share through the management plane**
 
-```bash
+```shell
 az storage share-rm create --storage-account st1 -g RG1 -n share1 --quota 1024 --enabled-protocols SMB
 ```
 
@@ -3445,17 +4059,21 @@ az storage share-rm create --storage-account st1 -g RG1 -n share1 --quota 1024 -
 - `--quota` — Maximum size of the file share in GiB.
 - `--enabled-protocols` — Protocol(s) enabled for the Azure file share.
 
-**Purpose:** Create a point-in-time snapshot of an Azure file share.
+---
 
-```bash
+**Azure CLI — Create a point-in-time snapshot of an Azure file share**
+
+```shell
 az storage share-rm snapshot
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update file service settings, such as share soft delete.
+---
 
-```bash
+**Azure CLI — Enable Azure file share soft delete with 14-day retention**
+
+```shell
 az storage account file-service-properties update --account-name st1 --enable-delete-retention true --delete-retention-days 14
 ```
 
@@ -3465,9 +4083,11 @@ az storage account file-service-properties update --account-name st1 --enable-de
 - `--enable-delete-retention` — Enable or disable soft delete for the storage service.
 - `--delete-retention-days` — Number of days that deleted data is kept before permanent removal.
 
-**Purpose:** Create an Azure file share through the management plane.
+---
 
-```bash
+**Azure CLI — Create an Azure file share through the management plane**
+
+```shell
 az storage share-rm create --storage-account st1 -n share1 --quota 1024 --enabled-protocols SMB
 ```
 
@@ -3478,9 +4098,11 @@ az storage share-rm create --storage-account st1 -n share1 --quota 1024 --enable
 - `--quota` — Maximum size of the file share in GiB.
 - `--enabled-protocols` — Protocol(s) enabled for the Azure file share.
 
-**Purpose:** Upload a file to an Azure file share.
+---
 
-```bash
+**Azure CLI — Upload a file to an Azure file share**
+
+```shell
 az storage file upload -s share1 --source f.txt
 ```
 
@@ -3489,9 +4111,11 @@ az storage file upload -s share1 --source f.txt
 - `-s` — Name of the Azure file share.
 - `--source` — Path to the local file to upload.
 
-**Purpose:** Update file service settings, such as share soft delete.
+---
 
-```bash
+**Azure CLI — Enable Azure file share soft delete with 14-day retention**
+
+```shell
 az storage account file-service-properties update --enable-delete-retention true --delete-retention-days 14
 ```
 
@@ -3500,11 +4124,13 @@ az storage account file-service-properties update --enable-delete-retention true
 - `--enable-delete-retention` — Enable or disable soft delete for the storage service.
 - `--delete-retention-days` — Number of days that deleted data is kept before permanent removal.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure file share or a share snapshot through the management plane.
+**PowerShell — Create an Azure file share or a share snapshot through the management plane**
 
-```powershell
+```pwsh
 New-AzRmStorageShare -ResourceGroupName RG1 -StorageAccountName st1 -Name share1 -QuotaGiB 1024 -EnabledProtocol SMB
 ```
 
@@ -3516,17 +4142,21 @@ New-AzRmStorageShare -ResourceGroupName RG1 -StorageAccountName st1 -Name share1
 - `-QuotaGiB` — Maximum size of the file share in GiB.
 - `-EnabledProtocol` — Protocol(s) enabled for the Azure file share.
 
-**Purpose:** Create a file share snapshot using the displayed abbreviated example.
+---
 
-```powershell
+**PowerShell — Create a file share snapshot using the displayed abbreviated example**
+
+```pwsh
 New-AzRmStorageShare ... -Snapshot
 ```
 
 **Parameters:** `-Snapshot` — Create a snapshot of the file share.
 
-**Purpose:** Update the file service properties, such as share soft delete.
+---
 
-```powershell
+**PowerShell — Enable Azure file share soft delete with 14-day retention**
+
+```pwsh
 Update-AzStorageFileServiceProperty ... -EnableShareDeleteRetentionPolicy $true -ShareRetentionDays 14
 ```
 
@@ -3535,9 +4165,11 @@ Update-AzStorageFileServiceProperty ... -EnableShareDeleteRetentionPolicy $true 
 - `-EnableShareDeleteRetentionPolicy` — Enable soft delete for Azure file shares.
 - `-ShareRetentionDays` — Number of days to retain a deleted file share.
 
-**Purpose:** Create an Azure file share or a share snapshot through the management plane.
+---
 
-```powershell
+**PowerShell — Create an Azure file share or a share snapshot through the management plane**
+
+```pwsh
 New-AzRmStorageShare -ResourceGroupName RG1 -StorageAccountName st1 -Name share1 -QuotaGiB 1024
 ```
 
@@ -3548,25 +4180,31 @@ New-AzRmStorageShare -ResourceGroupName RG1 -StorageAccountName st1 -Name share1
 - `-Name` — Name of the Azure file share.
 - `-QuotaGiB` — Maximum size of the file share in GiB.
 
-**Purpose:** Upload a local file into an Azure file share.
+---
 
-```powershell
+**PowerShell — Upload a local file into an Azure file share**
+
+```pwsh
 Set-AzStorageFileContent
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a file share snapshot; the source does not show the share details.
+---
 
-```powershell
+**PowerShell — Create a file share snapshot; the source does not show the share details**
+
+```pwsh
 New-AzRmStorageShare -Snapshot
 ```
 
 **Parameters:** `-Snapshot` — Create a snapshot of the file share.
 
-**Purpose:** Update the file service properties, such as share soft delete.
+---
 
-```powershell
+**PowerShell — Enable Azure file share soft delete with 14-day retention**
+
+```pwsh
 Update-AzStorageFileServiceProperty -EnableShareDeleteRetentionPolicy $true -ShareRetentionDays 14
 ```
 
@@ -3575,45 +4213,55 @@ Update-AzStorageFileServiceProperty -EnableShareDeleteRetentionPolicy $true -Sha
 - `-EnableShareDeleteRetentionPolicy` — Enable soft delete for Azure file shares.
 - `-ShareRetentionDays` — Number of days to retain a deleted file share.
 
+---
+
 #### Azure File Sync
 
 **Azure CLI**
 
-**Purpose:** Original command group for managing Azure File Sync.
+**Azure CLI — Access the Azure CLI commands for managing Azure File Sync**
 
-```bash
+```shell
 az storagesync
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure Storage Sync Service.
+---
 
-```bash
+**Azure CLI — Create an Azure Storage Sync Service**
+
+```shell
 az storagesync create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a sync group for Azure File Sync.
+---
 
-```bash
+**Azure CLI — Create a sync group for Azure File Sync**
+
+```shell
 az storagesync sync-group create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a cloud endpoint that connects a sync group to an Azure file share.
+---
 
-```bash
+**Azure CLI — Create a cloud endpoint that connects a sync group to an Azure file share**
+
+```shell
 az storagesync sync-group cloud-endpoint create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a server endpoint for a synchronized local folder.
+---
 
-```bash
+**Azure CLI — Create a server endpoint for a synchronized local folder**
+
+```shell
 az storagesync sync-group server-endpoint create --cloud-tiering on --volume-free-space-percent 20 --tier-files-older-than-days 30
 ```
 
@@ -3623,43 +4271,53 @@ az storagesync sync-group server-endpoint create --cloud-tiering on --volume-fre
 - `--volume-free-space-percent` — Percentage of local disk space to keep free with cloud tiering.
 - `--tier-files-older-than-days` — Tier files that have not been accessed for this number of days.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Storage Sync Service.
+**PowerShell — Create a Storage Sync Service**
 
-```powershell
+```pwsh
 New-AzStorageSyncService
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Register a Windows Server with Azure File Sync.
+---
 
-```powershell
+**PowerShell — Register a Windows Server with Azure File Sync**
+
+```pwsh
 Register-AzStorageSyncServer
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure File Sync group.
+---
 
-```powershell
+**PowerShell — Create an Azure File Sync group**
+
+```pwsh
 New-AzStorageSyncGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Connect an Azure file share to an Azure File Sync group.
+---
 
-```powershell
+**PowerShell — Connect an Azure file share to an Azure File Sync group**
+
+```pwsh
 New-AzStorageSyncCloudEndpoint
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Connect a local folder on a registered server to a sync group.
+---
 
-```powershell
+**PowerShell — Connect a local folder on a registered server to a sync group**
+
+```pwsh
 New-AzStorageSyncServerEndpoint -ServerLocalPath D:\datos -CloudTiering -VolumeFreeSpacePercent 20 -TierFilesOlderThanDays 30
 ```
 
@@ -3670,13 +4328,17 @@ New-AzStorageSyncServerEndpoint -ServerLocalPath D:\datos -CloudTiering -VolumeF
 - `-VolumeFreeSpacePercent` — Percentage of local disk space to keep free with cloud tiering.
 - `-TierFilesOlderThanDays` — Tier files that have not been accessed for this number of days.
 
-**Purpose:** Trigger change detection on an Azure File Sync cloud endpoint.
+---
 
-```powershell
+**PowerShell — Trigger change detection on an Azure File Sync cloud endpoint**
+
+```pwsh
 Invoke-AzStorageSyncChangeDetection
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ## 3. Compute Resources
 
@@ -3686,9 +4348,9 @@ Invoke-AzStorageSyncChangeDetection
 
 **Azure CLI**
 
-**Purpose:** Deploy an ARM or Bicep template to an Azure resource group.
+**Azure CLI — Deploy main.bicep to RG1 using a Bicep parameter file**
 
-```bash
+```shell
 az deployment group create -g RG1 --template-file main.bicep --parameters main.bicepparam
 ```
 
@@ -3698,9 +4360,11 @@ az deployment group create -g RG1 --template-file main.bicep --parameters main.b
 - `--template-file` — Path to the ARM JSON or Bicep template.
 - `--parameters` — ARM or Bicep deployment parameter values or file.
 
-**Purpose:** Deploy an ARM or Bicep template at subscription scope.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template at subscription scope**
+
+```shell
 az deployment sub create -l westeurope --template-file main.bicep
 ```
 
@@ -3709,9 +4373,11 @@ az deployment sub create -l westeurope --template-file main.bicep
 - `-l` — Azure region of the resource or operation.
 - `--template-file` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Deploy an ARM or Bicep template at management group scope.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template at management group scope**
+
+```shell
 az deployment mg create -m mg-prod -l westeurope --template-file main.bicep
 ```
 
@@ -3721,17 +4387,21 @@ az deployment mg create -m mg-prod -l westeurope --template-file main.bicep
 - `-l` — Azure region of the resource or operation.
 - `--template-file` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Deploy an ARM or Bicep template at tenant scope.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template at tenant scope**
+
+```shell
 az deployment tenant create -l westeurope ...
 ```
 
 **Parameters:** `-l` — Azure region of the resource or operation.
 
-**Purpose:** Deploy an ARM or Bicep template to an Azure resource group.
+---
 
-```bash
+**Azure CLI — Deploy a Bicep template to RG1 in Incremental mode**
+
+```shell
 az deployment group create -g RG1 --template-file main.bicep --parameters main.bicepparam --mode Incremental
 ```
 
@@ -3742,25 +4412,31 @@ az deployment group create -g RG1 --template-file main.bicep --parameters main.b
 - `--parameters` — ARM or Bicep deployment parameter values or file.
 - `--mode` — Template deployment mode, such as Incremental or Complete; Complete may delete unlisted resources.
 
-**Purpose:** Deploy an ARM or Bicep template to an Azure resource group.
+---
 
-```bash
+**Azure CLI — Deploy a resource group template using a Template Spec ID**
+
+```shell
 az deployment group create --template-spec <id>
 ```
 
 **Parameters:** `--template-spec` — Resource ID of the template spec version to deploy.
 
-**Purpose:** Deploy an ARM or Bicep template at subscription scope.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template at subscription scope**
+
+```shell
 az deployment sub create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy an ARM or Bicep template at management group scope.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template at management group scope**
+
+```shell
 az deployment mg create -m mg1 -l westeurope ...
 ```
 
@@ -3769,27 +4445,33 @@ az deployment mg create -m mg1 -l westeurope ...
 - `-m` — ID of the target management group.
 - `-l` — Azure region of the resource or operation.
 
-**Purpose:** Deploy an ARM or Bicep template to an Azure resource group.
+---
 
-```bash
+**Azure CLI — Deploy an ARM or Bicep template to an Azure resource group**
+
+```shell
 az deployment group create
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Deploy a template at subscription scope.
+**PowerShell — Deploy a template at subscription scope**
 
-```powershell
+```pwsh
 New-AzDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy a template at management group scope.
+---
 
-```powershell
+**PowerShell — Deploy a template at management group scope**
+
+```pwsh
 New-AzManagementGroupDeployment -ManagementGroupId mg-prod -Location westeurope ...
 ```
 
@@ -3798,41 +4480,51 @@ New-AzManagementGroupDeployment -ManagementGroupId mg-prod -Location westeurope 
 - `-ManagementGroupId` — ID of the management group.
 - `-Location` — Azure region where the resource is managed or created.
 
-**Purpose:** Deploy an ARM or Bicep template at tenant scope.
+---
 
-```powershell
+**PowerShell — Deploy an ARM or Bicep template at tenant scope**
+
+```pwsh
 New-AzTenantDeployment ...
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy an ARM or Bicep template at subscription scope.
+---
 
-```powershell
+**PowerShell — Deploy an ARM or Bicep template at subscription scope**
+
+```pwsh
 New-AzSubscriptionDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy a template at management group scope.
+---
 
-```powershell
+**PowerShell — Deploy a template at management group scope**
+
+```pwsh
 New-AzManagementGroupDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy a template to a resource group, or preview changes with What-if.
+---
 
-```powershell
+**PowerShell — Deploy a template to a resource group, or preview changes with What-if**
+
+```pwsh
 New-AzResourceGroupDeployment
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for deployments and parameters.
+**Parameter or command fragment — Load deployment parameters from a JSON file**
 
 ```text
 --parameters @main.parameters.json
@@ -3840,7 +4532,9 @@ New-AzResourceGroupDeployment
 
 **Parameters:** `--parameters` — ARM or Bicep deployment parameter values or file.
 
-**Purpose:** Original parameter fragment for deployments and parameters.
+---
+
+**Parameter or command fragment — Pass a deployment parameter value directly in the CLI**
 
 ```text
 --parameters prefijo=contoso
@@ -3848,7 +4542,9 @@ New-AzResourceGroupDeployment
 
 **Parameters:** `--parameters` — ARM or Bicep deployment parameter values or file.
 
-**Purpose:** Original parameter fragment for deployments and parameters.
+---
+
+**Parameter or command fragment — Pass the prefijo deployment parameter directly in PowerShell**
 
 ```text
 -prefijo contoso
@@ -3856,7 +4552,9 @@ New-AzResourceGroupDeployment
 
 **Parameters:** `-prefijo` — User-defined template parameter for the resource name prefix.
 
-**Purpose:** Original parameter fragment for deployments and parameters.
+---
+
+**Parameter or command fragment — Use a remote ARM template and pass a parameter object**
 
 ```text
 -TemplateUri https://.../azuredeploy.json -TemplateParameterObject @{ prefijo = "contoso" }
@@ -3867,7 +4565,9 @@ New-AzResourceGroupDeployment
 - `-TemplateUri` — URI of the remote deployment template.
 - `-TemplateParameterObject` — PowerShell object containing deployment parameter values.
 
-**Purpose:** Original parameter fragment for deployments and parameters.
+---
+
+**Parameter or command fragment — Use a remote ARM template and pass an inline parameter**
 
 ```text
 --template-uri https://.../azuredeploy.json --parameters prefijo=contoso
@@ -3878,79 +4578,97 @@ New-AzResourceGroupDeployment
 - `--template-uri` — URI of the remote deployment template.
 - `--parameters` — ARM or Bicep deployment parameter values or file.
 
+---
+
 #### Bicep
 
 **Azure CLI**
 
-**Purpose:** Install the Bicep CLI for use with Azure CLI.
+**Azure CLI — Install the Bicep CLI for use with Azure CLI**
 
-```bash
+```shell
 az bicep install
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update the Bicep CLI.
+---
 
-```bash
+**Azure CLI — Update the Bicep CLI**
+
+```shell
 az bicep upgrade
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show the installed Bicep CLI version.
+---
 
-```bash
+**Azure CLI — Show the installed Bicep CLI version**
+
+```shell
 az bicep version
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Compile a Bicep file into an ARM JSON template.
+---
 
-```bash
+**Azure CLI — Compile a Bicep file into an ARM JSON template**
+
+```shell
 az bicep build --file main.bicep
 ```
 
 **Parameters:** `--file` — Path to the Bicep source file.
 
-**Purpose:** Convert an ARM JSON template into Bicep.
+---
 
-```bash
+**Azure CLI — Convert an ARM JSON template into Bicep**
+
+```shell
 az bicep decompile --file template.json
 ```
 
 **Parameters:** `--file` — Path to the ARM JSON template.
 
-**Purpose:** Compile a Bicep file into an ARM JSON template.
+---
 
-```bash
+**Azure CLI — Compile a Bicep file into an ARM JSON template**
+
+```shell
 az bicep build
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for compiling Bicep, converting an ARM template or upgrading Bicep.
+---
 
-```bash
+**Azure CLI — Bicep CLI shorthand for build, decompile and upgrade operations**
+
+```shell
 az bicep build / decompile / upgrade
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Convert an ARM JSON template into Bicep.
+---
 
-```bash
+**Azure CLI — Convert an ARM JSON template into Bicep**
+
+```shell
 az bicep decompile
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Deploy a template to a resource group, or preview changes with What-if.
+**PowerShell — Deploy main.bicep with a JSON parameter file to RG1**
 
-```powershell
+```pwsh
 New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -TemplateParameterFile main.parameters.json
 ```
 
@@ -3960,9 +4678,11 @@ New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -T
 - `-TemplateFile` — Path to the ARM JSON or Bicep template.
 - `-TemplateParameterFile` — Path to the deployment parameters file.
 
-**Purpose:** Deploy an ARM or Bicep template at subscription scope.
+---
 
-```powershell
+**PowerShell — Deploy an ARM or Bicep template at subscription scope**
+
+```pwsh
 New-AzSubscriptionDeployment -Location westeurope -TemplateFile main.bicep
 ```
 
@@ -3971,9 +4691,11 @@ New-AzSubscriptionDeployment -Location westeurope -TemplateFile main.bicep
 - `-Location` — Azure region where the resource is managed or created.
 - `-TemplateFile` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Deploy a template to a resource group, or preview changes with What-if.
+---
 
-```powershell
+**PowerShell — Deploy a Bicep template in Incremental mode with a JSON parameter file**
+
+```pwsh
 New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -TemplateParameterFile main.parameters.json -Mode Incremental
 ```
 
@@ -3984,9 +4706,11 @@ New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -T
 - `-TemplateParameterFile` — Path to the deployment parameters file.
 - `-Mode` — Template deployment mode, such as Incremental or Complete; Complete may delete unlisted resources.
 
-**Purpose:** Deploy a template with the original optional Complete and What-if examples.
+---
 
-```powershell
+**PowerShell — Show deployment syntax with optional Complete and What-if flags**
+
+```pwsh
 New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -TemplateParameterFile main.parameters.json [-Mode Complete] [-WhatIf]
 ```
 
@@ -3998,63 +4722,77 @@ New-AzResourceGroupDeployment -ResourceGroupName RG1 -TemplateFile main.bicep -T
 - `-Mode` — Template deployment mode, such as Incremental or Complete; Complete may delete unlisted resources.
 - `-WhatIf` — Preview deployment changes without applying them.
 
+---
+
 **Other Tools**
 
-**Purpose:** Compile Bicep into an ARM JSON template.
+**Bicep CLI — Compile Bicep into an ARM JSON template**
 
-```bash
+```shell
 bicep build
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Convert ARM JSON to Bicep.
+---
 
-```bash
+**Bicep CLI — Convert ARM JSON to Bicep**
+
+```shell
 bicep decompile
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Compile Bicep into an ARM JSON template.
+---
 
-```bash
+**Bicep CLI — Compile Bicep into an ARM JSON template**
+
+```shell
 bicep build main.bicep
 ```
 
 **Parameters:** `main.bicep` — Source Bicep file to compile.
 
-**Purpose:** Convert ARM JSON to Bicep.
+---
 
-```bash
+**Bicep CLI — Convert ARM JSON to Bicep**
+
+```shell
 bicep decompile template.json
 ```
 
 **Parameters:** `template.json` — ARM JSON template to decompile.
 
+---
+
 #### Validate and What-if
 
 **Azure CLI**
 
-**Purpose:** Preview the expected changes of a resource group deployment.
+**Azure CLI — Preview the expected changes of a resource group deployment**
 
-```bash
+```shell
 az deployment group what-if ...
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Validate a resource group template deployment.
+---
 
-```bash
+**Azure CLI — Validate a resource group template deployment**
+
+```shell
 az deployment group validate ...
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy an ARM or Bicep template to an Azure resource group.
+---
 
-```bash
+**Azure CLI — Show deployment syntax with optional Complete and What-if flags**
+
+```shell
 az deployment group create -g RG1 --template-file main.bicep --parameters main.bicepparam [--mode Complete] [--what-if]
 ```
 
@@ -4066,55 +4804,67 @@ az deployment group create -g RG1 --template-file main.bicep --parameters main.b
 - `--mode` — Template deployment mode, such as Incremental or Complete; Complete may delete unlisted resources.
 - `--what-if` — Preview deployment changes without applying them.
 
-**Purpose:** Validate a resource group template deployment.
+---
 
-```bash
+**Azure CLI — Validate a resource group template deployment**
+
+```shell
 az deployment group validate
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Preview the changes of a resource group deployment.
+**PowerShell — Preview the changes of a resource group deployment**
 
-```powershell
+```pwsh
 New-AzResourceGroupDeployment -WhatIf
 ```
 
 **Parameters:** `-WhatIf` — Preview deployment changes without applying them.
 
-**Purpose:** Validate a resource group template before deployment.
+---
 
-```powershell
+**PowerShell — Validate a resource group template before deployment**
+
+```pwsh
 Test-AzResourceGroupDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Preview the changes of a resource group deployment.
+---
 
-```powershell
+**PowerShell — Preview the changes of a resource group deployment**
+
+```pwsh
 New-AzResourceGroupDeployment ... -WhatIf
 ```
 
 **Parameters:** `-WhatIf` — Preview deployment changes without applying them.
 
-**Purpose:** Validate a resource group template before deployment.
+---
 
-```powershell
+**PowerShell — Validate a resource group template before deployment**
+
+```pwsh
 Test-AzResourceGroupDeployment ...
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Deployment History and Export
 
 **Azure CLI**
 
-**Purpose:** List deployment records in a resource group.
+**Azure CLI — List deployment records in a resource group**
 
-```bash
+```shell
 az deployment group list -g RG1 -o table
 ```
 
@@ -4123,33 +4873,41 @@ az deployment group list -g RG1 -o table
 - `-g` — Name of the Azure resource group.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** List the operations of a resource group deployment.
+---
 
-```bash
+**Azure CLI — List the operations of a resource group deployment**
+
+```shell
 az deployment operation group list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Delete a resource group deployment record, not the resources it created.
+---
 
-```bash
+**Azure CLI — Delete a resource group deployment record, not the resources it created**
+
+```shell
 az deployment group delete
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Export the configuration of a resource group as an ARM template.
+---
 
-```bash
+**Azure CLI — Export the configuration of a resource group as an ARM template**
+
+```shell
 az group export -n RG1 > rg.json
 ```
 
 **Parameters:** `-n` — Name of the resource group.
 
-**Purpose:** Export the template from a resource group deployment.
+---
 
-```bash
+**Azure CLI — Export the template from a resource group deployment**
+
+```shell
 az deployment group export -g RG1 -n d1
 ```
 
@@ -4158,43 +4916,53 @@ az deployment group export -g RG1 -n d1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the ARM deployment.
 
-**Purpose:** Export the configuration of a resource group as an ARM template.
+---
 
-```bash
+**Azure CLI — Export the configuration of a resource group as an ARM template**
+
+```shell
 az group export -n RG1
 ```
 
 **Parameters:** `-n` — Name of the resource group.
 
+---
+
 **PowerShell**
 
-**Purpose:** Get information about resource group deployments.
+**PowerShell — Get information about resource group deployments**
 
-```powershell
+```pwsh
 Get-AzResourceGroupDeployment -ResourceGroupName RG1
 ```
 
 **Parameters:** `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Get the individual operations of a deployment.
+---
 
-```powershell
+**PowerShell — Get the individual operations of a deployment**
+
+```pwsh
 Get-AzResourceGroupDeploymentOperation
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Delete a deployment record, not its deployed resources.
+---
 
-```powershell
+**PowerShell — Delete a deployment record, not its deployed resources**
+
+```pwsh
 Remove-AzResourceGroupDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Export resource group configuration as an ARM template.
+---
 
-```powershell
+**PowerShell — Export resource group configuration as an ARM template**
+
+```pwsh
 Export-AzResourceGroup -ResourceGroupName RG1 -Path .
 ```
 
@@ -4203,9 +4971,11 @@ Export-AzResourceGroup -ResourceGroupName RG1 -Path .
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-Path` — Local path where the exported ARM template is saved.
 
-**Purpose:** Save the template used in an ARM deployment.
+---
 
-```powershell
+**PowerShell — Save the template used in an ARM deployment**
+
+```pwsh
 Save-AzResourceGroupDeploymentTemplate -ResourceGroupName RG1 -DeploymentName d1
 ```
 
@@ -4214,29 +4984,35 @@ Save-AzResourceGroupDeploymentTemplate -ResourceGroupName RG1 -DeploymentName d1
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-DeploymentName` — Name of the ARM deployment.
 
-**Purpose:** Get information about resource group deployments.
+---
 
-```powershell
+**PowerShell — Get information about resource group deployments**
+
+```pwsh
 Get-AzResourceGroupDeployment
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Save the template used in an ARM deployment.
+---
 
-```powershell
+**PowerShell — Save the template used in an ARM deployment**
+
+```pwsh
 Save-AzResourceGroupDeploymentTemplate
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Template specs
 
 **Azure CLI**
 
-**Purpose:** Create a versioned Azure Template Spec.
+**Azure CLI — Create a versioned Azure Template Spec**
 
-```bash
+```shell
 az ts create --name ts1 --version 1.0 -g RG1 -l westeurope --template-file main.bicep
 ```
 
@@ -4248,9 +5024,11 @@ az ts create --name ts1 --version 1.0 -g RG1 -l westeurope --template-file main.
 - `-l` — Azure region of the resource or operation.
 - `--template-file` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Create a versioned Azure Template Spec.
+---
 
-```bash
+**Azure CLI — Create a versioned Azure Template Spec**
+
+```shell
 az ts create --name tsStorage --version 1.0 -g RG1 -l westeurope --template-file main.bicep
 ```
 
@@ -4262,9 +5040,11 @@ az ts create --name tsStorage --version 1.0 -g RG1 -l westeurope --template-file
 - `-l` — Azure region of the resource or operation.
 - `--template-file` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Create a versioned Azure Template Spec.
+---
 
-```bash
+**Azure CLI — Create a versioned Azure Template Spec**
+
+```shell
 az ts create -n ts1 --version 1.0 -g RG1 -l westeurope --template-file main.bicep
 ```
 
@@ -4276,11 +5056,13 @@ az ts create -n ts1 --version 1.0 -g RG1 -l westeurope --template-file main.bice
 - `-l` — Azure region of the resource or operation.
 - `--template-file` — Path to the ARM JSON or Bicep template.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Template Spec version.
+**PowerShell — Create an Azure Template Spec version**
 
-```powershell
+```pwsh
 New-AzTemplateSpec -Name ts1 -Version 1.0 -ResourceGroupName RG1 -Location westeurope -TemplateFile main.bicep
 ```
 
@@ -4292,29 +5074,35 @@ New-AzTemplateSpec -Name ts1 -Version 1.0 -ResourceGroupName RG1 -Location weste
 - `-Location` — Azure region where the resource is managed or created.
 - `-TemplateFile` — Path to the ARM JSON or Bicep template.
 
-**Purpose:** Create an Azure Template Spec version.
+---
 
-```powershell
+**PowerShell — Create an Azure Template Spec version**
+
+```pwsh
 New-AzTemplateSpec
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy a template to a resource group, or preview changes with What-if.
+---
 
-```powershell
+**PowerShell — Deploy a resource group template using a Template Spec ID**
+
+```pwsh
 New-AzResourceGroupDeployment -TemplateSpecId <id>
 ```
 
 **Parameters:** `-TemplateSpecId` — Resource ID of the template spec version to deploy.
 
+---
+
 #### Deployment stacks
 
 **Azure CLI**
 
-**Purpose:** Create a deployment stack at resource group scope to manage resource life cycles.
+**Azure CLI — Create a deployment stack at resource group scope to manage resource life cycles**
 
-```bash
+```shell
 az stack group create --name s1 -g RG1 --template-file main.bicep --action-on-unmanage deleteAll --deny-settings-mode denyDelete
 ```
 
@@ -4326,21 +5114,25 @@ az stack group create --name s1 -g RG1 --template-file main.bicep --action-on-un
 - `--action-on-unmanage` — Delete managed resources and resource groups when they are removed from stack management.
 - `--deny-settings-mode` — Deny deletion of resources protected by the deployment stack.
 
+---
+
 #### Providers and API Versions
 
 **Azure CLI**
 
-**Purpose:** Register a resource provider in the subscription.
+**Azure CLI — Register a resource provider in the subscription**
 
-```bash
+```shell
 az provider register --namespace Microsoft.X
 ```
 
 **Parameters:** `--namespace` — Resource provider namespace, such as Microsoft.Compute.
 
-**Purpose:** Show supported API versions for the virtual machine resource type.
+---
 
-```bash
+**Azure CLI — Show supported API versions for the virtual machine resource type**
+
+```shell
 az provider show -n Microsoft.Compute --query "resourceTypes[?resourceType=='virtualMachines'].apiVersions"
 ```
 
@@ -4349,113 +5141,139 @@ az provider show -n Microsoft.Compute --query "resourceTypes[?resourceType=='vir
 - `-n` — Resource provider namespace.
 - `--query` — Select API versions for virtual machine resources.
 
+---
+
 ### 3.2. Virtual Machines
 
 #### Images and Compute Gallery
 
 **Azure CLI**
 
-**Purpose:** Create an Azure Compute Gallery.
+**Azure CLI — Create an Azure Compute Gallery**
 
-```bash
+```shell
 az sig create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an image definition in a Compute Gallery.
+---
 
-```bash
+**Azure CLI — Create an image definition in a Compute Gallery**
+
+```shell
 az sig image-definition create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a gallery image version, with optional regional replication.
+---
 
-```bash
+**Azure CLI — Create a gallery image version, with optional regional replication**
+
+```shell
 az sig image-version create --target-regions westeurope northeurope
 ```
 
 **Parameters:** `--target-regions` — Azure regions where the image version is replicated.
 
-**Purpose:** Mark a prepared VM as generalized for image creation.
+---
 
-```bash
+**Azure CLI — Mark a prepared VM as generalized for image creation**
+
+```shell
 az vm generalize
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a gallery image version, with optional regional replication.
+---
 
-```bash
+**Azure CLI — Create a gallery image version, with optional regional replication**
+
+```shell
 az sig image-version create
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Compute Gallery.
+**PowerShell — Create an Azure Compute Gallery**
 
-```powershell
+```pwsh
 New-AzGallery
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a gallery image definition.
+---
 
-```powershell
+**PowerShell — Create a gallery image definition**
+
+```pwsh
 New-AzGalleryImageDefinition
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an image version in an Azure Compute Gallery.
+---
 
-```powershell
+**PowerShell — Create an image version in an Azure Compute Gallery**
+
+```pwsh
 New-AzGalleryImageVersion -TargetRegion ...
 ```
 
 **Parameters:** `-TargetRegion` — Azure regions where the image version is replicated.
 
-**Purpose:** Mark a prepared VM as generalized for image creation.
+---
 
-```powershell
+**PowerShell — Mark a prepared VM as generalized for image creation**
+
+```pwsh
 Set-AzVm -Generalized
 ```
 
 **Parameters:** `-Generalized` — Mark the VM as generalized for image creation.
 
-**Purpose:** Create an image version in an Azure Compute Gallery.
+---
 
-```powershell
+**PowerShell — Create an image version in an Azure Compute Gallery**
+
+```pwsh
 New-AzGalleryImageVersion
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Other Tools**
 
-**Purpose:** Remove provisioning information using the Azure Linux Agent.
+**Linux — Remove Azure Linux Agent provisioning information**
 
-```bash
+```shell
 waagent -deprovision
 ```
 
 **Parameters:** `-deprovision` — Remove machine-specific provisioning data before making a Linux VM image.
 
-**Purpose:** Remove provisioning information using the Azure Linux Agent.
+---
 
-```bash
+**Linux — Remove provisioning information and the last provisioned user account**
+
+```shell
 waagent -deprovision+user
 ```
 
 **Parameters:** `-deprovision+user` — Remove provisioning data and the last provisioned user account.
 
-**Purpose:** Prepare a Windows installation for deployment or image capture.
+---
+
+**Windows CMD — Prepare a Windows installation for deployment or image capture**
 
 ```bat
 sysprep /generalize
@@ -4463,7 +5281,9 @@ sysprep /generalize
 
 **Parameters:** `/generalize` — Remove machine-specific Windows information before image capture.
 
-**Purpose:** Prepare a Windows installation for deployment or image capture.
+---
+
+**Windows CMD — Prepare a Windows installation for deployment or image capture**
 
 ```bat
 sysprep
@@ -4471,21 +5291,25 @@ sysprep
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Move Resources
 
 **Azure CLI**
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+**Azure CLI — Move Azure resources to another resource group or subscription**
 
-```bash
+```shell
 az resource move
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+---
 
-```bash
+**Azure CLI — Move a VM, network interface and disk to RG2**
+
+```shell
 az resource move --destination-group RG2 --ids <vm> <nic> <disco>
 ```
 
@@ -4494,19 +5318,23 @@ az resource move --destination-group RG2 --ids <vm> <nic> <disco>
 - `--destination-group` — Resource group that receives the moved resources.
 - `--ids` — Full Azure resource ID(s) of the resources.
 
+---
+
 **PowerShell**
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+**PowerShell — Move Azure resources to another resource group or subscription**
 
-```powershell
+```pwsh
 Move-AzResource
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Move Azure resources to another resource group or subscription.
+---
 
-```powershell
+**PowerShell — Move a VM, network interface and disk to RG2**
+
+```pwsh
 Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <vm>,<nic>,<disco>
 ```
 
@@ -4515,13 +5343,15 @@ Move-AzResource -DestinationResourceGroupName RG2 -ResourceId <vm>,<nic>,<disco>
 - `-DestinationResourceGroupName` — Resource group that receives the moved resources.
 - `-ResourceId` — Full Azure resource ID of the target resource.
 
+---
+
 #### Extensions, Access and Run Command
 
 **Azure CLI**
 
-**Purpose:** Run a script or command inside a VM using the Azure VM Agent.
+**Azure CLI — Run a PowerShell script inside a VM using Azure Run Command**
 
-```bash
+```shell
 az vm run-command invoke --command-id RunPowerShellScript --scripts "..."
 ```
 
@@ -4530,9 +5360,11 @@ az vm run-command invoke --command-id RunPowerShellScript --scripts "..."
 - `--command-id` — Identifies the predefined Run Command script or shell type.
 - `--scripts` — Script or commands to execute inside the VM.
 
-**Purpose:** Run a script or command inside a VM using the Azure VM Agent.
+---
 
-```bash
+**Azure CLI — Run sudo apt update inside a Linux VM using Azure Run Command**
+
+```shell
 az vm run-command invoke -g RG1 -n vm1 --command-id RunShellScript --scripts "sudo apt update"
 ```
 
@@ -4543,9 +5375,11 @@ az vm run-command invoke -g RG1 -n vm1 --command-id RunShellScript --scripts "su
 - `--command-id` — Identifies the predefined Run Command script or shell type.
 - `--scripts` — Script or commands to execute inside the VM.
 
-**Purpose:** Update a user account on the VM.
+---
 
-```bash
+**Azure CLI — Update the azureuser account password through Azure VM access management**
+
+```shell
 az vm user update -g RG1 -n vm1 -u azureuser -p <pwd>
 ```
 
@@ -4556,9 +5390,11 @@ az vm user update -g RG1 -n vm1 -u azureuser -p <pwd>
 - `-u` — Name of the VM user to update.
 - `-p` — Password for the specified VM user.
 
-**Purpose:** Install or update a VM extension.
+---
 
-```bash
+**Azure CLI — Install or update the Custom Script Extension on a VM**
+
+```shell
 az vm extension set -g RG1 --vm-name vm1 --name CustomScriptExtension --publisher Microsoft.Compute --settings '{...}'
 ```
 
@@ -4570,9 +5406,11 @@ az vm extension set -g RG1 --vm-name vm1 --name CustomScriptExtension --publishe
 - `--publisher` — Publisher of the VM extension.
 - `--settings` — JSON configuration sent to the VM extension.
 
-**Purpose:** Update a user account on the VM.
+---
 
-```bash
+**Azure CLI — Update the azureuser VM account password**
+
+```shell
 az vm user update -u azureuser -p <pwd>
 ```
 
@@ -4581,27 +5419,33 @@ az vm user update -u azureuser -p <pwd>
 - `-u` — Name of the VM user to update.
 - `-p` — Password for the specified VM user.
 
-**Purpose:** Enable boot diagnostics to help troubleshoot VM startup.
+---
 
-```bash
+**Azure CLI — Enable boot diagnostics to help troubleshoot VM startup**
+
+```shell
 az vm boot-diagnostics enable
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Reset or update VM access credentials.
+**PowerShell — Reset or update VM access credentials**
 
-```powershell
+```pwsh
 Set-AzVMAccessExtension
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Run a custom script on a VM using an extension.
+---
 
-```powershell
+**PowerShell — Run a custom script on a VM using an extension**
+
+```pwsh
 Set-AzVMCustomScriptExtension -FileUri ... -Run install.ps1 -Name cse ...
 ```
 
@@ -4611,13 +5455,15 @@ Set-AzVMCustomScriptExtension -FileUri ... -Run install.ps1 -Name cse ...
 - `-Run` — Script or command to execute after the extension downloads the files.
 - `-Name` — Name of the VM extension.
 
+---
+
 #### Create a VM
 
 **Azure CLI**
 
-**Purpose:** Create an Azure virtual machine.
+**Azure CLI — Create an Ubuntu VM in zone 1 with SSH enabled and generated SSH keys**
 
-```bash
+```shell
 az vm create -g RG1 -n vm1 --image Ubuntu2204 --size Standard_D2s_v5 --admin-username azureuser --generate-ssh-keys --zone 1 --nsg-rule SSH
 ```
 
@@ -4632,9 +5478,11 @@ az vm create -g RG1 -n vm1 --image Ubuntu2204 --size Standard_D2s_v5 --admin-use
 - `--zone` — Availability zone number(s) for the resource.
 - `--nsg-rule` — Initial NSG rule to allow when creating the VM.
 
-**Purpose:** Create an Azure virtual machine.
+---
 
-```bash
+**Azure CLI — Create an Ubuntu VM in zone 1 in an existing virtual network and subnet**
+
+```shell
 az vm create -g RG1 -n vm1 --image Ubuntu2204 --size Standard_D2s_v5 --admin-username azureuser --generate-ssh-keys --zone 1 --vnet-name vnet1 --subnet sub1 --public-ip-address "" --nsg-rule NONE
 ```
 
@@ -4652,11 +5500,13 @@ az vm create -g RG1 -n vm1 --image Ubuntu2204 --size Standard_D2s_v5 --admin-use
 - `--public-ip-address` — An empty value creates the VM without a public IP address.
 - `--nsg-rule` — Do not create a default NSG rule for VM access.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure virtual machine.
+**PowerShell — Create a Windows Server 2022 VM in zone 1 using the specified credentials and settings**
 
-```powershell
+```pwsh
 New-AzVM -ResourceGroupName RG1 -Name vm1 -Location westeurope -Image Win2022Datacenter -Size Standard_D2s_v5 -Credential (Get-Credential) -Zone 1 -OpenPorts 3389
 ```
 
@@ -4671,9 +5521,11 @@ New-AzVM -ResourceGroupName RG1 -Name vm1 -Location westeurope -Image Win2022Dat
 - `-Zone` — Availability zone number(s) for the resource.
 - `-OpenPorts` — Inbound ports to open for VM access.
 
-**Purpose:** Build a VM configuration object before deployment.
+---
 
-```powershell
+**PowerShell — Build a VM configuration object before deployment**
+
+```pwsh
 New-AzVMConfig -VMName vm1 -VMSize ...
 ```
 
@@ -4682,41 +5534,51 @@ New-AzVMConfig -VMName vm1 -VMSize ...
 - `-VMName` — Target virtual machine name or object.
 - `-VMSize` — VM size or compute SKU.
 
-**Purpose:** Set operating system and administrator settings in a VM configuration.
+---
 
-```powershell
+**PowerShell — Set operating system and administrator settings in a VM configuration**
+
+```pwsh
 Set-AzVMOperatingSystem
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Select the operating system image in a VM configuration.
+---
 
-```powershell
+**PowerShell — Select the operating system image in a VM configuration**
+
+```pwsh
 Set-AzVMSourceImage
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Add a network interface to a VM configuration.
+---
 
-```powershell
+**PowerShell — Add a network interface to a VM configuration**
+
+```pwsh
 Add-AzVMNetworkInterface
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure virtual machine.
+---
 
-```powershell
+**PowerShell — Create a VM from an existing PowerShell configuration object**
+
+```pwsh
 New-AzVM -VM $vm
 ```
 
 **Parameters:** `-VM` — Target virtual machine name or object.
 
-**Purpose:** Run a script on a VM using Azure Run Command.
+---
 
-```powershell
+**PowerShell — Run fix.ps1 inside a VM using Azure Run Command**
+
+```pwsh
 Invoke-AzVMRunCommand -ResourceGroupName RG1 -VMName vm1 -CommandId RunPowerShellScript -ScriptPath fix.ps1
 ```
 
@@ -4727,25 +5589,31 @@ Invoke-AzVMRunCommand -ResourceGroupName RG1 -VMName vm1 -CommandId RunPowerShel
 - `-CommandId` — Identifies the predefined Run Command script or shell type.
 - `-ScriptPath` — Local path of the script to run on the VM.
 
-**Purpose:** Create a VM with the legacy AzureRM module (retired).
+---
 
-```powershell
+**PowerShell — Create a VM with the legacy AzureRM module (retired)**
+
+```pwsh
 New-AzureRmVM
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Apply VM configuration changes.
+---
 
-```powershell
+**PowerShell — Apply VM configuration changes**
+
+```pwsh
 Update-AzVM
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure virtual machine.
+---
 
-```powershell
+**PowerShell — Create a Windows Server 2022 VM in zone 1 with the specified network settings**
+
+```pwsh
 New-AzVM -ResourceGroupName RG1 -Name vm1 -Location westeurope -Image Win2022Datacenter -Size Standard_D2s_v5 -Credential (Get-Credential) -Zone 1 -VirtualNetworkName vnet1 -SubnetName sub1
 ```
 
@@ -4761,9 +5629,11 @@ New-AzVM -ResourceGroupName RG1 -Name vm1 -Location westeurope -Image Win2022Dat
 - `-VirtualNetworkName` — Virtual network name, ID or object used by the operation.
 - `-SubnetName` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Run a script on a VM using Azure Run Command.
+---
 
-```powershell
+**PowerShell — Run fix.ps1 inside a VM using Azure Run Command**
+
+```pwsh
 Invoke-AzVMRunCommand -CommandId RunPowerShellScript -ScriptPath fix.ps1
 ```
 
@@ -4772,29 +5642,35 @@ Invoke-AzVMRunCommand -CommandId RunPowerShellScript -ScriptPath fix.ps1
 - `-CommandId` — Identifies the predefined Run Command script or shell type.
 - `-ScriptPath` — Local path of the script to run on the VM.
 
-**Purpose:** Configure VM boot diagnostics.
+---
 
-```powershell
+**PowerShell — Configure VM boot diagnostics**
+
+```pwsh
 Set-AzVMBootDiagnostic -Enable
 ```
 
 **Parameters:** `-Enable` — Enable boot diagnostics.
 
-**Purpose:** Create an Azure virtual machine.
+---
 
-```powershell
+**PowerShell — Create an Azure virtual machine**
+
+```pwsh
 New-AzVM
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Disks and Snapshots
 
 **Azure CLI**
 
-**Purpose:** Attach a managed data disk to a VM.
+**Azure CLI — Attach a managed data disk to a VM**
 
-```bash
+```shell
 az vm disk attach -g RG1 --vm-name vm1 --name d1 --new --size-gb 256 --sku Premium_LRS
 ```
 
@@ -4807,25 +5683,31 @@ az vm disk attach -g RG1 --vm-name vm1 --name d1 --new --size-gb 256 --sku Premi
 - `--size-gb` — Size of the managed disk in GB.
 - `--sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Detach a data disk from a VM.
+---
 
-```bash
+**Azure CLI — Detach a data disk from a VM**
+
+```shell
 az vm disk detach
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a snapshot of a managed disk.
+---
 
-```bash
+**Azure CLI — Create a snapshot of a managed disk**
+
+```shell
 az snapshot create --source d1
 ```
 
 **Parameters:** `--source` — ID or name of the source disk or snapshot.
 
-**Purpose:** Change the settings of a managed disk.
+---
 
-```bash
+**Azure CLI — Increase the managed disk size to 512 GB**
+
+```shell
 az disk update -n d1 --size-gb 512
 ```
 
@@ -4834,17 +5716,21 @@ az disk update -n d1 --size-gb 512
 - `-n` — Name of the managed disk.
 - `--size-gb` — Size of the managed disk in GB.
 
-**Purpose:** Change the settings of a managed disk.
+---
 
-```bash
+**Azure CLI — Change a managed disk to Premium LRS**
+
+```shell
 az disk update --sku Premium_LRS
 ```
 
 **Parameters:** `--sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Create a snapshot of a managed disk.
+---
 
-```bash
+**Azure CLI — Create a snapshot of a managed disk**
+
+```shell
 az snapshot create -g RG1 -n snap1 --source d1
 ```
 
@@ -4854,27 +5740,33 @@ az snapshot create -g RG1 -n snap1 --source d1
 - `-n` — Name of the disk snapshot.
 - `--source` — ID or name of the source disk or snapshot.
 
-**Purpose:** Create an Azure managed disk.
+---
 
-```bash
+**Azure CLI — Create an Azure managed disk**
+
+```shell
 az disk create --source snap1
 ```
 
 **Parameters:** `--source` — ID or name of the source disk or snapshot.
 
+---
+
 **PowerShell**
 
-**Purpose:** Set operating system disk properties in a VM configuration.
+**PowerShell — Set operating system disk properties in a VM configuration**
 
-```powershell
+```pwsh
 Set-AzVMOSDisk
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Add an empty data disk to a VM configuration and apply the update.
+---
 
-```powershell
+**PowerShell — Add an empty data disk to a VM configuration and apply the update**
+
+```pwsh
 Add-AzVMDataDisk -VM $vm -Name d1 -Lun 0 -CreateOption Empty -DiskSizeInGB 256 -StorageAccountType Premium_LRS; Update-AzVM
 ```
 
@@ -4887,49 +5779,61 @@ Add-AzVMDataDisk -VM $vm -Name d1 -Lun 0 -CreateOption Empty -DiskSizeInGB 256 -
 - `-DiskSizeInGB` — Size of the disk in GB.
 - `-StorageAccountType` — Disk storage SKU, such as Premium_LRS.
 
-**Purpose:** Create a managed disk snapshot.
+---
 
-```powershell
+**PowerShell — Create a managed disk snapshot**
+
+```pwsh
 New-AzSnapshot
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Build an object containing changes to a managed disk.
+---
 
-```powershell
+**PowerShell — Build an object containing changes to a managed disk**
+
+```pwsh
 New-AzDiskUpdateConfig -DiskSizeGB 512
 ```
 
 **Parameters:** `-DiskSizeGB` — Size of the disk in GB.
 
-**Purpose:** Apply configuration changes to a managed disk.
+---
 
-```powershell
+**PowerShell — Apply configuration changes to a managed disk**
+
+```pwsh
 Update-AzDisk
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Add a data disk to a VM configuration.
+---
 
-```powershell
+**PowerShell — Add a data disk to a VM configuration**
+
+```pwsh
 Add-AzVMDataDisk
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Detach a data disk from a VM configuration.
+---
 
-```powershell
+**PowerShell — Detach a data disk from a VM configuration**
+
+```pwsh
 Remove-AzVMDataDisk
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update the managed disk using a disk size configuration.
+---
 
-```powershell
+**PowerShell — Update the managed disk using a disk size configuration**
+
+```pwsh
 Update-AzDisk -ResourceGroupName RG1 -DiskName d1 -DiskUpdate (New-AzDiskUpdateConfig -DiskSizeGB 512)
 ```
 
@@ -4940,21 +5844,25 @@ Update-AzDisk -ResourceGroupName RG1 -DiskName d1 -DiskUpdate (New-AzDiskUpdateC
 - `-DiskUpdate` — Disk configuration object containing the changes to apply.
 - `-DiskSizeGB` — Size of the disk in GB.
 
-**Purpose:** Create a managed disk.
+---
 
-```powershell
+**PowerShell — Create a managed disk**
+
+```pwsh
 New-AzDisk
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Availability sets
 
 **Azure CLI**
 
-**Purpose:** Create an Azure virtual machine.
+**Azure CLI — Create a VM with a private network connection, no public IP, an availability set and specified disk sizes**
 
-```bash
+```shell
 az vm create ... --vnet-name vnet1 --subnet sub1 --public-ip-address "" --availability-set as1 --os-disk-size-gb 256 --data-disk-sizes-gb 128 --license-type Windows_Server
 ```
 
@@ -4968,9 +5876,11 @@ az vm create ... --vnet-name vnet1 --subnet sub1 --public-ip-address "" --availa
 - `--data-disk-sizes-gb` — Sizes of the data disks in GB.
 - `--license-type` — Operating system license type, such as Windows Server with Azure Hybrid Benefit.
 
-**Purpose:** Create an availability set to distribute VMs across fault and update domains.
+---
 
-```bash
+**Azure CLI — Create an availability set to distribute VMs across fault and update domains**
+
+```shell
 az vm availability-set create -g RG1 -n as1 --platform-fault-domain-count 2 --platform-update-domain-count 5
 ```
 
@@ -4981,9 +5891,11 @@ az vm availability-set create -g RG1 -n as1 --platform-fault-domain-count 2 --pl
 - `--platform-fault-domain-count` — Number of fault domains used by the availability set.
 - `--platform-update-domain-count` — Number of update domains used by the availability set.
 
-**Purpose:** Create an availability set to distribute VMs across fault and update domains.
+---
 
-```bash
+**Azure CLI — Create an availability set to distribute VMs across fault and update domains**
+
+```shell
 az vm availability-set create -n as1 -g RG1 --platform-fault-domain-count 2 --platform-update-domain-count 5
 ```
 
@@ -4994,11 +5906,13 @@ az vm availability-set create -n as1 -g RG1 --platform-fault-domain-count 2 --pl
 - `--platform-fault-domain-count` — Number of fault domains used by the availability set.
 - `--platform-update-domain-count` — Number of update domains used by the availability set.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an availability set for VMs.
+**PowerShell — Create an availability set for VMs**
 
-```powershell
+```pwsh
 New-AzAvailabilitySet -ResourceGroupName RG1 -Name as1 -Location westeurope -PlatformFaultDomainCount 2 -PlatformUpdateDomainCount 5 -Sku Aligned
 ```
 
@@ -5011,9 +5925,11 @@ New-AzAvailabilitySet -ResourceGroupName RG1 -Name as1 -Location westeurope -Pla
 - `-PlatformUpdateDomainCount` — Number of update domains used by the availability set.
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Create an availability set for VMs.
+---
 
-```powershell
+**PowerShell — Create an availability set for VMs**
+
+```pwsh
 New-AzAvailabilitySet -Sku Aligned -PlatformFaultDomainCount 2 -PlatformUpdateDomainCount 5
 ```
 
@@ -5023,13 +5939,15 @@ New-AzAvailabilitySet -Sku Aligned -PlatformFaultDomainCount 2 -PlatformUpdateDo
 - `-PlatformFaultDomainCount` — Number of fault domains used by the availability set.
 - `-PlatformUpdateDomainCount` — Number of update domains used by the availability set.
 
+---
+
 #### Status and Queries
 
 **Azure CLI**
 
-**Purpose:** List Azure virtual machines.
+**Azure CLI — List Azure virtual machines**
 
-```bash
+```shell
 az vm list -d -o table
 ```
 
@@ -5038,17 +5956,21 @@ az vm list -d -o table
 - `-d` — Include additional runtime details, such as power state and IP addresses.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** List VM sizes available in a region.
+---
 
-```bash
+**Azure CLI — List VM sizes available in a region**
+
+```shell
 az vm list-sizes -l westeurope
 ```
 
 **Parameters:** `-l` — Azure region of the resource or operation.
 
-**Purpose:** Show the public IP addresses of the selected VM.
+---
 
-```bash
+**Azure CLI — Show the public IP addresses of the selected VM**
+
+```shell
 az vm show -g RG1 -n vm1 -d --query publicIps
 ```
 
@@ -5060,9 +5982,11 @@ az vm show -g RG1 -n vm1 -d --query publicIps
 - `--query` — JMESPath expression used to filter or format the returned JSON.
 - `publicIps` — Select the public IP addresses from the VM details.
 
-**Purpose:** List virtual machines that are running.
+---
 
-```bash
+**Azure CLI — List virtual machines that are running**
+
+```shell
 az vm list -d --query "[?powerState=='VM running']"
 ```
 
@@ -5071,31 +5995,37 @@ az vm list -d --query "[?powerState=='VM running']"
 - `-d` — Include additional runtime details, such as power state and IP addresses.
 - `--query` — Return only running VMs.
 
+---
+
 **PowerShell**
 
-**Purpose:** Retrieve virtual machine information.
+**PowerShell — Retrieve virtual machine information**
 
-```powershell
+```pwsh
 Get-AzVM -Status
 ```
 
 **Parameters:** `-Status` — Return instance view and runtime status of the VM.
 
-**Purpose:** Get public IP address resources.
+---
 
-```powershell
+**PowerShell — Get public IP address resources**
+
+```pwsh
 Get-AzPublicIpAddress
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Resize
 
 **Azure CLI**
 
-**Purpose:** List available resize options for the selected VM.
+**Azure CLI — List available resize options for the selected VM**
 
-```bash
+```shell
 az vm list-vm-resize-options -g RG1 -n vm1
 ```
 
@@ -5104,9 +6034,11 @@ az vm list-vm-resize-options -g RG1 -n vm1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the virtual machine.
 
-**Purpose:** Change the VM compute size.
+---
 
-```bash
+**Azure CLI — Resize the VM to Standard_D4s_v5**
+
+```shell
 az vm resize -g RG1 -n vm1 --size Standard_D4s_v5
 ```
 
@@ -5116,35 +6048,43 @@ az vm resize -g RG1 -n vm1 --size Standard_D4s_v5
 - `-n` — Name of the virtual machine.
 - `--size` — VM size or compute SKU.
 
-**Purpose:** Change the VM compute size.
+---
 
-```bash
+**Azure CLI — Resize the VM to Standard_D4s_v5**
+
+```shell
 az vm resize --size Standard_D4s_v5
 ```
 
 **Parameters:** `--size` — VM size or compute SKU.
 
-**Purpose:** List available resize options for the selected VM.
+---
 
-```bash
+**Azure CLI — List available resize options for the selected VM**
+
+```shell
 az vm list-vm-resize-options
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** List VM sizes available for a region or VM.
+**PowerShell — List VM sizes available for a region or VM**
 
-```powershell
+```pwsh
 Get-AzVMSize -Location westeurope
 ```
 
 **Parameters:** `-Location` — Azure region where the resource is managed or created.
 
-**Purpose:** List VM sizes available for a region or VM.
+---
 
-```powershell
+**PowerShell — List VM sizes available for a region or VM**
+
+```pwsh
 Get-AzVMSize -ResourceGroupName RG1 -VMName vm1
 ```
 
@@ -5153,9 +6093,11 @@ Get-AzVMSize -ResourceGroupName RG1 -VMName vm1
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-VMName` — Target virtual machine name or object.
 
-**Purpose:** Set a new VM size in the VM object and apply the changes.
+---
 
-```powershell
+**PowerShell — Set a new VM size in the VM object and apply the changes**
+
+```pwsh
 $vm = Get-AzVM ...; $vm.HardwareProfile.VmSize = "Standard_D4s_v5"; Update-AzVM -VM $vm -ResourceGroupName RG1
 ```
 
@@ -5166,61 +6108,75 @@ $vm = Get-AzVM ...; $vm.HardwareProfile.VmSize = "Standard_D4s_v5"; Update-AzVM 
 - `$vm` — VM object to modify.
 - `.HardwareProfile.VmSize` — Property that stores the new VM size.
 
-**Purpose:** Illustrate setting a different VM size and applying the update.
+---
 
-```powershell
+**PowerShell — Illustrate setting a different VM size and applying the update**
+
+```pwsh
 $vm.HardwareProfile.VmSize = ...; Update-AzVM
 ```
 
 **Parameters:** `.HardwareProfile.VmSize` — Property that stores the new VM size; the value is omitted.
 
+---
+
 #### Life Cycle
 
 **Azure CLI**
 
-**Purpose:** Start an Azure virtual machine.
+**Azure CLI — Start an Azure virtual machine**
 
-```bash
+```shell
 az vm start
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Stop the VM and release its allocated compute resources.
+---
 
-```bash
+**Azure CLI — Stop the VM and release its allocated compute resources**
+
+```shell
 az vm deallocate
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Stop the VM without deallocating its compute resources.
+---
 
-```bash
+**Azure CLI — Stop the VM without deallocating its compute resources**
+
+```shell
 az vm stop
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Restart an Azure virtual machine.
+---
 
-```bash
+**Azure CLI — Restart an Azure virtual machine**
+
+```shell
 az vm restart
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Redeploy a VM to a different Azure host to troubleshoot host issues.
+---
 
-```bash
+**Azure CLI — Redeploy a VM to a different Azure host to troubleshoot host issues**
+
+```shell
 az vm redeploy
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for different VM life cycle operations.
+---
 
-```bash
+**Azure CLI — VM lifecycle command examples for start, stop, deallocate, restart, redeploy and delete**
+
+```shell
 az vm start / stop / deallocate / restart / redeploy / delete -g RG1 -n vm1
 ```
 
@@ -5229,63 +6185,77 @@ az vm start / stop / deallocate / restart / redeploy / delete -g RG1 -n vm1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the virtual machine.
 
-**Purpose:** Wait for a specified VM operation or state.
+---
 
-```bash
+**Azure CLI — Wait for a specified VM operation or state**
+
+```shell
 az vm wait --created
 ```
 
 **Parameters:** `--created` — Wait until the VM creation operation is complete.
 
+---
+
 **PowerShell**
 
-**Purpose:** Start an Azure virtual machine.
+**PowerShell — Start an Azure virtual machine**
 
-```powershell
+```pwsh
 Start-AzVM
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Stop an Azure VM; by default the VM is deallocated.
+---
 
-```powershell
+**PowerShell — Stop an Azure VM; by default the VM is deallocated**
+
+```pwsh
 Stop-AzVM -Force
 ```
 
 **Parameters:** `-Force` — Proceed without the normal confirmation prompt when supported.
 
-**Purpose:** Stop the VM while keeping its compute resources allocated.
+---
 
-```powershell
+**PowerShell — Stop the VM while keeping its compute resources allocated**
+
+```pwsh
 Stop-AzVM -StayProvisioned
 ```
 
 **Parameters:** `-StayProvisioned` — Stop the VM without releasing its allocated compute resources; compute charges may continue.
 
-**Purpose:** Restart an Azure virtual machine.
+---
 
-```powershell
+**PowerShell — Restart an Azure virtual machine**
+
+```pwsh
 Restart-AzVM
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Redeploy the VM to a different Azure host.
+---
 
-```powershell
+**PowerShell — Redeploy the VM to a different Azure host**
+
+```pwsh
 Set-AzVM -Redeploy
 ```
 
 **Parameters:** `-Redeploy` — Move the VM to a new Azure host and restart it.
 
+---
+
 #### Encryption
 
 **Azure CLI**
 
-**Purpose:** Enable Azure Disk Encryption using Key Vault.
+**Azure CLI — Enable Azure Disk Encryption using Key Vault**
 
-```bash
+```shell
 az vm encryption enable -g RG1 -n vm1 --disk-encryption-keyvault kv1
 ```
 
@@ -5295,9 +6265,11 @@ az vm encryption enable -g RG1 -n vm1 --disk-encryption-keyvault kv1
 - `-n` — Name of the virtual machine.
 - `--disk-encryption-keyvault` — Key vault to use for Azure Disk Encryption.
 
-**Purpose:** Enable encryption at the VM host for supported disks and caches.
+---
 
-```bash
+**Azure CLI — Enable encryption at the VM host for supported disks and caches**
+
+```shell
 az vm update -g RG1 -n vm1 --set securityProfile.encryptionAtHost=true
 ```
 
@@ -5307,11 +6279,13 @@ az vm update -g RG1 -n vm1 --set securityProfile.encryptionAtHost=true
 - `-n` — Name of the virtual machine.
 - `--set` — Update resource properties using property paths and values.
 
+---
+
 **PowerShell**
 
-**Purpose:** Configure Azure Disk Encryption on the VM.
+**PowerShell — Configure Azure Disk Encryption on the VM**
 
-```powershell
+```pwsh
 Set-AzVMDiskEncryptionExtension -ResourceGroupName RG1 -VMName vm1 -DiskEncryptionKeyVaultUrl ... -DiskEncryptionKeyVaultId ...
 ```
 
@@ -5322,13 +6296,17 @@ Set-AzVMDiskEncryptionExtension -ResourceGroupName RG1 -VMName vm1 -DiskEncrypti
 - `-DiskEncryptionKeyVaultUrl` — URL of the key vault used for disk encryption.
 - `-DiskEncryptionKeyVaultId` — Resource ID of the disk encryption key vault.
 
-**Purpose:** Apply VM configuration changes.
+---
 
-```powershell
+**PowerShell — Enable encryption at the host on a VM**
+
+```pwsh
 Update-AzVM ... -EncryptionAtHost $true
 ```
 
 **Parameters:** `-EncryptionAtHost` — Enable encryption at the VM host for supported disks and caches.
+
+---
 
 ### 3.3. VM Scale Sets, Autoscale and Extensions
 
@@ -5336,17 +6314,19 @@ Update-AzVM ... -EncryptionAtHost $true
 
 **Azure CLI**
 
-**Purpose:** Change the desired number of instances in a VM Scale Set.
+**Azure CLI — Change the desired number of instances in a VM Scale Set**
 
-```bash
+```shell
 az vmss scale --new-capacity 5
 ```
 
 **Parameters:** `--new-capacity` — New desired number of VM Scale Set instances.
 
-**Purpose:** Change the desired number of instances in a VM Scale Set.
+---
 
-```bash
+**Azure CLI — Change the desired number of instances in a VM Scale Set**
+
+```shell
 az vmss scale -g RG1 -n vmss1 --new-capacity 5
 ```
 
@@ -5356,11 +6336,13 @@ az vmss scale -g RG1 -n vmss1 --new-capacity 5
 - `-n` — Name of the VM Scale Set.
 - `--new-capacity` — New desired number of VM Scale Set instances.
 
+---
+
 **PowerShell**
 
-**Purpose:** Apply changes to the VM Scale Set model.
+**PowerShell — Apply changes to the VM Scale Set model**
 
-```powershell
+```pwsh
 Update-AzVmss -ResourceGroupName RG1 -VMScaleSetName vmss1 -SkuCapacity 5
 ```
 
@@ -5370,29 +6352,35 @@ Update-AzVmss -ResourceGroupName RG1 -VMScaleSetName vmss1 -SkuCapacity 5
 - `-VMScaleSetName` — Name of the VM Scale Set.
 - `-SkuCapacity` — Desired number of VM Scale Set instances.
 
-**Purpose:** Apply changes to the VM Scale Set model.
+---
 
-```powershell
+**PowerShell — Apply changes to the VM Scale Set model**
+
+```pwsh
 Update-AzVmss -SkuCapacity 5
 ```
 
 **Parameters:** `-SkuCapacity` — Desired number of VM Scale Set instances.
 
+---
+
 #### Apply the Model
 
 **Azure CLI**
 
-**Purpose:** Apply the current scale set model to selected VM instances.
+**Azure CLI — Apply the current scale set model to selected VM instances**
 
-```bash
+```shell
 az vmss update-instances --instance-ids "*"
 ```
 
 **Parameters:** `--instance-ids` — ID(s) of the VM Scale Set instances to update.
 
-**Purpose:** Apply the current scale set model to selected VM instances.
+---
 
-```bash
+**Azure CLI — Apply the current scale set model to selected VM instances**
+
+```shell
 az vmss update-instances -g RG1 -n vmss1 --instance-ids "*"
 ```
 
@@ -5402,9 +6390,11 @@ az vmss update-instances -g RG1 -n vmss1 --instance-ids "*"
 - `-n` — Name of the VM Scale Set.
 - `--instance-ids` — ID(s) of the VM Scale Set instances to update.
 
-**Purpose:** Change the VM Scale Set upgrade policy to rolling.
+---
 
-```bash
+**Azure CLI — Change the VM Scale Set upgrade policy to rolling**
+
+```shell
 az vmss update -g RG1 -n vmss1 --set upgradePolicy.mode=Rolling
 ```
 
@@ -5414,11 +6404,13 @@ az vmss update -g RG1 -n vmss1 --set upgradePolicy.mode=Rolling
 - `-n` — Name of the VM Scale Set.
 - `--set` — Update resource properties using property paths and values.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Virtual Machine Scale Set.
+**PowerShell — Create a Virtual Machine Scale Set**
 
-```powershell
+```pwsh
 New-AzVmss -ResourceGroupName RG1 -VMScaleSetName vmss1 -Location westeurope -OrchestrationMode Flexible -ImageName Ubuntu2204 -InstanceCount 2 -Zone 1,2,3 -UpgradePolicyMode Rolling
 ```
 
@@ -5433,9 +6425,11 @@ New-AzVmss -ResourceGroupName RG1 -VMScaleSetName vmss1 -Location westeurope -Or
 - `-Zone` — Availability zone number(s) for the resource.
 - `-UpgradePolicyMode` — How VM Scale Set instances receive updates, such as rolling upgrades.
 
-**Purpose:** Update selected VM Scale Set instances.
+---
 
-```powershell
+**PowerShell — Update selected VM Scale Set instances**
+
+```pwsh
 Update-AzVmssInstance -ResourceGroupName RG1 -VMScaleSetName vmss1 -InstanceId "*"
 ```
 
@@ -5445,37 +6439,45 @@ Update-AzVmssInstance -ResourceGroupName RG1 -VMScaleSetName vmss1 -InstanceId "
 - `-VMScaleSetName` — Name of the VM Scale Set.
 - `-InstanceId` — ID(s) of the VM Scale Set instances to update.
 
-**Purpose:** Update selected VM Scale Set instances.
+---
 
-```powershell
+**PowerShell — Update selected VM Scale Set instances**
+
+```pwsh
 Update-AzVmssInstance -InstanceId "*"
 ```
 
 **Parameters:** `-InstanceId` — ID(s) of the VM Scale Set instances to update.
 
+---
+
 #### Run Command and Access
 
 **Azure CLI**
 
-**Purpose:** Update a user account on the VM.
+**Azure CLI — Update a user account on the VM**
 
-```bash
+```shell
 az vm user update
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Run a script or command inside a VM using the Azure VM Agent.
+---
 
-```bash
+**Azure CLI — Run a script or command inside a VM using the Azure VM Agent**
+
+```shell
 az vm run-command invoke
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Run a script or command inside a VM using the Azure VM Agent.
+---
 
-```bash
+**Azure CLI — Run a script or command inside a VM using the Azure VM Agent**
+
+```shell
 az vm run-command invoke -g RG1 -n vm1 --command-id RunPowerShellScript --scripts "Get-Service"
 ```
 
@@ -5486,11 +6488,13 @@ az vm run-command invoke -g RG1 -n vm1 --command-id RunPowerShellScript --script
 - `--command-id` — Identifies the predefined Run Command script or shell type.
 - `--scripts` — Script or commands to execute inside the VM.
 
+---
+
 **PowerShell**
 
-**Purpose:** Run a script on a VM using Azure Run Command.
+**PowerShell — Run a script on a VM using Azure Run Command**
 
-```powershell
+```pwsh
 Invoke-AzVMRunCommand -ResourceGroupName RG1 -VMName vm1 -CommandId RunPowerShellScript -ScriptString "Set-NetFirewallRule ..."
 ```
 
@@ -5501,13 +6505,15 @@ Invoke-AzVMRunCommand -ResourceGroupName RG1 -VMName vm1 -CommandId RunPowerShel
 - `-CommandId` — Identifies the predefined Run Command script or shell type.
 - `-ScriptString` — Script or commands to execute inside the VM.
 
+---
+
 #### Create a VM Scale Set
 
 **Azure CLI**
 
-**Purpose:** Create a Virtual Machine Scale Set.
+**Azure CLI — Create a Virtual Machine Scale Set**
 
-```bash
+```shell
 az vmss create -g RG1 -n vmss1 --image Ubuntu2204 --orchestration-mode Flexible --instance-count 2 --zones 1 2 3 --vm-sku Standard_D2s_v5 --upgrade-policy-mode Rolling --lb lb1 --admin-username azureuser --generate-ssh-keys
 ```
 
@@ -5525,9 +6531,11 @@ az vmss create -g RG1 -n vmss1 --image Ubuntu2204 --orchestration-mode Flexible 
 - `--admin-username` — Name of the administrator account on the VM.
 - `--generate-ssh-keys` — Generate SSH keys if needed for Linux VM access.
 
-**Purpose:** Create a Virtual Machine Scale Set.
+---
 
-```bash
+**Azure CLI — Create a Virtual Machine Scale Set**
+
+```shell
 az vmss create -g RG1 -n vmss1 --image Ubuntu2204 --orchestration-mode Flexible --instance-count 2 --zones 1 2 3 --lb lb1
 ```
 
@@ -5541,11 +6549,13 @@ az vmss create -g RG1 -n vmss1 --image Ubuntu2204 --orchestration-mode Flexible 
 - `--zones` — Availability zone number(s) for the resource.
 - `--lb` — Name of the load balancer.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Virtual Machine Scale Set.
+**PowerShell — Create a Virtual Machine Scale Set**
 
-```powershell
+```pwsh
 New-AzVmss -OrchestrationMode Flexible -InstanceCount 2 -Zone 1,2,3 ...
 ```
 
@@ -5555,13 +6565,15 @@ New-AzVmss -OrchestrationMode Flexible -InstanceCount 2 -Zone 1,2,3 ...
 - `-InstanceCount` — Number of VM instances to create.
 - `-Zone` — Availability zone number(s) for the resource.
 
+---
+
 #### Autoscale
 
 **Azure CLI**
 
-**Purpose:** Create autoscale settings for a supported Azure resource.
+**Azure CLI — Create autoscale settings for a supported Azure resource**
 
-```bash
+```shell
 az monitor autoscale create -g RG1 --resource vmss1 --resource-type Microsoft.Compute/virtualMachineScaleSets --min-count 2 --max-count 10 --count 2
 ```
 
@@ -5574,9 +6586,11 @@ az monitor autoscale create -g RG1 --resource vmss1 --resource-type Microsoft.Co
 - `--max-count` — Maximum number of instances allowed by autoscale.
 - `--count` — Initial or default number of instances.
 
-**Purpose:** Add a rule that changes instance capacity based on a metric.
+---
 
-```bash
+**Azure CLI — Add a rule that changes instance capacity based on a metric**
+
+```shell
 az monitor autoscale rule create -g RG1 --autoscale-name vmss1 --condition "Percentage CPU > 75 avg 10m" --scale out 2
 ```
 
@@ -5587,9 +6601,11 @@ az monitor autoscale rule create -g RG1 --autoscale-name vmss1 --condition "Perc
 - `--condition` — Metric, operator, threshold, aggregation and time window for scaling.
 - `--scale` — Scale out by the specified number of instances.
 
-**Purpose:** Create autoscale settings for a supported Azure resource.
+---
 
-```bash
+**Azure CLI — Create autoscale settings for a supported Azure resource**
+
+```shell
 az monitor autoscale create --resource vmss1 --resource-type Microsoft.Compute/virtualMachineScaleSets --min-count 2 --max-count 10 --count 2
 ```
 
@@ -5601,9 +6617,11 @@ az monitor autoscale create --resource vmss1 --resource-type Microsoft.Compute/v
 - `--max-count` — Maximum number of instances allowed by autoscale.
 - `--count` — Initial or default number of instances.
 
-**Purpose:** Add a rule that changes instance capacity based on a metric.
+---
 
-```bash
+**Azure CLI — Add a rule that changes instance capacity based on a metric**
+
+```shell
 az monitor autoscale rule create --condition "Percentage CPU > 75 avg 10m" --scale out 2
 ```
 
@@ -5612,11 +6630,13 @@ az monitor autoscale rule create --condition "Percentage CPU > 75 avg 10m" --sca
 - `--condition` — Metric, operator, threshold, aggregation and time window for scaling.
 - `--scale` — Scale out by the specified number of instances.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build an autoscale rule that adds one instance when average CPU exceeds 75 percent for ten minutes.
+**PowerShell — Build an autoscale rule that adds one instance when average CPU exceeds 75 percent for ten minutes**
 
-```powershell
+```pwsh
 $r = New-AzAutoscaleScaleRuleObject -MetricTriggerMetricName "Percentage CPU" -MetricTriggerMetricResourceUri <vmss id> -MetricTriggerOperator GreaterThan -MetricTriggerStatistic Average -MetricTriggerThreshold 75 -MetricTriggerTimeAggregation Average -MetricTriggerTimeGrain (New-TimeSpan -Minutes 1) -MetricTriggerTimeWindow (New-TimeSpan -Minutes 10) -ScaleActionDirection Increase -ScaleActionType ChangeCount -ScaleActionValue 1 -ScaleActionCooldown (New-TimeSpan -Minutes 5)
 ```
 
@@ -5636,9 +6656,11 @@ $r = New-AzAutoscaleScaleRuleObject -MetricTriggerMetricName "Percentage CPU" -M
 - `-ScaleActionValue` — Number or value used to change capacity.
 - `-ScaleActionCooldown` — Time to wait before another scaling action.
 
-**Purpose:** Build an autoscale profile with instance limits and the prepared scaling rule.
+---
 
-```powershell
+**PowerShell — Build an autoscale profile with instance limits and the prepared scaling rule**
+
+```pwsh
 $p = New-AzAutoscaleProfileObject -Name p1 -CapacityDefault 2 -CapacityMinimum 2 -CapacityMaximum 10 -Rule $r
 ```
 
@@ -5650,9 +6672,11 @@ $p = New-AzAutoscaleProfileObject -Name p1 -CapacityDefault 2 -CapacityMinimum 2
 - `-CapacityMaximum` — Maximum number of instances allowed by autoscale.
 - `-Rule` — Rule configuration object.
 
-**Purpose:** Create autoscale settings for an Azure resource.
+---
 
-```powershell
+**PowerShell — Create autoscale settings for an Azure resource**
+
+```pwsh
 New-AzAutoscaleSetting -Name as1 -ResourceGroupName RG1 -Location westeurope -TargetResourceId <vmss id> -Profile $p
 ```
 
@@ -5664,33 +6688,41 @@ New-AzAutoscaleSetting -Name as1 -ResourceGroupName RG1 -Location westeurope -Ta
 - `-TargetResourceId` — Resource ID of the target resource or VM.
 - `-Profile` — Autoscale profile object containing limits and rules.
 
-**Purpose:** Build a metric-based autoscale rule.
+---
 
-```powershell
+**PowerShell — Build a metric-based autoscale rule**
+
+```pwsh
 New-AzAutoscaleScaleRuleObject
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Build autoscale capacity limits and rule settings.
+---
 
-```powershell
+**PowerShell — Build autoscale capacity limits and rule settings**
+
+```pwsh
 New-AzAutoscaleProfileObject
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create autoscale settings for an Azure resource.
+---
 
-```powershell
+**PowerShell — Create autoscale settings for an Azure resource**
+
+```pwsh
 New-AzAutoscaleSetting
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for autoscale.
+**Parameter or command fragment — Configure a scale-in rule when average CPU usage falls below 25% over 10 minutes**
 
 ```text
 --condition "Percentage CPU < 25 avg 10m" --scale in 1
@@ -5701,13 +6733,15 @@ New-AzAutoscaleSetting
 - `--condition` — CPU threshold and time window that trigger the scaling rule.
 - `--scale` — Scale in by the specified number of instances.
 
+---
+
 #### Extensions
 
 **Azure CLI**
 
-**Purpose:** Install or update a VM extension.
+**Azure CLI — Install or update a VM extension**
 
-```bash
+```shell
 az vm extension set -g RG1 --vm-name vm1 --name CustomScriptExtension --publisher Microsoft.Compute --settings '{"fileUris": ["https://.../install.ps1"],"commandToExecute":"powershell -ExecutionPolicy Unrestricted -File install.ps1"}'
 ```
 
@@ -5719,17 +6753,21 @@ az vm extension set -g RG1 --vm-name vm1 --name CustomScriptExtension --publishe
 - `--publisher` — Publisher of the VM extension.
 - `--settings` — JSON configuration sent to the VM extension.
 
-**Purpose:** Install or update an extension on a VM Scale Set.
+---
 
-```bash
+**Azure CLI — Install or update an extension on a VM Scale Set**
+
+```shell
 az vmss extension set
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List installed VM extensions.
+---
 
-```bash
+**Azure CLI — List installed VM extensions**
+
+```shell
 az vm extension list -g RG1 --vm-name vm1 -o table
 ```
 
@@ -5739,19 +6777,23 @@ az vm extension list -g RG1 --vm-name vm1 -o table
 - `--vm-name` — Target virtual machine name or object.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Show the VM runtime status and instance details.
+---
 
-```bash
+**Azure CLI — Show the VM runtime status and instance details**
+
+```shell
 az vm get-instance-view
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Run a custom script on a VM using an extension.
+**PowerShell — Run a custom script on a VM using an extension**
 
-```powershell
+```pwsh
 Set-AzVMCustomScriptExtension -ResourceGroupName RG1 -VMName vm1 -Location westeurope -FileUri https://.../install.ps1 -Run install.ps1 -Name cse
 ```
 
@@ -5764,17 +6806,21 @@ Set-AzVMCustomScriptExtension -ResourceGroupName RG1 -VMName vm1 -Location weste
 - `-Run` — Script or command to execute after the extension downloads the files.
 - `-Name` — Name of the VM extension.
 
-**Purpose:** Add an extension to a VM Scale Set configuration.
+---
 
-```powershell
+**PowerShell — Add an extension to a VM Scale Set configuration**
+
+```pwsh
 Add-AzVmssExtension
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Get details of a VM extension.
+---
 
-```powershell
+**PowerShell — Get details of a VM extension**
+
+```pwsh
 Get-AzVMExtension -ResourceGroupName RG1 -VMName vm1
 ```
 
@@ -5783,9 +6829,11 @@ Get-AzVMExtension -ResourceGroupName RG1 -VMName vm1
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-VMName` — Target virtual machine name or object.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for extensions.
+**Parameter or command fragment — Identify the Linux Custom Script VM extension and its publisher**
 
 ```text
 --name CustomScript --publisher Microsoft.Azure.Extensions
@@ -5796,13 +6844,15 @@ Get-AzVMExtension -ResourceGroupName RG1 -VMName vm1
 - `--name` — Name of the Linux custom script extension.
 - `--publisher` — Publisher of the VM extension.
 
+---
+
 #### Sign in with Microsoft Entra ID
 
 **Azure CLI**
 
-**Purpose:** Install or update a VM extension.
+**Azure CLI — Install or update a VM extension**
 
-```bash
+```shell
 az vm extension set --publisher Microsoft.Azure.ActiveDirectory --name AADSSHLoginForLinux ...
 ```
 
@@ -5811,9 +6861,11 @@ az vm extension set --publisher Microsoft.Azure.ActiveDirectory --name AADSSHLog
 - `--publisher` — Publisher of the VM extension.
 - `--name` — Name of the VM extension.
 
-**Purpose:** Assign an Azure RBAC role to a principal at a scope.
+---
 
-```bash
+**Azure CLI — Assign an Azure RBAC role to a principal at a scope**
+
+```shell
 az role assignment create --role "Virtual Machine User Login" --assignee ... --scope <vm id>
 ```
 
@@ -5823,11 +6875,13 @@ az role assignment create --role "Virtual Machine User Login" --assignee ... --s
 - `--assignee` — User, group or service principal that receives the role.
 - `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 
+---
+
 **PowerShell**
 
-**Purpose:** Install or update an Azure VM extension.
+**PowerShell — Install or update an Azure VM extension**
 
-```powershell
+```pwsh
 Set-AzVMExtension -Publisher Microsoft.Azure.ActiveDirectory -ExtensionType AADLoginForWindows -Name AADLogin ...
 ```
 
@@ -5837,21 +6891,25 @@ Set-AzVMExtension -Publisher Microsoft.Azure.ActiveDirectory -ExtensionType AADL
 - `-ExtensionType` — Type of VM extension to install.
 - `-Name` — Name of the VM extension.
 
-**Purpose:** Assign an Azure RBAC role to a principal.
+---
 
-```powershell
+**PowerShell — Assign an Azure RBAC role to a principal**
+
+```pwsh
 New-AzRoleAssignment -RoleDefinitionName "Virtual Machine Administrator Login"
 ```
 
 **Parameters:** `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 
+---
+
 #### Bastion
 
 **Azure CLI**
 
-**Purpose:** Create Azure Bastion for private VM access.
+**Azure CLI — Create Azure Bastion for private VM access**
 
-```bash
+```shell
 az network bastion create -g RG1 -n bas1 --public-ip-address pip-bas --vnet-name vnet1 --sku Standard -l westeurope
 ```
 
@@ -5864,9 +6922,11 @@ az network bastion create -g RG1 -n bas1 --public-ip-address pip-bas --vnet-name
 - `--sku` — Service SKU, which sets the supported features, capacity or redundancy.
 - `-l` — Azure region of the resource or operation.
 
-**Purpose:** Open an RDP session to a VM through Azure Bastion.
+---
 
-```bash
+**Azure CLI — Open an RDP session to a VM through Azure Bastion**
+
+```shell
 az network bastion rdp --name bas1 -g RG1 --target-resource-id <vm id>
 ```
 
@@ -5876,11 +6936,13 @@ az network bastion rdp --name bas1 -g RG1 --target-resource-id <vm id>
 - `-g` — Name of the Azure resource group.
 - `--target-resource-id` — Resource ID of the target resource or VM.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Bastion resource.
+**PowerShell — Create an Azure Bastion resource**
 
-```powershell
+```pwsh
 New-AzBastion -ResourceGroupName RG1 -Name bas1 -PublicIpAddressRgName RG1 -PublicIpAddressName pip-bas -VirtualNetworkRgName RG1 -VirtualNetworkName vnet1 -Sku Standard
 ```
 
@@ -5894,15 +6956,17 @@ New-AzBastion -ResourceGroupName RG1 -Name bas1 -PublicIpAddressRgName RG1 -Publ
 - `-VirtualNetworkName` — Virtual network name, ID or object used by the operation.
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
+---
+
 ### 3.4. ACR, ACI and Container Apps
 
 #### ACR: Registry, Images and Builds
 
 **Azure CLI**
 
-**Purpose:** Build and push a container image using Azure Container Registry Tasks.
+**Azure CLI — Build and push a container image using Azure Container Registry Tasks**
 
-```bash
+```shell
 az acr build -r acr1 -t app:v1 .
 ```
 
@@ -5911,17 +6975,21 @@ az acr build -r acr1 -t app:v1 .
 - `-r` — Name of the Azure container registry.
 - `-t` — Name and tag of the container image.
 
-**Purpose:** Run a task in Azure Container Registry.
+---
 
-```bash
+**Azure CLI — Run a task in Azure Container Registry**
+
+```shell
 az acr run
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Import an image from another registry into ACR.
+---
 
-```bash
+**Azure CLI — Import an image from another registry into ACR**
+
+```shell
 az acr import -n acr1 --source docker.io/library/nginx:latest -t nginx:latest
 ```
 
@@ -5931,17 +6999,21 @@ az acr import -n acr1 --source docker.io/library/nginx:latest -t nginx:latest
 - `--source` — Registry and image reference to import.
 - `-t` — Name and tag of the container image.
 
-**Purpose:** Authenticate to Azure Container Registry.
+---
 
-```bash
+**Azure CLI — Authenticate to Azure Container Registry**
+
+```shell
 az acr login -n acr1
 ```
 
 **Parameters:** `-n` — Name of the container registry.
 
-**Purpose:** Create an Azure Container Registry.
+---
 
-```bash
+**Azure CLI — Create an Azure Container Registry**
+
+```shell
 az acr create -n acr1 -g RG1 --sku Premium --admin-enabled false
 ```
 
@@ -5952,17 +7024,21 @@ az acr create -n acr1 -g RG1 --sku Premium --admin-enabled false
 - `--sku` — Container registry service tier.
 - `--admin-enabled` — Enable or disable the registry administrator account.
 
-**Purpose:** Build and push a container image using Azure Container Registry Tasks.
+---
 
-```bash
+**Azure CLI — Build and push a container image using Azure Container Registry Tasks**
+
+```shell
 az acr build
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure Container Registry.
+---
 
-```bash
+**Azure CLI — Create an Azure Container Registry**
+
+```shell
 az acr create -n acr1 -g RG1 --sku Premium
 ```
 
@@ -5972,11 +7048,13 @@ az acr create -n acr1 -g RG1 --sku Premium
 - `-g` — Name of the Azure resource group.
 - `--sku` — Container registry service tier.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create Azure Container Registry.
+**PowerShell — Create Azure Container Registry**
 
-```powershell
+```pwsh
 New-AzContainerRegistry -ResourceGroupName RG1 -Name acr1 -Sku Premium
 ```
 
@@ -5986,55 +7064,67 @@ New-AzContainerRegistry -ResourceGroupName RG1 -Name acr1 -Sku Premium
 - `-Name` — Name of the container registry.
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Sign in to Azure Container Registry.
+---
 
-```powershell
+**PowerShell — Sign in to Azure Container Registry**
+
+```pwsh
 Connect-AzContainerRegistry -Name acr1
 ```
 
 **Parameters:** `-Name` — Name of the container registry.
 
-**Purpose:** Create Azure Container Registry.
+---
 
-```powershell
+**PowerShell — Create Azure Container Registry**
+
+```pwsh
 New-AzContainerRegistry -Sku Premium
 ```
 
 **Parameters:** `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Sign in to Azure Container Registry.
+---
 
-```powershell
+**PowerShell — Sign in to Azure Container Registry**
+
+```pwsh
 Connect-AzContainerRegistry
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Other Tools**
 
-**Purpose:** Upload a container image to a registry.
+**Docker — Upload a container image to a registry**
 
-```bash
+```shell
 docker push acr1.azurecr.io/app:v1
 ```
 
 **Parameters:** `acr1.azurecr.io/app:v1` — Registry and image tag to push.
 
+---
+
 #### ACR: Repositories and Replication
 
 **Azure CLI**
 
-**Purpose:** List repositories in the container registry.
+**Azure CLI — List repositories in the container registry**
 
-```bash
+```shell
 az acr repository list -n acr1
 ```
 
 **Parameters:** `-n` — Name of the container registry.
 
-**Purpose:** List image tags in a repository.
+---
 
-```bash
+**Azure CLI — List image tags in a repository**
+
+```shell
 az acr repository show-tags -n acr1 --repository app
 ```
 
@@ -6043,9 +7133,11 @@ az acr repository show-tags -n acr1 --repository app
 - `-n` — Name of the container registry.
 - `--repository` — Name of the image repository.
 
-**Purpose:** Delete an image or repository from ACR.
+---
 
-```bash
+**Azure CLI — Delete an image or repository from ACR**
+
+```shell
 az acr repository delete -n acr1 --image app:v1
 ```
 
@@ -6054,25 +7146,31 @@ az acr repository delete -n acr1 --image app:v1
 - `-n` — Name of the container registry.
 - `--image` — Operating system image or container image to use.
 
-**Purpose:** Show registry storage usage and limits.
+---
 
-```bash
+**Azure CLI — Show registry storage usage and limits**
+
+```shell
 az acr show-usage
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Change the settings of a registry image or repository.
+---
 
-```bash
+**Azure CLI — Disable writes to a container registry repository or artifact**
+
+```shell
 az acr repository update --write-enabled false
 ```
 
 **Parameters:** `--write-enabled` — Enable or disable writing to the registry image or tag.
 
-**Purpose:** Create a geo-replica of a container registry.
+---
 
-```bash
+**Azure CLI — Create a geo-replica of a container registry**
+
+```shell
 az acr replication create -r acr1 -l northeurope
 ```
 
@@ -6081,19 +7179,23 @@ az acr replication create -r acr1 -l northeurope
 - `-r` — Name of the Azure container registry.
 - `-l` — Azure region of the resource or operation.
 
+---
+
 **PowerShell**
 
-**Purpose:** List or retrieve repositories in a container registry.
+**PowerShell — List or retrieve repositories in a container registry**
 
-```powershell
+```pwsh
 Get-AzContainerRegistryRepository -RegistryName acr1
 ```
 
 **Parameters:** `-RegistryName` — Name of the container registry.
 
-**Purpose:** Retrieve image tags from an ACR repository.
+---
 
-```powershell
+**PowerShell — Retrieve image tags from an ACR repository**
+
+```pwsh
 Get-AzContainerRegistryTag -RegistryName acr1 -RepositoryName app
 ```
 
@@ -6102,9 +7204,11 @@ Get-AzContainerRegistryTag -RegistryName acr1 -RepositoryName app
 - `-RegistryName` — Name of the container registry.
 - `-RepositoryName` — Name of the image repository.
 
-**Purpose:** Create a container registry geo-replica.
+---
 
-```powershell
+**PowerShell — Create a container registry geo-replica**
+
+```pwsh
 New-AzContainerRegistryReplication -RegistryName acr1 -Location northeurope
 ```
 
@@ -6113,11 +7217,13 @@ New-AzContainerRegistryReplication -RegistryName acr1 -Location northeurope
 - `-RegistryName` — Name of the container registry.
 - `-Location` — Azure region where the resource is managed or created.
 
+---
+
 **Other Tools**
 
-**Purpose:** Assign another tag or registry name to a local container image.
+**Docker — Assign another tag or registry name to a local container image**
 
-```bash
+```shell
 docker tag app acr1.azurecr.io/app:v1
 ```
 
@@ -6126,21 +7232,25 @@ docker tag app acr1.azurecr.io/app:v1
 - `app` — Existing local image.
 - `acr1.azurecr.io/app:v1` — New image tag for the target registry.
 
+---
+
 #### ACI: Deployment
 
 **Azure CLI**
 
-**Purpose:** Deploy containers in an Azure Container Instances group.
+**Azure CLI — Deploy an ACI container group from a YAML file**
 
-```bash
+```shell
 az container create -f grupo.yaml
 ```
 
 **Parameters:** `-f` — Path to the YAML container group definition.
 
-**Purpose:** Deploy containers in an Azure Container Instances group.
+---
 
-```bash
+**Azure CLI — Deploy an ACI container group with specified CPU, memory, image, port and DNS label**
+
+```shell
 az container create -g RG1 -n c1 --image acr1.azurecr.io/app:v1 --cpu 1 --memory 1.5 --dns-name-label app1 --ports 80 --os-type Linux --restart-policy Always --acr-identity <id> --assign-identity <id>
 ```
 
@@ -6158,9 +7268,11 @@ az container create -g RG1 -n c1 --image acr1.azurecr.io/app:v1 --cpu 1 --memory
 - `--acr-identity` — Managed identity used to authenticate to Azure Container Registry.
 - `--assign-identity` — Managed identities to assign to the resource.
 
-**Purpose:** Deploy containers in an Azure Container Instances group.
+---
 
-```bash
+**Azure CLI — Deploy an ACI container group into a virtual network subnet**
+
+```shell
 az container create ... --vnet vnet1 --subnet sub-aci
 ```
 
@@ -6169,9 +7281,11 @@ az container create ... --vnet vnet1 --subnet sub-aci
 - `--vnet` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Deploy containers in an Azure Container Instances group.
+---
 
-```bash
+**Azure CLI — Deploy an ACI container group configured not to restart automatically**
+
+```shell
 az container create -g RG1 -n c1 --image acr1.azurecr.io/app:v1 --cpu 1 --memory 1.5 --dns-name-label app1 --ports 80 --restart-policy Never
 ```
 
@@ -6186,11 +7300,13 @@ az container create -g RG1 -n c1 --image acr1.azurecr.io/app:v1 --cpu 1 --memory
 - `--ports` — Port number(s) used by the service, container or health probe.
 - `--restart-policy` — When the container should restart after it exits.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build the port and container settings, then create a public Linux container group.
+**PowerShell — Build the port and container settings, then create a public Linux container group**
 
-```powershell
+```pwsh
 $p = New-AzContainerInstancePortObject -Port 80 -Protocol TCP; $c = New-AzContainerInstanceObject -Name c1 -Image ... -RequestCpu 1 -RequestMemoryInGb 1.5 -Port $p; New-AzContainerGroup -ResourceGroupName RG1 -Name c1 -Location westeurope -Container $c -OsType Linux -IPAddressType Public -IPAddressDnsNameLabel app1 -RestartPolicy Always
 ```
 
@@ -6210,9 +7326,11 @@ $p = New-AzContainerInstancePortObject -Port 80 -Protocol TCP; $c = New-AzContai
 - `-IPAddressDnsNameLabel` — DNS label used for the resource's public hostname.
 - `-RestartPolicy` — When the container should restart after it exits.
 
-**Purpose:** Create a public Linux container group with an HTTP port configuration.
+---
 
-```powershell
+**PowerShell — Create a public Linux container group with an HTTP port configuration**
+
+```pwsh
 New-AzContainerGroup -Container (New-AzContainerInstanceObject -Name c1 -Image ... -Port (New-AzContainerInstancePortObject -Port 80 -Protocol TCP)) -OsType Linux -IPAddressType Public -IPAddressDnsNameLabel app1 -Location westeurope
 ```
 
@@ -6228,9 +7346,11 @@ New-AzContainerGroup -Container (New-AzContainerInstanceObject -Name c1 -Image .
 - `-IPAddressDnsNameLabel` — DNS label used for the resource's public hostname.
 - `-Location` — Azure region where the resource is managed or created.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for aci: deployment.
+**Parameter or command fragment — Specify a DNS name label for a container group**
 
 ```text
 --dns-name-label
@@ -6238,7 +7358,9 @@ New-AzContainerGroup -Container (New-AzContainerInstanceObject -Name c1 -Image .
 
 **Parameters:** `--dns-name-label` — DNS label used for the resource's public hostname.
 
-**Purpose:** Original parameter fragment for aci: deployment.
+---
+
+**Parameter or command fragment — Select the subnet for a container group by resource ID**
 
 ```text
 -SubnetId <id>
@@ -6246,13 +7368,15 @@ New-AzContainerGroup -Container (New-AzContainerInstanceObject -Name c1 -Image .
 
 **Parameters:** `-SubnetId` — Subnet name, ID or object where the resource is placed.
 
+---
+
 #### ACI: Operations
 
 **Azure CLI**
 
-**Purpose:** Read the output logs of a container in ACI.
+**Azure CLI — Read the output logs of a container in ACI**
 
-```bash
+```shell
 az container logs -n g1 -g RG1
 ```
 
@@ -6261,17 +7385,21 @@ az container logs -n g1 -g RG1
 - `-n` — Name of the container group.
 - `-g` — Name of the Azure resource group.
 
-**Purpose:** Connect to a running container and stream its output.
+---
 
-```bash
+**Azure CLI — Connect to a running container and stream its output**
+
+```shell
 az container attach
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Run a command inside a running container in ACI.
+---
 
-```bash
+**Azure CLI — Run a command inside a running container in ACI**
+
+```shell
 az container exec -n g1 --exec-command "/bin/sh"
 ```
 
@@ -6280,9 +7408,11 @@ az container exec -n g1 --exec-command "/bin/sh"
 - `-n` — Name of the container group.
 - `--exec-command` — Command to run inside the container.
 
-**Purpose:** Show the DNS hostname of an ACI container group.
+---
 
-```bash
+**Azure CLI — Show the DNS hostname of an ACI container group**
+
+```shell
 az container show --query ipAddress.fqdn
 ```
 
@@ -6291,17 +7421,21 @@ az container show --query ipAddress.fqdn
 - `--query` — JMESPath expression used to filter or format the returned JSON.
 - `ipAddress.fqdn` — Return the DNS hostname of the container group.
 
-**Purpose:** Original shorthand for controlling the life cycle of an ACI container group.
+---
 
-```bash
+**Azure CLI — ACI command examples for restarting, stopping, starting and deleting a container group**
+
+```shell
 az container restart / stop / start / delete
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for viewing logs, connecting, running commands, inspecting, restarting or deleting containers.
+---
 
-```bash
+**Azure CLI — ACI command examples for logs, attaching, executing commands, inspecting, restarting and deleting**
+
+```shell
 az container logs / attach / exec / show / restart / delete -g RG1 -n c1
 ```
 
@@ -6310,55 +7444,67 @@ az container logs / attach / exec / show / restart / delete -g RG1 -n c1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the container group.
 
-**Purpose:** Read the output logs of a container in ACI.
+---
 
-```bash
+**Azure CLI — Read the output logs of a container in ACI**
+
+```shell
 az container logs
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Read the logs of a container instance.
+**PowerShell — Read the logs of a container instance**
 
-```powershell
+```pwsh
 Get-AzContainerInstanceLog
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Get details of an Azure Container Instances group.
+---
 
-```powershell
+**PowerShell — Get details of an Azure Container Instances group**
+
+```pwsh
 Get-AzContainerGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Restart an Azure Container Instances group.
+---
 
-```powershell
+**PowerShell — Restart an Azure Container Instances group**
+
+```pwsh
 Restart-AzContainerGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Delete an Azure Container Instances group.
+---
 
-```powershell
+**PowerShell — Delete an Azure Container Instances group**
+
+```pwsh
 Remove-AzContainerGroup
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### ACR: Permissions
 
 **Azure CLI**
 
-**Purpose:** Assign an Azure RBAC role to a principal at a scope.
+**Azure CLI — Assign an Azure RBAC role to a principal at a scope**
 
-```bash
+```shell
 az role assignment create --assignee <mi id> --role AcrPull --scope <acr id>
 ```
 
@@ -6368,11 +7514,13 @@ az role assignment create --assignee <mi id> --role AcrPull --scope <acr id>
 - `--role` — Name or ID of the RBAC role to assign or retrieve.
 - `--scope` — Resource or hierarchy level where the role, policy or alert applies.
 
+---
+
 **PowerShell**
 
-**Purpose:** Assign an Azure RBAC role to a principal.
+**PowerShell — Assign an Azure RBAC role to a principal**
 
-```powershell
+```pwsh
 New-AzRoleAssignment -ObjectId <mi> -RoleDefinitionName AcrPull -Scope <acr id>
 ```
 
@@ -6382,13 +7530,15 @@ New-AzRoleAssignment -ObjectId <mi> -RoleDefinitionName AcrPull -Scope <acr id>
 - `-RoleDefinitionName` — Name or ID of the RBAC role to assign or retrieve.
 - `-Scope` — Resource or hierarchy level where the role, policy or alert applies.
 
+---
+
 #### ACI: Storage
 
 **Azure CLI**
 
-**Purpose:** Deploy containers in an Azure Container Instances group.
+**Azure CLI — Deploy an ACI container group with an Azure Files volume**
 
-```bash
+```shell
 az container create ... --azure-file-volume-account-name st1 --azure-file-volume-account-key <key> --azure-file-volume-share-name share1 --azure-file-volume-mount-path /data
 ```
 
@@ -6399,11 +7549,13 @@ az container create ... --azure-file-volume-account-name st1 --azure-file-volume
 - `--azure-file-volume-share-name` — Name of the Azure file share.
 - `--azure-file-volume-mount-path` — Path inside the container where the Azure file share is mounted.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build a storage volume configuration for a container group.
+**PowerShell — Build a storage volume configuration for a container group**
 
-```powershell
+```pwsh
 New-AzContainerGroupVolumeObject -Name v1 -AzureFileShareName share1 -AzureFileStorageAccountName st1 -AzureFileStorageAccountKey <key>
 ```
 
@@ -6414,29 +7566,35 @@ New-AzContainerGroupVolumeObject -Name v1 -AzureFileShareName share1 -AzureFileS
 - `-AzureFileStorageAccountName` — Name of the storage account.
 - `-AzureFileStorageAccountKey` — Access key for the storage account.
 
+---
+
 #### Azure Container Apps
 
 **Azure CLI**
 
-**Purpose:** Deploy a container app using a simplified workflow.
+**Azure CLI — Deploy a container app using a simplified workflow**
 
-```bash
+```shell
 az containerapp up
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show logs from a container app.
+---
 
-```bash
+**Azure CLI — Show logs from a container app**
+
+```shell
 az containerapp logs show
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an environment for Azure Container Apps.
+---
 
-```bash
+**Azure CLI — Create an environment for Azure Container Apps**
+
+```shell
 az containerapp env create -n env1 -g RG1 -l westeurope [--infrastructure-subnet-resource-id <subnet>] [--internal-only true]
 ```
 
@@ -6448,9 +7606,11 @@ az containerapp env create -n env1 -g RG1 -l westeurope [--infrastructure-subnet
 - `--infrastructure-subnet-resource-id` — Resource ID of the subnet used by the Container Apps environment.
 - `--internal-only` — Make the Container Apps environment accessible only through its internal network.
 
-**Purpose:** Create an Azure Container App and configure its image, ingress or scaling.
+---
 
-```bash
+**Azure CLI — Create an Azure Container App and configure its image, ingress or scaling**
+
+```shell
 az containerapp create -n app1 -g RG1 --environment env1 --image acr1.azurecr.io/app:v1 \
    --registry-server acr1.azurecr.io --registry-identity system --target-port 80 --ingress external \
     --min-replicas 0 --max-replicas 10 --cpu 0.5 --memory 1.0Gi --scale-rule-name http --scale-rule-http-concurrency 50
@@ -6473,9 +7633,11 @@ az containerapp create -n app1 -g RG1 --environment env1 --image acr1.azurecr.io
 - `--scale-rule-name` — Name of the container app scaling rule.
 - `--scale-rule-http-concurrency` — Target number of concurrent HTTP requests per replica.
 
-**Purpose:** Update a container app, for example to use a new image.
+---
 
-```bash
+**Azure CLI — Update a container app to use image version v2**
+
+```shell
 az containerapp update -n app1 -g RG1 --image acr1.azurecr.io/app:v2
 ```
 
@@ -6485,9 +7647,11 @@ az containerapp update -n app1 -g RG1 --image acr1.azurecr.io/app:v2
 - `-g` — Name of the Azure resource group.
 - `--image` — Operating system image or container image to use.
 
-**Purpose:** List the revisions of a container app.
+---
 
-```bash
+**Azure CLI — List the revisions of a container app**
+
+```shell
 az containerapp revision list -n app1 -g RG1 -o table
 ```
 
@@ -6497,9 +7661,11 @@ az containerapp revision list -n app1 -g RG1 -o table
 - `-g` — Name of the Azure resource group.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Control how ingress traffic is shared between container app revisions.
+---
 
-```bash
+**Azure CLI — Control how ingress traffic is shared between container app revisions**
+
+```shell
 az containerapp ingress traffic set -n app1 -g RG1 --revision-weight app1--v1=80 app1--v2=20
 ```
 
@@ -6509,9 +7675,11 @@ az containerapp ingress traffic set -n app1 -g RG1 --revision-weight app1--v1=80
 - `-g` — Name of the Azure resource group.
 - `--revision-weight` — Percentage of incoming traffic sent to each container app revision.
 
-**Purpose:** Create a Container Apps job that runs tasks to completion.
+---
 
-```bash
+**Azure CLI — Create a Container Apps job that runs tasks to completion**
+
+```shell
 az containerapp job create -n job1 -g RG1 --environment env1 --trigger-type Schedule \
     --cron-expression "0 2 * * *" --image ... --replica-timeout 1800
 ```
@@ -6526,17 +7694,21 @@ az containerapp job create -n job1 -g RG1 --environment env1 --trigger-type Sche
 - `--image` — Operating system image or container image to use.
 - `--replica-timeout` — Maximum allowed run time for a job replica, in seconds.
 
-**Purpose:** Create an environment for Azure Container Apps.
+---
 
-```bash
+**Azure CLI — Create an environment for Azure Container Apps**
+
+```shell
 az containerapp env create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure Container App and configure its image, ingress or scaling.
+---
 
-```bash
+**Azure CLI — Create an Azure Container App and configure its image, ingress or scaling**
+
+```shell
 az containerapp create --min-replicas 0 --max-replicas 10 --ingress external --target-port 80
 ```
 
@@ -6547,15 +7719,19 @@ az containerapp create --min-replicas 0 --max-replicas 10 --ingress external --t
 - `--ingress` — Control whether the app accepts internal or external incoming traffic.
 - `--target-port` — Port inside the container to which ingress traffic is forwarded.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Container App.
+**PowerShell — Create an Azure Container App**
 
-```powershell
+```pwsh
 New-AzContainerApp
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ### 3.5. App Service
 
@@ -6563,9 +7739,9 @@ New-AzContainerApp
 
 **Azure CLI**
 
-**Purpose:** Create an App Service plan that provides compute resources for web apps.
+**Azure CLI — Create an App Service plan that provides compute resources for web apps**
 
-```bash
+```shell
 az appservice plan create -n plan1 -g RG1 --sku S1 --is-linux
 ```
 
@@ -6576,9 +7752,11 @@ az appservice plan create -n plan1 -g RG1 --sku S1 --is-linux
 - `--sku` — Pricing tier and size of the App Service plan.
 - `--is-linux` — Create an App Service plan for Linux.
 
-**Purpose:** Create a web app in an App Service plan.
+---
 
-```bash
+**Azure CLI — Create a web app in an App Service plan**
+
+```shell
 az webapp create -n app1 -g RG1 --plan plan1 --runtime "DOTNETCORE:8.0"
 ```
 
@@ -6589,19 +7767,23 @@ az webapp create -n app1 -g RG1 --plan plan1 --runtime "DOTNETCORE:8.0"
 - `--plan` — App Service plan that hosts the web app.
 - `--runtime` — Programming language runtime and version used by the web app.
 
-**Purpose:** List supported App Service application runtimes.
+---
 
-```bash
+**Azure CLI — List supported App Service application runtimes**
+
+```shell
 az webapp list-runtimes
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an App Service plan.
+**PowerShell — Create an App Service plan**
 
-```powershell
+```pwsh
 New-AzAppServicePlan -Name plan1 -ResourceGroupName RG1 -Location westeurope -Tier Standard -NumberofWorkers 2 -WorkerSize Small
 ```
 
@@ -6614,9 +7796,11 @@ New-AzAppServicePlan -Name plan1 -ResourceGroupName RG1 -Location westeurope -Ti
 - `-NumberofWorkers` — Number of App Service worker instances.
 - `-WorkerSize` — Size of the App Service worker instance.
 
-**Purpose:** Create an App Service web app.
+---
 
-```powershell
+**PowerShell — Create an App Service web app**
+
+```pwsh
 New-AzWebApp -Name app1 -ResourceGroupName RG1 -AppServicePlan plan1
 ```
 
@@ -6626,9 +7810,11 @@ New-AzWebApp -Name app1 -ResourceGroupName RG1 -AppServicePlan plan1
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-AppServicePlan` — App Service plan that hosts the web app.
 
-**Purpose:** Add an access restriction rule to a web app.
+---
 
-```powershell
+**PowerShell — Add an access restriction rule to a web app**
+
+```pwsh
 Add-AzWebAppAccessRestrictionRule -ResourceGroupName RG1 -WebAppName app1 -Name office -Priority 100 -Action Allow -IpAddress 203.0.113.0/24
 ```
 
@@ -6641,9 +7827,11 @@ Add-AzWebAppAccessRestrictionRule -ResourceGroupName RG1 -WebAppName app1 -Name 
 - `-Action` — Action to perform, such as allowing traffic, calling an operation or sending a notification.
 - `-IpAddress` — IP address or IP range used by the rule or record.
 
-**Purpose:** Create an App Service plan.
+---
 
-```powershell
+**PowerShell — Create an App Service plan**
+
+```pwsh
 New-AzAppServicePlan -Tier Standard -NumberofWorkers 2 -WorkerSize Small ...
 ```
 
@@ -6653,21 +7841,25 @@ New-AzAppServicePlan -Tier Standard -NumberofWorkers 2 -WorkerSize Small ...
 - `-NumberofWorkers` — Number of App Service worker instances.
 - `-WorkerSize` — Size of the App Service worker instance.
 
-**Purpose:** Create an App Service web app.
+---
 
-```powershell
+**PowerShell — Create an App Service web app**
+
+```pwsh
 New-AzWebApp
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Scale
 
 **Azure CLI**
 
-**Purpose:** Change the size or number of workers in an App Service plan.
+**Azure CLI — Change the App Service plan to P1V3 and configure three workers**
 
-```bash
+```shell
 az appservice plan update -n plan1 -g RG1 --sku P1V3 --number-of-workers 3
 ```
 
@@ -6678,9 +7870,11 @@ az appservice plan update -n plan1 -g RG1 --sku P1V3 --number-of-workers 3
 - `--sku` — Pricing tier and size of the App Service plan.
 - `--number-of-workers` — Number of App Service worker instances.
 
-**Purpose:** Create autoscale settings for a supported Azure resource.
+---
 
-```bash
+**Azure CLI — Create autoscale settings for a supported Azure resource**
+
+```shell
 az monitor autoscale create --resource plan1 --resource-type Microsoft.Web/serverfarms --min-count 2 --max-count 10 --count 2
 ```
 
@@ -6692,9 +7886,11 @@ az monitor autoscale create --resource plan1 --resource-type Microsoft.Web/serve
 - `--max-count` — Maximum number of instances allowed by autoscale.
 - `--count` — Initial or default number of instances.
 
-**Purpose:** Add a rule that changes instance capacity based on a metric.
+---
 
-```bash
+**Azure CLI — Add a rule that changes instance capacity based on a metric**
+
+```shell
 az monitor autoscale rule create --condition "CpuPercentage > 70 avg 10m" --scale out 1
 ```
 
@@ -6703,11 +7899,13 @@ az monitor autoscale rule create --condition "CpuPercentage > 70 avg 10m" --scal
 - `--condition` — Metric, operator, threshold, aggregation and time window for scaling.
 - `--scale` — Scale out by the specified number of instances.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change App Service plan capacity or tier.
+**PowerShell — Configure a PremiumV3 App Service plan with three workers**
 
-```powershell
+```pwsh
 Set-AzAppServicePlan -Name plan1 -ResourceGroupName RG1 -Tier PremiumV3 -WorkerSize Medium -NumberofWorkers 3
 ```
 
@@ -6719,13 +7917,15 @@ Set-AzAppServicePlan -Name plan1 -ResourceGroupName RG1 -Tier PremiumV3 -WorkerS
 - `-WorkerSize` — Size of the App Service worker instance.
 - `-NumberofWorkers` — Number of App Service worker instances.
 
+---
+
 #### Application Settings
 
 **Azure CLI**
 
-**Purpose:** Create or update application configuration settings.
+**Azure CLI — Create or update application configuration settings**
 
-```bash
+```shell
 az webapp config appsettings set -n app1 -g RG1 --settings KEY=valor --slot-settings STICKY=1
 ```
 
@@ -6736,9 +7936,11 @@ az webapp config appsettings set -n app1 -g RG1 --settings KEY=valor --slot-sett
 - `--settings` — Application setting names and values.
 - `--slot-settings` — Application settings that stay with the deployment slot.
 
-**Purpose:** Create or update an application connection string.
+---
 
-```bash
+**Azure CLI — Create or update an application connection string**
+
+```shell
 az webapp config connection-string set --connection-string-type SQLAzure --settings Db="..."
 ```
 
@@ -6747,9 +7949,11 @@ az webapp config connection-string set --connection-string-type SQLAzure --setti
 - `--connection-string-type` — Type of connection string stored in the application.
 - `--settings` — Connection string names and values.
 
-**Purpose:** Change App Service configuration settings.
+---
 
-```bash
+**Azure CLI — Enable Always On, set minimum TLS to 1.2 and disable FTPS**
+
+```shell
 az webapp config set --always-on true --min-tls-version 1.2 --ftps-state Disabled
 ```
 
@@ -6759,17 +7963,21 @@ az webapp config set --always-on true --min-tls-version 1.2 --ftps-state Disable
 - `--min-tls-version` — Lowest TLS version accepted by the service.
 - `--ftps-state` — Allowed FTP or FTPS access mode for the web app.
 
-**Purpose:** Update the web app resource.
+---
 
-```bash
+**Azure CLI — Require HTTPS for the web app**
+
+```shell
 az webapp update --https-only true
 ```
 
 **Parameters:** `--https-only` — Require HTTPS instead of plain HTTP.
 
-**Purpose:** Create or update application configuration settings.
+---
 
-```bash
+**Azure CLI — Create or update application configuration settings**
+
+```shell
 az webapp config appsettings set --settings K=v --slot-settings K
 ```
 
@@ -6778,11 +7986,13 @@ az webapp config appsettings set --settings K=v --slot-settings K
 - `--settings` — Application setting names and values.
 - `--slot-settings` — Application settings that stay with the deployment slot.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change configuration settings of an App Service web app.
+**PowerShell — Set application settings, require HTTPS and enable Always On**
 
-```powershell
+```pwsh
 Set-AzWebApp -Name app1 -ResourceGroupName RG1 -AppSettings @{KEY="valor"} -HttpsOnly $true -AlwaysOn $true
 ```
 
@@ -6794,53 +8004,65 @@ Set-AzWebApp -Name app1 -ResourceGroupName RG1 -AppSettings @{KEY="valor"} -Http
 - `-HttpsOnly` — Require HTTPS instead of plain HTTP.
 - `-AlwaysOn` — Keep the web application loaded when it is idle.
 
-**Purpose:** Select settings that stay with the deployment slot.
+---
 
-```powershell
+**PowerShell — Select settings that stay with the deployment slot**
+
+```pwsh
 Set-AzWebAppSlotConfigName -AppSettingNames STICKY
 ```
 
 **Parameters:** `-AppSettingNames` — Names of application settings that remain with a deployment slot.
 
-**Purpose:** Change configuration settings of an App Service web app.
+---
 
-```powershell
+**PowerShell — Set an App Service application setting**
+
+```pwsh
 Set-AzWebApp -AppSettings @{K="v"}
 ```
 
 **Parameters:** `-AppSettings` — Application settings as key-value pairs.
 
-**Purpose:** Select settings that stay with the deployment slot.
+---
 
-```powershell
+**PowerShell — Select settings that stay with the deployment slot**
+
+```pwsh
 Set-AzWebAppSlotConfigName -AppSettingNames K
 ```
 
 **Parameters:** `-AppSettingNames` — Names of application settings that remain with a deployment slot.
 
+---
+
 #### Deploy and View Logs
 
 **Azure CLI**
 
-**Purpose:** Deploy an application package to App Service.
+**Azure CLI — Deploy app.zip to an App Service web app**
 
-```bash
+```shell
 az webapp deploy --src-path app.zip
 ```
 
 **Parameters:** `--src-path` — Path to the application package to deploy.
 
-**Purpose:** Create or deploy a web app with a simplified workflow.
+---
 
-```bash
+**Azure CLI — Create or deploy a web app with a simplified workflow**
+
+```shell
 az webapp up
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy an application package to App Service.
+---
 
-```bash
+**Azure CLI — Deploy app.zip to app1 using ZIP deployment**
+
+```shell
 az webapp deploy -n app1 -g RG1 --src-path app.zip --type zip
 ```
 
@@ -6851,9 +8073,11 @@ az webapp deploy -n app1 -g RG1 --src-path app.zip --type zip
 - `--src-path` — Path to the application package to deploy.
 - `--type` — Deployment package type, here a ZIP archive.
 
-**Purpose:** Configure deployment from a source code repository.
+---
 
-```bash
+**Azure CLI — Configure deployment from a source code repository**
+
+```shell
 az webapp deployment source config --repo-url ... --branch main
 ```
 
@@ -6862,9 +8086,11 @@ az webapp deployment source config --repo-url ... --branch main
 - `--repo-url` — URL of the Git repository used for deployment.
 - `--branch` — Git branch used for deployment.
 
-**Purpose:** Configure application logging.
+---
 
-```bash
+**Azure CLI — Configure application logging**
+
+```shell
 az webapp log config --application-logging filesystem --level information
 ```
 
@@ -6873,27 +8099,33 @@ az webapp log config --application-logging filesystem --level information
 - `--application-logging` — Destination or mode for application logs.
 - `--level` — Minimum application log level to collect.
 
-**Purpose:** Stream current web app logs.
+---
 
-```bash
+**Azure CLI — Stream current web app logs**
+
+```shell
 az webapp log tail
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Restart a web app.
+---
 
-```bash
+**Azure CLI — Restart a web app**
+
+```shell
 az webapp restart
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Deploy an application package to App Service.
+**PowerShell — Deploy app.zip to app1**
 
-```powershell
+```pwsh
 Publish-AzWebApp -ResourceGroupName RG1 -Name app1 -ArchivePath app.zip
 ```
 
@@ -6903,29 +8135,35 @@ Publish-AzWebApp -ResourceGroupName RG1 -Name app1 -ArchivePath app.zip
 - `-Name` — Name of the web app.
 - `-ArchivePath` — Path to the application archive to deploy.
 
-**Purpose:** Restart an App Service web app.
+---
 
-```powershell
+**PowerShell — Restart an App Service web app**
+
+```pwsh
 Restart-AzWebApp
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Deploy an application package to App Service.
+---
 
-```powershell
+**PowerShell — Deploy app.zip to an App Service web app**
+
+```pwsh
 Publish-AzWebApp -ArchivePath app.zip
 ```
 
 **Parameters:** `-ArchivePath` — Path to the application archive to deploy.
 
+---
+
 #### Slots and Traffic Routing
 
 **Azure CLI**
 
-**Purpose:** Create a deployment slot for testing or staging.
+**Azure CLI — Create a deployment slot for testing or staging**
 
-```bash
+```shell
 az webapp deployment slot create -n app1 -g RG1 --slot staging --configuration-source app1
 ```
 
@@ -6936,9 +8174,11 @@ az webapp deployment slot create -n app1 -g RG1 --slot staging --configuration-s
 - `--slot` — Name of the deployment slot.
 - `--configuration-source` — App or slot whose settings are copied to the new slot.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```bash
+**Azure CLI — Swap staging and production slots, with an optional preview action**
+
+```shell
 az webapp deployment slot swap -n app1 -g RG1 --slot staging --target-slot production [--action preview]
 ```
 
@@ -6950,25 +8190,31 @@ az webapp deployment slot swap -n app1 -g RG1 --slot staging --target-slot produ
 - `--target-slot` — Slot that receives the deployment during the swap.
 - `--action` — Swap operation to perform, such as preview.
 
-**Purpose:** Send selected percentages of web traffic to deployment slots.
+---
 
-```bash
+**Azure CLI — Send selected percentages of web traffic to deployment slots**
+
+```shell
 az webapp traffic-routing set --distribution staging=10
 ```
 
 **Parameters:** `--distribution` — Percentage of web traffic sent to each deployment slot.
 
-**Purpose:** Create a deployment slot for testing or staging.
+---
 
-```bash
+**Azure CLI — Create a deployment slot for testing or staging**
+
+```shell
 az webapp deployment slot create --slot staging
 ```
 
 **Parameters:** `--slot` — Name of the deployment slot.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```bash
+**Azure CLI — Swap staging and production deployment slots**
+
+```shell
 az webapp deployment slot swap --slot staging --target-slot production
 ```
 
@@ -6977,19 +8223,23 @@ az webapp deployment slot swap --slot staging --target-slot production
 - `--slot` — Name of the deployment slot.
 - `--target-slot` — Slot that receives the deployment during the swap.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```bash
+**Azure CLI — Swap the application and applicable settings between deployment slots**
+
+```shell
 az webapp deployment slot swap
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a web app deployment slot.
+**PowerShell — Create a web app deployment slot**
 
-```powershell
+```pwsh
 New-AzWebAppSlot -Name app1 -ResourceGroupName RG1 -Slot staging
 ```
 
@@ -6999,9 +8249,11 @@ New-AzWebAppSlot -Name app1 -ResourceGroupName RG1 -Slot staging
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-Slot` — Name of the deployment slot.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```powershell
+**PowerShell — Swap staging and production deployment slots**
+
+```pwsh
 Switch-AzWebAppSlot -SourceSlotName staging -DestinationSlotName production -Name app1 -ResourceGroupName RG1
 ```
 
@@ -7012,25 +8264,31 @@ Switch-AzWebAppSlot -SourceSlotName staging -DestinationSlotName production -Nam
 - `-Name` — Name of the web app that owns the slots.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Configure traffic routing between deployment slots.
+---
 
-```powershell
+**PowerShell — Configure traffic routing between deployment slots**
+
+```pwsh
 Add-AzWebAppTrafficRouting
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a web app deployment slot.
+---
 
-```powershell
+**PowerShell — Create a web app deployment slot**
+
+```pwsh
 New-AzWebAppSlot
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```powershell
+**PowerShell — Swap staging and production deployment slots**
+
+```pwsh
 Switch-AzWebAppSlot -SourceSlotName staging -DestinationSlotName production
 ```
 
@@ -7039,21 +8297,25 @@ Switch-AzWebAppSlot -SourceSlotName staging -DestinationSlotName production
 - `-SourceSlotName` — Source deployment slot for the swap.
 - `-DestinationSlotName` — Slot that receives the deployment during the swap.
 
-**Purpose:** Swap the application and applicable settings between deployment slots.
+---
 
-```powershell
+**PowerShell — Swap the application and applicable settings between deployment slots**
+
+```pwsh
 Switch-AzWebAppSlot
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Domains and TLS
 
 **Azure CLI**
 
-**Purpose:** Add a custom hostname to a web app.
+**Azure CLI — Add a custom hostname to a web app**
 
-```bash
+```shell
 az webapp config hostname add --webapp-name app1 -g RG1 --hostname www.contoso.com
 ```
 
@@ -7063,9 +8325,11 @@ az webapp config hostname add --webapp-name app1 -g RG1 --hostname www.contoso.c
 - `-g` — Name of the Azure resource group.
 - `--hostname` — Custom hostname(s) assigned to the web app.
 
-**Purpose:** Upload a TLS certificate to App Service.
+---
 
-```bash
+**Azure CLI — Upload a TLS certificate to App Service**
+
+```shell
 az webapp config ssl upload --certificate-file c.pfx --certificate-password ...
 ```
 
@@ -7074,9 +8338,11 @@ az webapp config ssl upload --certificate-file c.pfx --certificate-password ...
 - `--certificate-file` — Path to the TLS certificate file.
 - `--certificate-password` — Password that protects the certificate file.
 
-**Purpose:** Bind a TLS certificate to a web app hostname.
+---
 
-```bash
+**Azure CLI — Bind a TLS certificate using SNI**
+
+```shell
 az webapp config ssl bind --certificate-thumbprint <t> --ssl-type SNI
 ```
 
@@ -7085,17 +8351,21 @@ az webapp config ssl bind --certificate-thumbprint <t> --ssl-type SNI
 - `--certificate-thumbprint` — Fingerprint used to select the TLS certificate.
 - `--ssl-type` — TLS binding type, such as SNI or IP-based TLS.
 
-**Purpose:** Create an App Service managed certificate for a custom hostname.
+---
 
-```bash
+**Azure CLI — Create an App Service managed certificate for a custom hostname**
+
+```shell
 az webapp config ssl create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Import a TLS certificate from Azure Key Vault into App Service.
+---
 
-```bash
+**Azure CLI — Import a TLS certificate from Azure Key Vault into App Service**
+
+```shell
 az webapp config ssl import --key-vault kv1 --key-vault-certificate-name cert1
 ```
 
@@ -7104,27 +8374,33 @@ az webapp config ssl import --key-vault kv1 --key-vault-certificate-name cert1
 - `--key-vault` — Key vault containing the certificate.
 - `--key-vault-certificate-name` — Name of the certificate in Key Vault.
 
-**Purpose:** Add a custom hostname to a web app.
+---
 
-```bash
+**Azure CLI — Add a custom hostname to a web app**
+
+```shell
 az webapp config hostname add --hostname www.contoso.com
 ```
 
 **Parameters:** `--hostname` — Custom hostname(s) assigned to the web app.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change configuration settings of an App Service web app.
+**PowerShell — Configure the web app hostnames**
 
-```powershell
+```pwsh
 Set-AzWebApp -HostNames @("www.contoso.com","app1.azurewebsites.net")
 ```
 
 **Parameters:** `-HostNames` — Custom hostname(s) assigned to the web app.
 
-**Purpose:** Bind a TLS certificate to a web app hostname.
+---
 
-```powershell
+**PowerShell — Bind a TLS certificate to www.contoso.com using SNI**
+
+```pwsh
 New-AzWebAppSSLBinding -Name www.contoso.com -ResourceGroupName RG1 -Thumbprint <t> -SslState SniEnabled -WebAppName app1
 ```
 
@@ -7136,21 +8412,25 @@ New-AzWebAppSSLBinding -Name www.contoso.com -ResourceGroupName RG1 -Thumbprint 
 - `-SslState` — TLS binding type, such as SNI or IP-based TLS.
 - `-WebAppName` — Name of the App Service web app.
 
-**Purpose:** Bind a TLS certificate to a web app hostname.
+---
 
-```powershell
+**PowerShell — Bind a TLS certificate to a web app hostname**
+
+```pwsh
 New-AzWebAppSSLBinding
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Backup and Restore
 
 **Azure CLI**
 
-**Purpose:** Create a web app backup in a storage container.
+**Azure CLI — Create a web app backup in a storage container**
 
-```bash
+```shell
 az webapp config backup create -n app1 -g RG1 --container-url "<sas>" --backup-name b1
 ```
 
@@ -7161,9 +8441,11 @@ az webapp config backup create -n app1 -g RG1 --container-url "<sas>" --backup-n
 - `--container-url` — URL of the storage container used to store backups.
 - `--backup-name` — Name of the web app backup.
 
-**Purpose:** Change the schedule or retention of web app backups.
+---
 
-```bash
+**Azure CLI — Set daily web app backups and 30-day retention**
+
+```shell
 az webapp config backup update --frequency 1d --retain-one true --retention 30
 ```
 
@@ -7173,27 +8455,33 @@ az webapp config backup update --frequency 1d --retain-one true --retention 30
 - `--retain-one` — Keep at least one backup even after its normal retention period.
 - `--retention` — Number of days to retain backups or logs.
 
-**Purpose:** Restore a web app from a backup.
+---
 
-```bash
+**Azure CLI — Restore a web app from a backup**
+
+```shell
 az webapp config backup restore
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Original shorthand for listing or restoring web app snapshots.
+---
 
-```bash
+**Azure CLI — Command examples for listing or restoring web app snapshots**
+
+```shell
 az webapp config snapshot list / restore
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a backup of an App Service web app.
+**PowerShell — Create a backup of an App Service web app**
 
-```powershell
+```pwsh
 New-AzWebAppBackup -Name app1 -ResourceGroupName RG1 -StorageAccountUrl "<sas>"
 ```
 
@@ -7203,9 +8491,11 @@ New-AzWebAppBackup -Name app1 -ResourceGroupName RG1 -StorageAccountUrl "<sas>"
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-StorageAccountUrl` — Storage URL used for the backup.
 
-**Purpose:** Change the schedule and retention of App Service backups.
+---
 
-```powershell
+**PowerShell — Set daily App Service backups and 30-day retention**
+
+```pwsh
 Edit-AzWebAppBackupConfiguration -FrequencyInterval 1 -FrequencyUnit Day -RetentionPeriodInDays 30
 ```
 
@@ -7215,21 +8505,25 @@ Edit-AzWebAppBackupConfiguration -FrequencyInterval 1 -FrequencyUnit Day -Retent
 - `-FrequencyUnit` — Time unit used by the backup schedule.
 - `-RetentionPeriodInDays` — Number of days to retain backups or logs.
 
-**Purpose:** Restore an App Service web app backup.
+---
 
-```powershell
+**PowerShell — Restore an App Service web app backup**
+
+```pwsh
 Restore-AzWebAppBackup
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Networking and Access
 
 **Azure CLI**
 
-**Purpose:** Enable outbound VNet integration for the web app.
+**Azure CLI — Enable outbound VNet integration for the web app**
 
-```bash
+```shell
 az webapp vnet-integration add -n app1 -g RG1 --vnet vnet1 --subnet sub-apps
 ```
 
@@ -7240,9 +8534,11 @@ az webapp vnet-integration add -n app1 -g RG1 --vnet vnet1 --subnet sub-apps
 - `--vnet` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Add a network access restriction to a web app.
+---
 
-```bash
+**Azure CLI — Add a network access restriction to a web app**
+
+```shell
 az webapp config access-restriction add -n app1 -g RG1 --rule-name office --action Allow --ip-address 203.0.113.0/24 --priority 100
 ```
 
@@ -7255,21 +8551,27 @@ az webapp config access-restriction add -n app1 -g RG1 --rule-name office --acti
 - `--ip-address` — IP address or IP range used by the rule or record.
 - `--priority` — Order in which the rule is evaluated; lower numbers have higher priority.
 
-**Purpose:** Create a private endpoint to access a service through a private IP address.
+---
 
-```bash
+**Azure CLI — Create a private endpoint to access a service through a private IP address**
+
+```shell
 az network private-endpoint create ... --group-id sites
 ```
 
 **Parameters:** `--group-id` — Private Link subresource to connect to, such as blob or sites.
 
-**Purpose:** Add a Hybrid Connection so the app can reach a remote TCP service.
+---
 
-```bash
+**Azure CLI — Add a Hybrid Connection so the app can reach a remote TCP service**
+
+```shell
 az webapp hybrid-connection add
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ## 4. Virtual Networks
 
@@ -7279,9 +8581,9 @@ az webapp hybrid-connection add
 
 **Azure CLI**
 
-**Purpose:** Create an Azure virtual network.
+**Azure CLI — Create an Azure virtual network**
 
-```bash
+```shell
 az network vnet create -g RG1 -n vnet1 --address-prefixes 10.0.0.0/16 --subnet-name sub1 --subnet-prefixes 10.0.1.0/24
 ```
 
@@ -7293,9 +8595,11 @@ az network vnet create -g RG1 -n vnet1 --address-prefixes 10.0.0.0/16 --subnet-n
 - `--subnet-name` — Subnet name, ID or object where the resource is placed.
 - `--subnet-prefixes` — IP address ranges assigned to the new subnet.
 
-**Purpose:** Create a subnet inside a virtual network.
+---
 
-```bash
+**Azure CLI — Create a subnet inside a virtual network**
+
+```shell
 az network vnet subnet create -g RG1 --vnet-name vnet1 -n sub2 --address-prefixes 10.0.2.0/24
 ```
 
@@ -7306,27 +8610,33 @@ az network vnet subnet create -g RG1 --vnet-name vnet1 -n sub2 --address-prefixe
 - `-n` — Name of the subnet.
 - `--address-prefixes` — IP address range(s) in CIDR notation.
 
-**Purpose:** Original shorthand for creating or updating a subnet.
+---
 
-```bash
+**Azure CLI — Azure CLI shorthand for creating or updating a subnet**
+
+```shell
 az network vnet subnet create / update
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Update a virtual network, for example its DNS servers.
+---
 
-```bash
+**Azure CLI — Configure a custom DNS server for a virtual network**
+
+```shell
 az network vnet update --dns-servers 10.0.0.4
 ```
 
 **Parameters:** `--dns-servers` — IP addresses of the DNS servers used by the virtual network.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build a subnet configuration and create a virtual network containing it.
+**PowerShell — Build a subnet configuration and create a virtual network containing it**
 
-```powershell
+```pwsh
 $sub = New-AzVirtualNetworkSubnetConfig -Name sub1 -AddressPrefix 10.0.1.0/24; New-AzVirtualNetwork -Name vnet1 -ResourceGroupName RG1 -Location westeurope -AddressPrefix 10.0.0.0/16 -Subnet $sub
 ```
 
@@ -7338,17 +8648,21 @@ $sub = New-AzVirtualNetworkSubnetConfig -Name sub1 -AddressPrefix 10.0.1.0/24; N
 - `-Location` — Azure region where the resource is managed or created.
 - `-Subnet` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Add a subnet to a VNet configuration and save the VNet changes.
+---
 
-```powershell
+**PowerShell — Add a subnet to a VNet configuration and save the VNet changes**
+
+```pwsh
 Add-AzVirtualNetworkSubnetConfig ... ; Set-AzVirtualNetwork
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a public IP address resource.
+---
 
-```powershell
+**PowerShell — Create a public IP address resource**
+
+```pwsh
 New-AzPublicIpAddress -Name pip1 -ResourceGroupName RG1 -Location westeurope -Sku Standard -AllocationMethod Static -Zone 1,2,3
 ```
 
@@ -7361,9 +8675,11 @@ New-AzPublicIpAddress -Name pip1 -ResourceGroupName RG1 -Location westeurope -Sk
 - `-AllocationMethod` — Choose whether an IP address is static or dynamic.
 - `-Zone` — Availability zone number(s) for the resource.
 
-**Purpose:** Create a VNet and define a subnet as part of its configuration.
+---
 
-```powershell
+**PowerShell — Create a VNet and define a subnet as part of its configuration**
+
+```pwsh
 New-AzVirtualNetwork -AddressPrefix 10.0.0.0/16 -Subnet (New-AzVirtualNetworkSubnetConfig -Name sub1 -AddressPrefix 10.0.1.0/24)
 ```
 
@@ -7373,41 +8689,51 @@ New-AzVirtualNetwork -AddressPrefix 10.0.0.0/16 -Subnet (New-AzVirtualNetworkSub
 - `-Subnet` — Subnet name, ID or object where the resource is placed.
 - `-Name` — Name of the subnet.
 
-**Purpose:** Add a subnet to a VNet configuration.
+---
 
-```powershell
+**PowerShell — Add a subnet to a VNet configuration**
+
+```pwsh
 Add-AzVirtualNetworkSubnetConfig
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Change settings of a subnet in a VNet configuration.
+---
 
-```powershell
+**PowerShell — Change settings of a subnet in a VNet configuration**
+
+```pwsh
 Set-AzVirtualNetworkSubnetConfig
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Save changes to a VNet configuration.
+---
 
-```powershell
+**PowerShell — Save changes to a VNet configuration**
+
+```pwsh
 Set-AzVirtualNetwork
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Set the DNS server address in the VNet configuration object.
+---
 
-```powershell
+**PowerShell — Set the DNS server address in the VNet configuration object**
+
+```pwsh
 $vnet.DhcpOptions.DnsServers = @("10.0.0.4")
 ```
 
 **Parameters:** `$vnet.DhcpOptions.DnsServers` — DNS server list in the VNet configuration object.
 
-**Purpose:** Create a public IP address resource.
+---
 
-```powershell
+**PowerShell — Create a public IP address resource**
+
+```pwsh
 New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 ```
 
@@ -7417,9 +8743,11 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 - `-AllocationMethod` — Choose whether an IP address is static or dynamic.
 - `-Zone` — Availability zone number(s) for the resource.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+**Parameter or command fragment — Select the NSG to associate with a subnet**
 
 ```text
 --network-security-group
@@ -7427,7 +8755,9 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--network-security-group` — Network security group to apply or manage.
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+---
+
+**Parameter or command fragment — Select the route table to associate with a subnet**
 
 ```text
 --route-table
@@ -7435,7 +8765,9 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--route-table` — Route table to create, update or associate with a subnet.
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+---
+
+**Parameter or command fragment — Select the service endpoints to enable on a subnet**
 
 ```text
 --service-endpoints
@@ -7443,7 +8775,9 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--service-endpoints` — Azure service endpoint(s) enabled on the subnet.
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+---
+
+**Parameter or command fragment — Select the Azure service to delegate a subnet to**
 
 ```text
 --delegations
@@ -7451,7 +8785,9 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--delegations` — Azure service that is allowed to manage resources inside the subnet.
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+---
+
+**Parameter or command fragment — Select a NAT gateway for a subnet**
 
 ```text
 --nat-gateway
@@ -7459,7 +8795,9 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--nat-gateway` — NAT gateway to associate with the subnet.
 
-**Purpose:** Original parameter fragment for vnets and subnets.
+---
+
+**Parameter or command fragment — Disable default outbound access for a subnet**
 
 ```text
 --default-outbound false
@@ -7467,13 +8805,15 @@ New-AzPublicIpAddress -Sku Standard -AllocationMethod Static -Zone 1,2,3
 
 **Parameters:** `--default-outbound` — Disable default outbound access; an explicit outbound method is needed for internet access.
 
+---
+
 #### Routes
 
 **Azure CLI**
 
-**Purpose:** Change subnet settings, such as route tables, NSGs or NAT gateways.
+**Azure CLI — Associate an NSG and route table with a subnet and delegate it to App Service**
 
-```bash
+```shell
 az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --network-security-group nsg1 --route-table rt1 --delegations Microsoft.Web/serverFarms --default-outbound false
 ```
 
@@ -7487,9 +8827,11 @@ az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --network-securit
 - `--delegations` — Azure service that is allowed to manage resources inside the subnet.
 - `--default-outbound` — Disable default outbound access; an explicit outbound method is needed for internet access.
 
-**Purpose:** Create an Azure route table.
+---
 
-```bash
+**Azure CLI — Create an Azure route table**
+
+```shell
 az network route-table create -g RG1 -n rt1 --disable-bgp-route-propagation true
 ```
 
@@ -7499,9 +8841,11 @@ az network route-table create -g RG1 -n rt1 --disable-bgp-route-propagation true
 - `-n` — Name of the route table.
 - `--disable-bgp-route-propagation` — Prevent routes learned through BGP from being added to the route table.
 
-**Purpose:** Create a user-defined route in a route table.
+---
 
-```bash
+**Azure CLI — Create a user-defined route in a route table**
+
+```shell
 az network route-table route create -g RG1 --route-table-name rt1 -n toNVA --address-prefix 0.0.0.0/0 --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.100.4
 ```
 
@@ -7514,17 +8858,21 @@ az network route-table route create -g RG1 --route-table-name rt1 -n toNVA --add
 - `--next-hop-type` — Type of destination to which the route forwards traffic.
 - `--next-hop-ip-address` — IP address of the next hop, such as a virtual appliance.
 
-**Purpose:** Change subnet settings, such as route tables, NSGs or NAT gateways.
+---
 
-```bash
+**Azure CLI — Associate a route table with a subnet**
+
+```shell
 az network vnet subnet update ... --route-table rt1
 ```
 
 **Parameters:** `--route-table` — Route table to create, update or associate with a subnet.
 
-**Purpose:** Create an Azure route table.
+---
 
-```bash
+**Azure CLI — Create an Azure route table**
+
+```shell
 az network route-table create -n rt1 --disable-bgp-route-propagation true
 ```
 
@@ -7533,9 +8881,11 @@ az network route-table create -n rt1 --disable-bgp-route-propagation true
 - `-n` — Name of the route table.
 - `--disable-bgp-route-propagation` — Prevent routes learned through BGP from being added to the route table.
 
-**Purpose:** Create a user-defined route in a route table.
+---
 
-```bash
+**Azure CLI — Create a user-defined route in a route table**
+
+```shell
 az network route-table route create --route-table-name rt1 -n toNVA --address-prefix 0.0.0.0/0 --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.100.4
 ```
 
@@ -7547,11 +8897,13 @@ az network route-table route create --route-table-name rt1 -n toNVA --address-pr
 - `--next-hop-type` — Type of destination to which the route forwards traffic.
 - `--next-hop-ip-address` — IP address of the next hop, such as a virtual appliance.
 
+---
+
 **PowerShell**
 
-**Purpose:** Update subnet settings such as the NSG, route table and delegation, then save them.
+**PowerShell — Update subnet settings such as the NSG, route table and delegation, then save them**
 
-```powershell
+```pwsh
 Set-AzVirtualNetworkSubnetConfig -VirtualNetwork $vnet -Name sub1 -AddressPrefix ... -NetworkSecurityGroup $nsg -RouteTable $rt -Delegation $d; Set-AzVirtualNetwork
 ```
 
@@ -7564,9 +8916,11 @@ Set-AzVirtualNetworkSubnetConfig -VirtualNetwork $vnet -Name sub1 -AddressPrefix
 - `-RouteTable` — Route table to create, update or associate with a subnet.
 - `-Delegation` — Azure service that is allowed to manage resources inside the subnet.
 
-**Purpose:** Create an Azure route table.
+---
 
-```powershell
+**PowerShell — Create an Azure route table**
+
+```pwsh
 New-AzRouteTable -Name rt1 -ResourceGroupName RG1 -Location westeurope -DisableBgpRoutePropagation
 ```
 
@@ -7577,9 +8931,11 @@ New-AzRouteTable -Name rt1 -ResourceGroupName RG1 -Location westeurope -DisableB
 - `-Location` — Azure region where the resource is managed or created.
 - `-DisableBgpRoutePropagation` — Prevent routes learned through BGP from being added to the route table.
 
-**Purpose:** Add a default route through a virtual appliance and save the route table.
+---
 
-```powershell
+**PowerShell — Add a default route through a virtual appliance and save the route table**
+
+```pwsh
 Add-AzRouteConfig -RouteTable $rt -Name toNVA -AddressPrefix 0.0.0.0/0 -NextHopType VirtualAppliance -NextHopIpAddress 10.0.100.4; Set-AzRouteTable
 ```
 
@@ -7591,17 +8947,21 @@ Add-AzRouteConfig -RouteTable $rt -Name toNVA -AddressPrefix 0.0.0.0/0 -NextHopT
 - `-NextHopType` — Type of destination to which the route forwards traffic.
 - `-NextHopIpAddress` — IP address of the next hop, such as a virtual appliance.
 
-**Purpose:** Create an Azure route table.
+---
 
-```powershell
+**PowerShell — Create an Azure route table**
+
+```pwsh
 New-AzRouteTable -DisableBgpRoutePropagation
 ```
 
 **Parameters:** `-DisableBgpRoutePropagation` — Prevent routes learned through BGP from being added to the route table.
 
-**Purpose:** Illustrate adding a default route through a virtual appliance and saving the table.
+---
 
-```powershell
+**PowerShell — Illustrate adding a default route through a virtual appliance and saving the table**
+
+```pwsh
 Add-AzRouteConfig -Name toNVA -AddressPrefix 0.0.0.0/0 -NextHopType VirtualAppliance -NextHopIpAddress 10.0.100.4; Set-AzRouteTable
 ```
 
@@ -7612,13 +8972,15 @@ Add-AzRouteConfig -Name toNVA -AddressPrefix 0.0.0.0/0 -NextHopType VirtualAppli
 - `-NextHopType` — Type of destination to which the route forwards traffic.
 - `-NextHopIpAddress` — IP address of the next hop, such as a virtual appliance.
 
+---
+
 #### Public IPs and NICs
 
 **Azure CLI**
 
-**Purpose:** Create a public IP address resource.
+**Azure CLI — Create a public IP address resource**
 
-```bash
+```shell
 az network public-ip create -g RG1 -n pip1 --sku Standard --allocation-method Static --zone 1 2 3 --dns-name app1
 ```
 
@@ -7631,9 +8993,11 @@ az network public-ip create -g RG1 -n pip1 --sku Standard --allocation-method St
 - `--zone` — Availability zone number(s) for the resource.
 - `--dns-name` — DNS label used to form the public DNS name.
 
-**Purpose:** Create a network interface for a virtual machine.
+---
 
-```bash
+**Azure CLI — Create a network interface for a virtual machine**
+
+```shell
 az network nic create -g RG1 -n nic1 --vnet-name vnet1 --subnet sub1 --public-ip-address pip1 --ip-forwarding true
 ```
 
@@ -7646,9 +9010,11 @@ az network nic create -g RG1 -n nic1 --vnet-name vnet1 --subnet sub1 --public-ip
 - `--public-ip-address` — Public IP address resource(s) to associate with the service or NIC.
 - `--ip-forwarding` — Allow the network interface to forward traffic for other addresses.
 
-**Purpose:** Change the IP configuration of a network interface.
+---
 
-```bash
+**Azure CLI — Set the NIC private IP address to 10.0.1.10**
+
+```shell
 az network nic ip-config update -g RG1 --nic-name nic1 -n ipconfig1 --private-ip-address 10.0.1.10
 ```
 
@@ -7659,9 +9025,11 @@ az network nic ip-config update -g RG1 --nic-name nic1 -n ipconfig1 --private-ip
 - `-n` — Name of the NIC IP configuration.
 - `--private-ip-address` — Private IP address assigned to the IP configuration.
 
-**Purpose:** Show the private IP address from the first NIC IP configuration.
+---
 
-```bash
+**Azure CLI — Show the private IP address from the first NIC IP configuration**
+
+```shell
 az network nic show -g RG1 -n nic1 --query "ipConfigurations[0].privateIPAddress" -o tsv
 ```
 
@@ -7673,9 +9041,11 @@ az network nic show -g RG1 -n nic1 --query "ipConfigurations[0].privateIPAddress
 - `-o` — Output format, such as table, JSON or TSV.
 - `ipConfigurations[0].privateIPAddress` — Select the private IP from the first NIC IP configuration.
 
-**Purpose:** Create a public IP address resource.
+---
 
-```bash
+**Azure CLI — Create a public IP address resource**
+
+```shell
 az network public-ip create -n pip1 --sku Standard --allocation-method Static --zone 1 2 3 --dns-name app1
 ```
 
@@ -7687,9 +9057,11 @@ az network public-ip create -n pip1 --sku Standard --allocation-method Static --
 - `--zone` — Availability zone number(s) for the resource.
 - `--dns-name` — DNS label used to form the public DNS name.
 
-**Purpose:** Create a network interface for a virtual machine.
+---
 
-```bash
+**Azure CLI — Create a network interface for a virtual machine**
+
+```shell
 az network nic create --vnet-name vnet1 --subnet sub1 --public-ip-address pip1 --ip-forwarding true
 ```
 
@@ -7700,19 +9072,23 @@ az network nic create --vnet-name vnet1 --subnet sub1 --public-ip-address pip1 -
 - `--public-ip-address` — Public IP address resource(s) to associate with the service or NIC.
 - `--ip-forwarding` — Allow the network interface to forward traffic for other addresses.
 
-**Purpose:** Change the IP configuration of a network interface.
+---
 
-```bash
+**Azure CLI — Set the NIC private IP address to 10.0.1.10**
+
+```shell
 az network nic ip-config update --private-ip-address 10.0.1.10
 ```
 
 **Parameters:** `--private-ip-address` — Private IP address assigned to the IP configuration.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a network interface.
+**PowerShell — Create a network interface**
 
-```powershell
+```pwsh
 New-AzNetworkInterface -Name nic1 ... -SubnetId <id> -PublicIpAddressId <id> -EnableIPForwarding
 ```
 
@@ -7723,45 +9099,55 @@ New-AzNetworkInterface -Name nic1 ... -SubnetId <id> -PublicIpAddressId <id> -En
 - `-PublicIpAddressId` — Public IP address resource(s) to associate with the service or NIC.
 - `-EnableIPForwarding` — Allow the network interface to forward traffic for other addresses.
 
-**Purpose:** Set static private IP allocation on the NIC and save the changes.
+---
 
-```powershell
+**PowerShell — Set static private IP allocation on the NIC and save the changes**
+
+```pwsh
 $nic.IpConfigurations[0].PrivateIpAllocationMethod = "Static"; Set-AzNetworkInterface
 ```
 
 **Parameters:** `PrivateIpAllocationMethod` — NIC IP allocation setting changed to Static.
 
-**Purpose:** Create a network interface.
+---
 
-```powershell
+**PowerShell — Create a network interface**
+
+```pwsh
 New-AzNetworkInterface -EnableIPForwarding
 ```
 
 **Parameters:** `-EnableIPForwarding` — Allow the network interface to forward traffic for other addresses.
 
-**Purpose:** Change the NIC private IP configuration and save it.
+---
 
-```powershell
+**PowerShell — Change the NIC private IP configuration and save it**
+
+```pwsh
 Set-AzNetworkInterfaceIpConfig -PrivateIpAddress 10.0.1.10; Set-AzNetworkInterface
 ```
 
 **Parameters:** `-PrivateIpAddress` — Private IP address assigned to the IP configuration.
 
-**Purpose:** Read the private IP address from the first NIC IP configuration.
+---
 
-```powershell
+**PowerShell — Read the private IP address from the first NIC IP configuration**
+
+```pwsh
 (Get-AzNetworkInterface ...).IpConfigurations[0].PrivateIpAddress
 ```
 
 **Parameters:** `.IpConfigurations[0].PrivateIpAddress` — Private IP address of the first NIC IP configuration.
 
+---
+
 #### Peering
 
 **Azure CLI**
 
-**Purpose:** Create a peering connection between virtual networks.
+**Azure CLI — Create a peering connection between virtual networks**
 
-```bash
+```shell
 az network vnet peering create -g RG1 -n hub-to-spoke --vnet-name hub --remote-vnet spoke --allow-vnet-access --allow-gateway-transit
 ```
 
@@ -7774,9 +9160,11 @@ az network vnet peering create -g RG1 -n hub-to-spoke --vnet-name hub --remote-v
 - `--allow-vnet-access` — Allow communication between the peered VNets.
 - `--allow-gateway-transit` — Allow the remote VNet to use this VNet's gateway.
 
-**Purpose:** Create a peering connection between virtual networks.
+---
 
-```bash
+**Azure CLI — Create a peering connection between virtual networks**
+
+```shell
 az network vnet peering create -g RG1 -n spoke-to-hub --vnet-name spoke --remote-vnet hub --allow-vnet-access --allow-forwarded-traffic --use-remote-gateways
 ```
 
@@ -7790,25 +9178,31 @@ az network vnet peering create -g RG1 -n spoke-to-hub --vnet-name spoke --remote
 - `--allow-forwarded-traffic` — Allow traffic forwarded from another network through the peering.
 - `--use-remote-gateways` — Allow this VNet to use a gateway in the peered VNet.
 
-**Purpose:** List the peerings of a virtual network.
+---
 
-```bash
+**Azure CLI — List the peerings of a virtual network**
+
+```shell
 az network vnet peering list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Synchronize a peering after changes to remote VNet address spaces.
+---
 
-```bash
+**Azure CLI — Synchronize a peering after changes to remote VNet address spaces**
+
+```shell
 az network vnet peering sync
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a peering connection between virtual networks.
+---
 
-```bash
+**Azure CLI — Create a peering connection between virtual networks**
+
+```shell
 az network vnet peering create -n hub-spoke --vnet-name hub --remote-vnet spoke --allow-vnet-access --allow-gateway-transit
 ```
 
@@ -7820,11 +9214,13 @@ az network vnet peering create -n hub-spoke --vnet-name hub --remote-vnet spoke 
 - `--allow-vnet-access` — Allow communication between the peered VNets.
 - `--allow-gateway-transit` — Allow the remote VNet to use this VNet's gateway.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a peering connection to another virtual network.
+**PowerShell — Create a peering connection to another virtual network**
 
-```powershell
+```pwsh
 Add-AzVirtualNetworkPeering -Name hub-to-spoke -VirtualNetwork $hub -RemoteVirtualNetworkId $spoke.Id -AllowGatewayTransit
 ```
 
@@ -7835,9 +9231,11 @@ Add-AzVirtualNetworkPeering -Name hub-to-spoke -VirtualNetwork $hub -RemoteVirtu
 - `-RemoteVirtualNetworkId` — Remote virtual network to connect through peering.
 - `-AllowGatewayTransit` — Allow the remote VNet to use this VNet's gateway.
 
-**Purpose:** Create a peering connection to another virtual network.
+---
 
-```powershell
+**PowerShell — Create a peering connection to another virtual network**
+
+```pwsh
 Add-AzVirtualNetworkPeering -Name spoke-to-hub -VirtualNetwork $spoke -RemoteVirtualNetworkId $hub.Id -UseRemoteGateways -AllowForwardedTraffic
 ```
 
@@ -7849,17 +9247,21 @@ Add-AzVirtualNetworkPeering -Name spoke-to-hub -VirtualNetwork $spoke -RemoteVir
 - `-UseRemoteGateways` — Allow this VNet to use a gateway in the peered VNet.
 - `-AllowForwardedTraffic` — Allow traffic forwarded from another network through the peering.
 
-**Purpose:** Get VNet peering information.
+---
 
-```powershell
+**PowerShell — Get VNet peering information**
+
+```pwsh
 Get-AzVirtualNetworkPeering
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a peering connection to another virtual network.
+---
 
-```powershell
+**PowerShell — Create a peering connection to another virtual network**
+
+```pwsh
 Add-AzVirtualNetworkPeering -Name hub-spoke -VirtualNetwork $hub -RemoteVirtualNetworkId $spoke.Id -AllowGatewayTransit
 ```
 
@@ -7870,9 +9272,11 @@ Add-AzVirtualNetworkPeering -Name hub-spoke -VirtualNetwork $hub -RemoteVirtualN
 - `-RemoteVirtualNetworkId` — Remote virtual network to connect through peering.
 - `-AllowGatewayTransit` — Allow the remote VNet to use this VNet's gateway.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for peering.
+**Parameter or command fragment — Allow a peering connection to use remote gateways and forwarded traffic**
 
 ```text
 --use-remote-gateways --allow-forwarded-traffic
@@ -7883,7 +9287,9 @@ Add-AzVirtualNetworkPeering -Name hub-spoke -VirtualNetwork $hub -RemoteVirtualN
 - `--use-remote-gateways` — Allow this VNet to use a gateway in the peered VNet.
 - `--allow-forwarded-traffic` — Allow traffic forwarded from another network through the peering.
 
-**Purpose:** Original parameter fragment for peering.
+---
+
+**Parameter or command fragment — Allow a peering connection to use remote gateways and forwarded traffic**
 
 ```text
 -UseRemoteGateways -AllowForwardedTraffic
@@ -7894,29 +9300,35 @@ Add-AzVirtualNetworkPeering -Name hub-spoke -VirtualNetwork $hub -RemoteVirtualN
 - `-UseRemoteGateways` — Allow this VNet to use a gateway in the peered VNet.
 - `-AllowForwardedTraffic` — Allow traffic forwarded from another network through the peering.
 
+---
+
 #### Troubleshooting
 
 **Azure CLI**
 
-**Purpose:** Show the security rules that apply to a network interface.
+**Azure CLI — Show the security rules that apply to a network interface**
 
-```bash
+```shell
 az network nic list-effective-nsg
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show effective routes for a network interface.
+---
 
-```bash
+**Azure CLI — Show effective routes for a network interface**
+
+```shell
 az network nic show-effective-route-table
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show effective routes for a network interface.
+---
 
-```bash
+**Azure CLI — Show effective routes for a network interface**
+
+```shell
 az network nic show-effective-route-table -g RG1 -n nic1 -o table
 ```
 
@@ -7926,9 +9338,11 @@ az network nic show-effective-route-table -g RG1 -n nic1 -o table
 - `-n` — Name of the network interface.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Show the security rules that apply to a network interface.
+---
 
-```bash
+**Azure CLI — Show the security rules that apply to a network interface**
+
+```shell
 az network nic list-effective-nsg -g RG1 -n nic1
 ```
 
@@ -7937,9 +9351,11 @@ az network nic list-effective-nsg -g RG1 -n nic1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the network interface.
 
-**Purpose:** Check whether NSG rules allow or deny a specific traffic flow.
+---
 
-```bash
+**Azure CLI — Check whether the NSG allows inbound TCP traffic to port 3389 on the VM**
+
+```shell
 az network watcher test-ip-flow --vm vm1 -g RG1 --direction Inbound --protocol TCP --local 10.0.1.4:3389 --remote 203.0.113.5:60000
 ```
 
@@ -7952,9 +9368,11 @@ az network watcher test-ip-flow --vm vm1 -g RG1 --direction Inbound --protocol T
 - `--local` — Local IP address and port for the IP flow test.
 - `--remote` — Remote IP address and port for the IP flow test.
 
-**Purpose:** Identify the next hop used to reach a destination IP address.
+---
 
-```bash
+**Azure CLI — Identify the next hop used to reach a destination IP address**
+
+```shell
 az network watcher show-next-hop --vm vm1 -g RG1 --source-ip 10.0.1.4 --dest-ip 10.1.0.4
 ```
 
@@ -7965,11 +9383,13 @@ az network watcher show-next-hop --vm vm1 -g RG1 --source-ip 10.0.1.4 --dest-ip 
 - `--source-ip` — Source IP address used for the next-hop test.
 - `--dest-ip` — Destination IP address or port for the network test.
 
+---
+
 **PowerShell**
 
-**Purpose:** Show the effective routes applied to a network interface.
+**PowerShell — Show the effective routes applied to a network interface**
 
-```powershell
+```pwsh
 Get-AzEffectiveRouteTable -NetworkInterfaceName nic1 -ResourceGroupName RG1
 ```
 
@@ -7978,17 +9398,21 @@ Get-AzEffectiveRouteTable -NetworkInterfaceName nic1 -ResourceGroupName RG1
 - `-NetworkInterfaceName` — Name of the network interface.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Show effective NSG rules for a network interface.
+---
 
-```powershell
+**PowerShell — Show effective NSG rules for a network interface**
+
+```pwsh
 Get-AzEffectiveNetworkSecurityGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Check whether NSG rules allow or deny a specific traffic flow.
+---
 
-```powershell
+**PowerShell — Check whether the NSG allows inbound TCP traffic to port 3389 on the VM**
+
+```pwsh
 Test-AzNetworkWatcherIPFlow -NetworkWatcher $nw -TargetVirtualMachineId <id> -Direction Inbound -Protocol TCP -LocalIPAddress 10.0.1.4 -LocalPort 3389 -RemoteIPAddress 203.0.113.5 -RemotePort 60000
 ```
 
@@ -8003,29 +9427,35 @@ Test-AzNetworkWatcherIPFlow -NetworkWatcher $nw -TargetVirtualMachineId <id> -Di
 - `-RemoteIPAddress` — Remote IP address for the IP flow test.
 - `-RemotePort` — Remote port used in the IP flow test.
 
-**Purpose:** Determine the next hop for traffic from a VM to a destination.
+---
 
-```powershell
+**PowerShell — Determine the next hop for traffic from a VM to a destination**
+
+```pwsh
 Get-AzNetworkWatcherNextHop
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Show the effective routes applied to a network interface.
+---
 
-```powershell
+**PowerShell — Show the effective routes applied to a network interface**
+
+```pwsh
 Get-AzEffectiveRouteTable
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### NAT Gateway
 
 **Azure CLI**
 
-**Purpose:** Create a NAT gateway for outbound connectivity from subnets.
+**Azure CLI — Create a NAT gateway for outbound connectivity from subnets**
 
-```bash
+```shell
 az network nat gateway create -g RG1 -n nat1 --public-ip-addresses pip-nat --idle-timeout 10
 ```
 
@@ -8036,19 +9466,23 @@ az network nat gateway create -g RG1 -n nat1 --public-ip-addresses pip-nat --idl
 - `--public-ip-addresses` — Public IP address resource(s) to associate with the service or NIC.
 - `--idle-timeout` — Time in minutes before an idle connection closes.
 
-**Purpose:** Change subnet settings, such as route tables, NSGs or NAT gateways.
+---
 
-```bash
+**Azure CLI — Associate a NAT gateway with a subnet**
+
+```shell
 az network vnet subnet update ... --nat-gateway nat1
 ```
 
 **Parameters:** `--nat-gateway` — NAT gateway to associate with the subnet.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a NAT gateway for subnet outbound connectivity.
+**PowerShell — Create a NAT gateway for subnet outbound connectivity**
 
-```powershell
+```pwsh
 New-AzNatGateway -Name nat1 -ResourceGroupName RG1 -Location westeurope -Sku Standard -PublicIpAddress $pip
 ```
 
@@ -8060,9 +9494,11 @@ New-AzNatGateway -Name nat1 -ResourceGroupName RG1 -Location westeurope -Sku Sta
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 - `-PublicIpAddress` — Public IP address resource(s) to associate with the service or NIC.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for nat gateway.
+**Parameter or command fragment — Specify the NAT gateway to associate with a subnet**
 
 ```text
 -NatGateway
@@ -8070,23 +9506,27 @@ New-AzNatGateway -Name nat1 -ResourceGroupName RG1 -Location westeurope -Sku Sta
 
 **Parameters:** `-NatGateway` — NAT gateway to associate with the subnet.
 
+---
+
 ### 4.2. NSG, ASG, Bastion and Private Endpoints
 
 #### Bastion
 
 **Azure CLI**
 
-**Purpose:** Open an RDP session to a VM through Azure Bastion.
+**Azure CLI — Open an RDP session to a VM through Azure Bastion**
 
-```bash
+```shell
 az network bastion rdp
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a subnet inside a virtual network.
+---
 
-```bash
+**Azure CLI — Create a subnet inside a virtual network**
+
+```shell
 az network vnet subnet create -g RG1 --vnet-name vnet1 -n AzureBastionSubnet --address-prefixes 10.0.255.0/26
 ```
 
@@ -8097,9 +9537,11 @@ az network vnet subnet create -g RG1 --vnet-name vnet1 -n AzureBastionSubnet --a
 - `-n` — Name of the subnet.
 - `--address-prefixes` — IP address range(s) in CIDR notation.
 
-**Purpose:** Create Azure Bastion for private VM access.
+---
 
-```bash
+**Azure CLI — Create Azure Bastion for private VM access**
+
+```shell
 az network bastion create -g RG1 -n bas1 --vnet-name vnet1 --public-ip-address pip-bas --sku Standard --scale-units 4 --enable-tunneling true
 ```
 
@@ -8113,9 +9555,11 @@ az network bastion create -g RG1 -n bas1 --vnet-name vnet1 --public-ip-address p
 - `--scale-units` — Number of Bastion scale units.
 - `--enable-tunneling` — Enable native client tunneling through Azure Bastion.
 
-**Purpose:** Create Azure Bastion for private VM access.
+---
 
-```bash
+**Azure CLI — Create Azure Bastion for private VM access**
+
+```shell
 az network bastion create -n bas1 --vnet-name vnet1 --public-ip-address pip-bas --sku Standard
 ```
 
@@ -8126,11 +9570,13 @@ az network bastion create -n bas1 --vnet-name vnet1 --public-ip-address pip-bas 
 - `--public-ip-address` — Public IP address resource(s) to associate with the service or NIC.
 - `--sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Bastion resource.
+**PowerShell — Create an Azure Bastion resource**
 
-```powershell
+```pwsh
 New-AzBastion -ResourceGroupName RG1 -Name bas1 -PublicIpAddressRgName RG1 -PublicIpAddressName pip-bas -VirtualNetworkRgName RG1 -VirtualNetworkName vnet1 -Sku Standard -ScaleUnit 4
 ```
 
@@ -8145,17 +9591,21 @@ New-AzBastion -ResourceGroupName RG1 -Name bas1 -PublicIpAddressRgName RG1 -Publ
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 - `-ScaleUnit` — Number of Bastion scale units.
 
-**Purpose:** Create an Azure Bastion resource.
+---
 
-```powershell
+**PowerShell — Create an Azure Bastion resource**
+
+```pwsh
 New-AzBastion -Sku Standard ...
 ```
 
 **Parameters:** `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
+---
+
 **Other Tools**
 
-**Purpose:** Open the Windows Remote Desktop Connection client.
+**Windows CMD — Open the Windows Remote Desktop Connection client**
 
 ```bat
 mstsc
@@ -8163,21 +9613,25 @@ mstsc
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Open the SSH client for secure remote access.
+---
 
-```bash
+**Command line — Open the SSH client for secure remote access**
+
+```shell
 ssh
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### NSGs and Rules
 
 **Azure CLI**
 
-**Purpose:** Create a network security group.
+**Azure CLI — Create a network security group**
 
-```bash
+```shell
 az network nsg create -g RG1 -n nsg1
 ```
 
@@ -8186,9 +9640,11 @@ az network nsg create -g RG1 -n nsg1
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the network security group.
 
-**Purpose:** Create a network security rule to allow or deny traffic.
+---
 
-```bash
+**Azure CLI — Create a network security rule to allow or deny traffic**
+
+```shell
 az network nsg rule create -g RG1 --nsg-name nsg1 -n AllowRDP --priority 100 --direction Inbound --access Allow --protocol Tcp --source-address-prefixes 203.0.113.0/24 --destination-port-ranges 3389
 ```
 
@@ -8204,9 +9660,11 @@ az network nsg rule create -g RG1 --nsg-name nsg1 -n AllowRDP --priority 100 --d
 - `--source-address-prefixes` — Source IP range or service tag for the NSG rule.
 - `--destination-port-ranges` — Destination port or range of ports for the NSG rule.
 
-**Purpose:** Update an existing network security rule.
+---
 
-```bash
+**Azure CLI — Change the RDP NSG rule action to Deny**
+
+```shell
 az network nsg rule update -g RG1 --nsg-name nsg1 -n AllowRDP --access Deny
 ```
 
@@ -8217,9 +9675,11 @@ az network nsg rule update -g RG1 --nsg-name nsg1 -n AllowRDP --access Deny
 - `-n` — Name of the network security rule.
 - `--access` — Allow or deny the network traffic.
 
-**Purpose:** List network security rules.
+---
 
-```bash
+**Azure CLI — List network security rules**
+
+```shell
 az network nsg rule list -g RG1 --nsg-name nsg1 --include-default -o table
 ```
 
@@ -8230,17 +9690,21 @@ az network nsg rule list -g RG1 --nsg-name nsg1 --include-default -o table
 - `--include-default` — Include built-in default NSG rules in the results.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Create a network security group.
+---
 
-```bash
+**Azure CLI — Create a network security group**
+
+```shell
 az network nsg create -n nsg1
 ```
 
 **Parameters:** `-n` — Name of the network security group.
 
-**Purpose:** Create a network security rule to allow or deny traffic.
+---
 
-```bash
+**Azure CLI — Create a network security rule to allow or deny traffic**
+
+```shell
 az network nsg rule create --nsg-name nsg1 -n AllowRDP --priority 100 --direction Inbound --access Allow --protocol Tcp --source-address-prefixes 203.0.113.0/24 --destination-port-ranges 3389
 ```
 
@@ -8255,17 +9719,21 @@ az network nsg rule create --nsg-name nsg1 -n AllowRDP --priority 100 --directio
 - `--source-address-prefixes` — Source IP range or service tag for the NSG rule.
 - `--destination-port-ranges` — Destination port or range of ports for the NSG rule.
 
-**Purpose:** List network security rules.
+---
 
-```bash
+**Azure CLI — List network security rules**
+
+```shell
 az network nsg rule list --include-default
 ```
 
 **Parameters:** `--include-default` — Include built-in default NSG rules in the results.
 
-**Purpose:** Create a NAT gateway for outbound connectivity from subnets.
+---
 
-```bash
+**Azure CLI — Create a NAT gateway for outbound connectivity from subnets**
+
+```shell
 az network nat gateway create -n nat1 --public-ip-addresses pip-nat
 ```
 
@@ -8274,11 +9742,13 @@ az network nat gateway create -n nat1 --public-ip-addresses pip-nat
 - `-n` — Name of the NAT gateway.
 - `--public-ip-addresses` — Public IP address resource(s) to associate with the service or NIC.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build an inbound RDP allow rule and create an NSG with that rule.
+**PowerShell — Build an inbound RDP allow rule and create an NSG with that rule**
 
-```powershell
+```pwsh
 $r = New-AzNetworkSecurityRuleConfig -Name AllowRDP -Priority 100 -Direction Inbound -Access Allow -Protocol Tcp -SourceAddressPrefix 203.0.113.0/24 -SourcePortRange * -DestinationAddressPrefix * -DestinationPortRange 3389; New-AzNetworkSecurityGroup -Name nsg1 -ResourceGroupName RG1 -Location westeurope -SecurityRules $r
 ```
 
@@ -8297,9 +9767,11 @@ $r = New-AzNetworkSecurityRuleConfig -Name AllowRDP -Priority 100 -Direction Inb
 - `-Location` — Azure region where the resource is managed or created.
 - `-SecurityRules` — NSG rule configuration objects to include in the NSG.
 
-**Purpose:** Read an NSG, change the existing RDP rule to deny traffic and save the NSG.
+---
 
-```powershell
+**PowerShell — Read an NSG, change the existing RDP rule to deny traffic and save the NSG**
+
+```pwsh
 $nsg = Get-AzNetworkSecurityGroup -Name nsg1 -ResourceGroupName RG1; Set-AzNetworkSecurityRuleConfig -NetworkSecurityGroup $nsg -Name AllowRDP -Access Deny ...; Set-AzNetworkSecurityGroup -NetworkSecurityGroup $nsg
 ```
 
@@ -8310,17 +9782,21 @@ $nsg = Get-AzNetworkSecurityGroup -Name nsg1 -ResourceGroupName RG1; Set-AzNetwo
 - `-NetworkSecurityGroup` — Network security group to apply or manage.
 - `-Access` — Allow or deny the network traffic.
 
-**Purpose:** Read security rules in an NSG configuration.
+---
 
-```powershell
+**PowerShell — Read security rules in an NSG configuration**
+
+```pwsh
 Get-AzNetworkSecurityRuleConfig -DefaultRules
 ```
 
 **Parameters:** `-DefaultRules` — Include the default network security group rules.
 
-**Purpose:** Create an NSG with a configuration that allows inbound RDP from the specified source range.
+---
 
-```powershell
+**PowerShell — Create an NSG with a configuration that allows inbound RDP from the specified source range**
+
+```pwsh
 New-AzNetworkSecurityGroup -SecurityRules (New-AzNetworkSecurityRuleConfig -Name AllowRDP -Priority 100 -Direction Inbound -Access Allow -Protocol Tcp -SourceAddressPrefix 203.0.113.0/24 -SourcePortRange * -DestinationAddressPrefix * -DestinationPortRange 3389)
 ```
 
@@ -8337,25 +9813,31 @@ New-AzNetworkSecurityGroup -SecurityRules (New-AzNetworkSecurityRuleConfig -Name
 - `-DestinationAddressPrefix` — Destination IP range or service tag for a network security rule.
 - `-DestinationPortRange` — Destination port or range of ports for the NSG rule.
 
-**Purpose:** Add a rule to the NSG configuration and save the updated NSG.
+---
 
-```powershell
+**PowerShell — Add a rule to the NSG configuration and save the updated NSG**
+
+```pwsh
 Add-AzNetworkSecurityRuleConfig; Set-AzNetworkSecurityGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a NAT gateway for subnet outbound connectivity.
+---
 
-```powershell
+**PowerShell — Create a NAT gateway for subnet outbound connectivity**
+
+```pwsh
 New-AzNatGateway
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for nsgs and rules.
+**Parameter or command fragment — Use AzureLoadBalancer as the NSG rule source service tag**
 
 ```text
 -SourceAddressPrefix AzureLoadBalancer
@@ -8363,7 +9845,9 @@ New-AzNatGateway
 
 **Parameters:** `-SourceAddressPrefix` — Source IP range or service tag for the NSG rule.
 
-**Purpose:** Original parameter fragment for nsgs and rules.
+---
+
+**Parameter or command fragment — Set the source and destination application security groups for an NSG rule**
 
 ```text
 -SourceApplicationSecurityGroupId <asg-web> -DestinationApplicationSecurityGroupId <asg-db>
@@ -8374,7 +9858,9 @@ New-AzNatGateway
 - `-SourceApplicationSecurityGroupId` — Source application security group(s) for the NSG rule.
 - `-DestinationApplicationSecurityGroupId` — Destination application security group(s) for the NSG rule.
 
-**Purpose:** Original parameter fragment for nsgs and rules.
+---
+
+**Parameter or command fragment — Use AzureLoadBalancer as the NSG rule source service tag**
 
 ```text
 --source-address-prefixes AzureLoadBalancer
@@ -8382,7 +9868,9 @@ New-AzNatGateway
 
 **Parameters:** `--source-address-prefixes` — Source IP range or service tag for the NSG rule.
 
-**Purpose:** Original parameter fragment for nsgs and rules.
+---
+
+**Parameter or command fragment — Set the source and destination application security groups for an NSG rule**
 
 ```text
 --source-asgs asg-web --destination-asgs asg-db
@@ -8393,13 +9881,15 @@ New-AzNatGateway
 - `--source-asgs` — Source application security group(s) for the NSG rule.
 - `--destination-asgs` — Destination application security group(s) for the NSG rule.
 
+---
+
 #### Associate an NSG
 
 **Azure CLI**
 
-**Purpose:** Change subnet settings, such as route tables, NSGs or NAT gateways.
+**Azure CLI — Associate an NSG with a subnet**
 
-```bash
+```shell
 az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --network-security-group nsg1
 ```
 
@@ -8410,9 +9900,11 @@ az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --network-securit
 - `-n` — Name of the subnet.
 - `--network-security-group` — Network security group to apply or manage.
 
-**Purpose:** Update a network interface, for example its NSG.
+---
 
-```bash
+**Azure CLI — Associate an NSG with a network interface**
+
+```shell
 az network nic update -g RG1 -n nic1 --network-security-group nsg1
 ```
 
@@ -8422,27 +9914,33 @@ az network nic update -g RG1 -n nic1 --network-security-group nsg1
 - `-n` — Name of the network interface.
 - `--network-security-group` — Network security group to apply or manage.
 
+---
+
 **PowerShell**
 
-**Purpose:** Associate an NSG with a subnet configuration and save the VNet.
+**PowerShell — Associate an NSG with a subnet configuration and save the VNet**
 
-```powershell
+```pwsh
 Set-AzVirtualNetworkSubnetConfig ... -NetworkSecurityGroup $nsg; Set-AzVirtualNetwork
 ```
 
 **Parameters:** `-NetworkSecurityGroup` — Network security group to apply or manage.
 
-**Purpose:** Associate an NSG with a NIC and save the NIC configuration.
+---
 
-```powershell
+**PowerShell — Associate an NSG with a NIC and save the NIC configuration**
+
+```pwsh
 $nic.NetworkSecurityGroup = $nsg; Set-AzNetworkInterface
 ```
 
 **Parameters:** `$nic.NetworkSecurityGroup` — NSG reference in the NIC object.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for associate an nsg.
+**Parameter or command fragment — Remove the NSG association by passing an empty value**
 
 ```text
 --network-security-group ""
@@ -8450,13 +9948,15 @@ $nic.NetworkSecurityGroup = $nsg; Set-AzNetworkInterface
 
 **Parameters:** `--network-security-group` — An empty value removes the NSG association from this resource.
 
+---
+
 #### ASG
 
 **Azure CLI**
 
-**Purpose:** Create an application security group for grouping network interfaces in NSG rules.
+**Azure CLI — Create an application security group for grouping network interfaces in NSG rules**
 
-```bash
+```shell
 az network asg create -g RG1 -n asg-web
 ```
 
@@ -8465,9 +9965,11 @@ az network asg create -g RG1 -n asg-web
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the application security group.
 
-**Purpose:** Change the IP configuration of a network interface.
+---
 
-```bash
+**Azure CLI — Associate the NIC IP configuration with an application security group**
+
+```shell
 az network nic ip-config update -g RG1 --nic-name nic1 -n ipconfig1 --application-security-groups asg-web
 ```
 
@@ -8478,27 +9980,33 @@ az network nic ip-config update -g RG1 --nic-name nic1 -n ipconfig1 --applicatio
 - `-n` — Name of the NIC IP configuration.
 - `--application-security-groups` — Application security groups to associate with the network interface IP configuration.
 
-**Purpose:** Create an application security group for grouping network interfaces in NSG rules.
+---
 
-```bash
+**Azure CLI — Create an application security group for grouping network interfaces in NSG rules**
+
+```shell
 az network asg create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Change the IP configuration of a network interface.
+---
 
-```bash
+**Azure CLI — Associate the NIC IP configuration with an application security group**
+
+```shell
 az network nic ip-config update --application-security-groups asg-web
 ```
 
 **Parameters:** `--application-security-groups` — Application security groups to associate with the network interface IP configuration.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an application security group.
+**PowerShell — Create an application security group**
 
-```powershell
+```pwsh
 New-AzApplicationSecurityGroup -Name asg-web -ResourceGroupName RG1 -Location westeurope
 ```
 
@@ -8508,29 +10016,35 @@ New-AzApplicationSecurityGroup -Name asg-web -ResourceGroupName RG1 -Location we
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-Location` — Azure region where the resource is managed or created.
 
-**Purpose:** Associate an application security group with the NIC IP configuration and save it.
+---
 
-```powershell
+**PowerShell — Associate an application security group with the NIC IP configuration and save it**
+
+```pwsh
 $nic.IpConfigurations[0].ApplicationSecurityGroups = @($asg); Set-AzNetworkInterface
 ```
 
 **Parameters:** `ApplicationSecurityGroups` — ASG list assigned to the first NIC IP configuration.
 
-**Purpose:** Create an application security group.
+---
 
-```powershell
+**PowerShell — Create an application security group**
+
+```pwsh
 New-AzApplicationSecurityGroup
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Effective Security Rules
 
 **PowerShell**
 
-**Purpose:** Show effective NSG rules for a network interface.
+**PowerShell — Show effective NSG rules for a network interface**
 
-```powershell
+```pwsh
 Get-AzEffectiveNetworkSecurityGroup -NetworkInterfaceName nic1 -ResourceGroupName RG1
 ```
 
@@ -8539,13 +10053,15 @@ Get-AzEffectiveNetworkSecurityGroup -NetworkInterfaceName nic1 -ResourceGroupNam
 - `-NetworkInterfaceName` — Name of the network interface.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
+---
+
 #### Service Endpoints
 
 **Azure CLI**
 
-**Purpose:** Change subnet settings, such as route tables, NSGs or NAT gateways.
+**Azure CLI — Enable Microsoft.Storage and Microsoft.Sql service endpoints on a subnet**
 
-```bash
+```shell
 az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --service-endpoints Microsoft.Storage Microsoft.Sql
 ```
 
@@ -8556,9 +10072,11 @@ az network vnet subnet update -g RG1 --vnet-name vnet1 -n sub1 --service-endpoin
 - `-n` — Name of the subnet.
 - `--service-endpoints` — Azure service endpoint(s) enabled on the subnet.
 
-**Purpose:** Add an allowed IP address or virtual network to the storage firewall.
+---
 
-```bash
+**Azure CLI — Add an allowed IP address or virtual network to the storage firewall**
+
+```shell
 az storage account network-rule add -n st1 --vnet-name vnet1 --subnet sub1
 ```
 
@@ -8568,31 +10086,37 @@ az storage account network-rule add -n st1 --vnet-name vnet1 --subnet sub1
 - `--vnet-name` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
+---
+
 **PowerShell**
 
-**Purpose:** Enable Storage and SQL service endpoints on a subnet and save the VNet.
+**PowerShell — Enable Storage and SQL service endpoints on a subnet and save the VNet**
 
-```powershell
+```pwsh
 Set-AzVirtualNetworkSubnetConfig ... -ServiceEndpoint Microsoft.Storage,Microsoft.Sql; Set-AzVirtualNetwork
 ```
 
 **Parameters:** `-ServiceEndpoint` — Azure service endpoint(s) enabled on the subnet.
 
-**Purpose:** Allow an IP range or subnet in a storage account firewall.
+---
 
-```powershell
+**PowerShell — Allow an IP range or subnet in a storage account firewall**
+
+```pwsh
 Add-AzStorageAccountNetworkRule -VirtualNetworkResourceId <subnet id>
 ```
 
 **Parameters:** `-VirtualNetworkResourceId` — Virtual network name, ID or object used by the operation.
 
+---
+
 #### Private Endpoints
 
 **Azure CLI**
 
-**Purpose:** Create a private endpoint to access a service through a private IP address.
+**Azure CLI — Create a private endpoint to access a service through a private IP address**
 
-```bash
+```shell
 az network private-endpoint create -g RG1 -n pe-st1 --vnet-name vnet1 --subnet sub1 --private-connection-resource-id <st id> --group-id blob --connection-name c1
 ```
 
@@ -8606,9 +10130,11 @@ az network private-endpoint create -g RG1 -n pe-st1 --vnet-name vnet1 --subnet s
 - `--group-id` — Private Link subresource to connect to, such as blob or sites.
 - `--connection-name` — Name of the private endpoint connection request.
 
-**Purpose:** Create a private Azure DNS zone.
+---
 
-```bash
+**Azure CLI — Create a private Azure DNS zone**
+
+```shell
 az network private-dns zone create -g RG1 -n privatelink.blob.core.windows.net
 ```
 
@@ -8617,9 +10143,11 @@ az network private-dns zone create -g RG1 -n privatelink.blob.core.windows.net
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the private DNS zone.
 
-**Purpose:** Link a virtual network to a private DNS zone.
+---
 
-```bash
+**Azure CLI — Link a virtual network to a private DNS zone**
+
+```shell
 az network private-dns link vnet create -g RG1 -z privatelink.blob.core.windows.net -n link1 -v vnet1 -e false
 ```
 
@@ -8631,9 +10159,11 @@ az network private-dns link vnet create -g RG1 -z privatelink.blob.core.windows.
 - `-v` — Name or ID of the VNet to link.
 - `-e` — Enable or disable automatic DNS record registration for the linked VNet.
 
-**Purpose:** Link a private endpoint to private DNS zones for DNS record management.
+---
 
-```bash
+**Azure CLI — Link a private endpoint to private DNS zones for DNS record management**
+
+```shell
 az network private-endpoint dns-zone-group create -g RG1 --endpoint-name pe-st1 -n zg --private-dns-zone privatelink.blob.core.windows.net --zone-name blob
 ```
 
@@ -8645,9 +10175,11 @@ az network private-endpoint dns-zone-group create -g RG1 --endpoint-name pe-st1 
 - `--private-dns-zone` — Private DNS zone used by the endpoint or DNS record.
 - `--zone-name` — DNS zone containing the record.
 
-**Purpose:** Create a private endpoint to access a service through a private IP address.
+---
 
-```bash
+**Azure CLI — Create a private endpoint to access a service through a private IP address**
+
+```shell
 az network private-endpoint create --private-connection-resource-id <id> --group-id blob --connection-name c1 --vnet-name vnet1 --subnet sub1
 ```
 
@@ -8659,17 +10191,21 @@ az network private-endpoint create --private-connection-resource-id <id> --group
 - `--vnet-name` — Virtual network name, ID or object used by the operation.
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 
-**Purpose:** Create a private Azure DNS zone.
+---
 
-```bash
+**Azure CLI — Create a private Azure DNS zone**
+
+```shell
 az network private-dns zone create -n privatelink.blob.core.windows.net
 ```
 
 **Parameters:** `-n` — Name of the private DNS zone.
 
-**Purpose:** Link a virtual network to a private DNS zone.
+---
 
-```bash
+**Azure CLI — Link a virtual network to a private DNS zone**
+
+```shell
 az network private-dns link vnet create -z ... -n link1 -v vnet1 -e false
 ```
 
@@ -8680,11 +10216,13 @@ az network private-dns link vnet create -z ... -n link1 -v vnet1 -e false
 - `-v` — Name or ID of the VNet to link.
 - `-e` — Enable or disable automatic DNS record registration for the linked VNet.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a private endpoint with a Private Link connection to Blob Storage.
+**PowerShell — Create a private endpoint with a Private Link connection to Blob Storage**
 
-```powershell
+```pwsh
 New-AzPrivateEndpoint -Name pe-st1 -ResourceGroupName RG1 -Location westeurope -Subnet $subnet -PrivateLinkServiceConnection (New-AzPrivateLinkServiceConnection -Name c1 -PrivateLinkServiceId <st id> -GroupId blob)
 ```
 
@@ -8698,33 +10236,41 @@ New-AzPrivateEndpoint -Name pe-st1 -ResourceGroupName RG1 -Location westeurope -
 - `-PrivateLinkServiceId` — Resource ID of the service that the private endpoint connects to.
 - `-GroupId` — Private Link subresource to connect to, such as blob or sites.
 
-**Purpose:** Create an Azure private DNS zone.
+---
 
-```powershell
+**PowerShell — Create an Azure private DNS zone**
+
+```pwsh
 New-AzPrivateDnsZone -Name privatelink.blob.core.windows.net
 ```
 
 **Parameters:** `-Name` — Name of the private DNS zone.
 
-**Purpose:** Link a virtual network to a private DNS zone.
+---
 
-```powershell
+**PowerShell — Link a virtual network to a private DNS zone**
+
+```pwsh
 New-AzPrivateDnsVirtualNetworkLink
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Associate private DNS zones with a private endpoint.
+---
 
-```powershell
+**PowerShell — Associate private DNS zones with a private endpoint**
+
+```pwsh
 New-AzPrivateDnsZoneGroup
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Illustrate creating a private endpoint with a Blob Storage connection.
+---
 
-```powershell
+**PowerShell — Illustrate creating a private endpoint with a Blob Storage connection**
+
+```pwsh
 New-AzPrivateEndpoint -PrivateLinkServiceConnection (New-AzPrivateLinkServiceConnection -PrivateLinkServiceId <id> -GroupId blob ...)
 ```
 
@@ -8734,13 +10280,17 @@ New-AzPrivateEndpoint -PrivateLinkServiceConnection (New-AzPrivateLinkServiceCon
 - `-PrivateLinkServiceId` — Resource ID of the service that the private endpoint connects to.
 - `-GroupId` — Private Link subresource to connect to, such as blob or sites.
 
-**Purpose:** Create an Azure private DNS zone.
+---
 
-```powershell
+**PowerShell — Create an Azure private DNS zone**
+
+```pwsh
 New-AzPrivateDnsZone
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ### 4.3. DNS, Load Balancer and Traffic Manager
 
@@ -8748,17 +10298,19 @@ New-AzPrivateDnsZone
 
 **Azure CLI**
 
-**Purpose:** Original shorthand for importing or exporting DNS zone records.
+**Azure CLI — Azure CLI shorthand for importing or exporting DNS records**
 
-```bash
+```shell
 az network dns zone import / export
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a public Azure DNS zone.
+---
 
-```bash
+**Azure CLI — Create a public Azure DNS zone**
+
+```shell
 az network dns zone create -g RG1 -n contoso.com
 ```
 
@@ -8767,9 +10319,11 @@ az network dns zone create -g RG1 -n contoso.com
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the DNS zone.
 
-**Purpose:** Add an IPv4 address to a public DNS A record set.
+---
 
-```bash
+**Azure CLI — Add an IPv4 address to a public DNS A record set**
+
+```shell
 az network dns record-set a add-record -g RG1 -z contoso.com -n www -a 203.0.113.10
 ```
 
@@ -8780,9 +10334,11 @@ az network dns record-set a add-record -g RG1 -z contoso.com -n www -a 203.0.113
 - `-n` — Name of the DNS record set.
 - `-a` — IPv4 address to add to the DNS A record set.
 
-**Purpose:** Create a public DNS A record set or Azure alias record.
+---
 
-```bash
+**Azure CLI — Create a public DNS A record set or Azure alias record**
+
+```shell
 az network dns record-set a create -g RG1 -z contoso.com -n @ --target-resource <pip id>
 ```
 
@@ -8793,9 +10349,11 @@ az network dns record-set a create -g RG1 -z contoso.com -n @ --target-resource 
 - `-n` — Name of the DNS record set.
 - `--target-resource` — Resource targeted by the DNS alias record.
 
-**Purpose:** Set the target hostname of a public DNS CNAME record.
+---
 
-```bash
+**Azure CLI — Set the target hostname of a public DNS CNAME record**
+
+```shell
 az network dns record-set cname set-record -g RG1 -z contoso.com -n app -c app1.azurewebsites.net
 ```
 
@@ -8806,9 +10364,11 @@ az network dns record-set cname set-record -g RG1 -z contoso.com -n app -c app1.
 - `-n` — Name of the DNS record set.
 - `-c` — Target hostname of the CNAME record.
 
-**Purpose:** Show the name servers assigned to the public DNS zone.
+---
 
-```bash
+**Azure CLI — Show the name servers assigned to the public DNS zone**
+
+```shell
 az network dns zone show -g RG1 -n contoso.com --query nameServers
 ```
 
@@ -8819,17 +10379,21 @@ az network dns zone show -g RG1 -n contoso.com --query nameServers
 - `--query` — JMESPath expression used to filter or format the returned JSON.
 - `nameServers` — Return the authoritative name servers of the DNS zone.
 
-**Purpose:** Create a public Azure DNS zone.
+---
 
-```bash
+**Azure CLI — Create a public Azure DNS zone**
+
+```shell
 az network dns zone create -n contoso.com
 ```
 
 **Parameters:** `-n` — Name of the DNS zone.
 
-**Purpose:** Add an IPv4 address to a public DNS A record set.
+---
 
-```bash
+**Azure CLI — Add an IPv4 address to a public DNS A record set**
+
+```shell
 az network dns record-set a add-record -z contoso.com -n www -a 203.0.113.10
 ```
 
@@ -8839,9 +10403,11 @@ az network dns record-set a add-record -z contoso.com -n www -a 203.0.113.10
 - `-n` — Name of the DNS record set.
 - `-a` — IPv4 address to add to the DNS A record set.
 
-**Purpose:** Set the target hostname of a public DNS CNAME record.
+---
 
-```bash
+**Azure CLI — Set the target hostname of a public DNS CNAME record**
+
+```shell
 az network dns record-set cname set-record -n app -c app1.azurewebsites.net
 ```
 
@@ -8850,11 +10416,13 @@ az network dns record-set cname set-record -n app -c app1.azurewebsites.net
 - `-n` — Name of the DNS record set.
 - `-c` — Target hostname of the CNAME record.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure public DNS zone.
+**PowerShell — Create an Azure public DNS zone**
 
-```powershell
+```pwsh
 New-AzDnsZone -Name contoso.com -ResourceGroupName RG1
 ```
 
@@ -8863,9 +10431,11 @@ New-AzDnsZone -Name contoso.com -ResourceGroupName RG1
 - `-Name` — Name of the public DNS zone.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Create a public IPv4 DNS record for the specified hostname.
+---
 
-```powershell
+**PowerShell — Create a public IPv4 DNS record for the specified hostname**
+
+```pwsh
 New-AzDnsRecordSet -Name www -RecordType A -ZoneName contoso.com -ResourceGroupName RG1 -Ttl 3600 -DnsRecords (New-AzDnsRecordConfig -IPv4Address 203.0.113.10)
 ```
 
@@ -8879,25 +10449,31 @@ New-AzDnsRecordSet -Name www -RecordType A -ZoneName contoso.com -ResourceGroupN
 - `-DnsRecords` — DNS record objects to add to the record set.
 - `-IPv4Address` — IP address or IP range used by the rule or record.
 
-**Purpose:** Retrieve DNS record sets in a public DNS zone.
+---
 
-```powershell
+**PowerShell — Retrieve DNS record sets in a public DNS zone**
+
+```pwsh
 Get-AzDnsRecordSet
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure public DNS zone.
+---
 
-```powershell
+**PowerShell — Create an Azure public DNS zone**
+
+```pwsh
 New-AzDnsZone
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Illustrate creating a public A record with the supplied IPv4 address.
+---
 
-```powershell
+**PowerShell — Illustrate creating a public A record with the supplied IPv4 address**
+
+```pwsh
 New-AzDnsRecordSet -Name www -RecordType A -Ttl 3600 -DnsRecords (New-AzDnsRecordConfig -IPv4Address 203.0.113.10)
 ```
 
@@ -8909,9 +10485,11 @@ New-AzDnsRecordSet -Name www -RecordType A -Ttl 3600 -DnsRecords (New-AzDnsRecor
 - `-DnsRecords` — DNS record objects to add to the record set.
 - `-IPv4Address` — IP address or IP range used by the rule or record.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for public dns.
+**Parameter or command fragment — Specify the target public IP resource ID for an alias DNS record**
 
 ```text
 -TargetResourceId <pip id>
@@ -8919,13 +10497,15 @@ New-AzDnsRecordSet -Name www -RecordType A -Ttl 3600 -DnsRecords (New-AzDnsRecor
 
 **Parameters:** `-TargetResourceId` — Resource ID of the target resource or VM.
 
+---
+
 #### DNS Troubleshooting
 
 **Other Tools**
 
-**Purpose:** Query a DNS server to resolve a name or inspect a DNS record.
+**Command line — Query the SOA record for contoso.com**
 
-```bash
+```shell
 nslookup -type=SOA contoso.com
 ```
 
@@ -8934,9 +10514,11 @@ nslookup -type=SOA contoso.com
 - `-type` — DNS record type to query, here SOA.
 - `contoso.com` — Domain whose SOA record is requested.
 
-**Purpose:** Query a DNS server to resolve a name or inspect a DNS record.
+---
 
-```bash
+**Command line — Resolve www.contoso.com using a specific Azure DNS server**
+
+```shell
 nslookup www.contoso.com ns1-01.azure-dns.com
 ```
 
@@ -8945,21 +10527,25 @@ nslookup www.contoso.com ns1-01.azure-dns.com
 - `www.contoso.com` — Hostname to resolve.
 - `ns1-01.azure-dns.com` — DNS server to query.
 
-**Purpose:** Query DNS records and inspect DNS responses.
+---
 
-```bash
+**Command line — Query DNS records and inspect DNS responses**
+
+```shell
 dig
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Private DNS
 
 **Azure CLI**
 
-**Purpose:** Create a private Azure DNS zone.
+**Azure CLI — Create a private Azure DNS zone**
 
-```bash
+```shell
 az network private-dns zone create -g RG1 -n contoso.internal
 ```
 
@@ -8968,9 +10554,11 @@ az network private-dns zone create -g RG1 -n contoso.internal
 - `-g` — Name of the Azure resource group.
 - `-n` — Name of the private DNS zone.
 
-**Purpose:** Link a virtual network to a private DNS zone.
+---
 
-```bash
+**Azure CLI — Link a virtual network to a private DNS zone**
+
+```shell
 az network private-dns link vnet create -g RG1 -z contoso.internal -n link1 -v vnet1 --registration-enabled true
 ```
 
@@ -8982,9 +10570,11 @@ az network private-dns link vnet create -g RG1 -z contoso.internal -n link1 -v v
 - `-v` — Name or ID of the VNet to link.
 - `--registration-enabled` — Enable automatic DNS record registration for linked VNets.
 
-**Purpose:** Add a private IPv4 address to a DNS A record set.
+---
 
-```bash
+**Azure CLI — Add a private IPv4 address to a DNS A record set**
+
+```shell
 az network private-dns record-set a add-record -g RG1 -z contoso.internal -n db -a 10.0.1.4
 ```
 
@@ -8995,19 +10585,23 @@ az network private-dns record-set a add-record -g RG1 -z contoso.internal -n db 
 - `-n` — Name of the private DNS record set.
 - `-a` — IPv4 address to add to the DNS A record set.
 
-**Purpose:** Add a private IPv4 address to a DNS A record set.
+---
 
-```bash
+**Azure CLI — Add a private IPv4 address to a DNS A record set**
+
+```shell
 az network private-dns record-set a add-record
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure private DNS zone.
+**PowerShell — Create an Azure private DNS zone**
 
-```powershell
+```pwsh
 New-AzPrivateDnsZone -Name contoso.internal -ResourceGroupName RG1
 ```
 
@@ -9016,9 +10610,11 @@ New-AzPrivateDnsZone -Name contoso.internal -ResourceGroupName RG1
 - `-Name` — Name of the private DNS zone.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Link a virtual network to a private DNS zone.
+---
 
-```powershell
+**PowerShell — Link a virtual network to a private DNS zone**
+
+```pwsh
 New-AzPrivateDnsVirtualNetworkLink -ZoneName contoso.internal -ResourceGroupName RG1 -Name link1 -VirtualNetworkId <id> -EnableRegistration
 ```
 
@@ -9030,9 +10626,11 @@ New-AzPrivateDnsVirtualNetworkLink -ZoneName contoso.internal -ResourceGroupName
 - `-VirtualNetworkId` — Virtual network name, ID or object used by the operation.
 - `-EnableRegistration` — Enable automatic DNS record registration for linked VNets.
 
-**Purpose:** Create a private A record for the database hostname.
+---
 
-```powershell
+**PowerShell — Create a private A record for the database hostname**
+
+```pwsh
 New-AzPrivateDnsRecordSet -Name db -RecordType A -ZoneName contoso.internal -ResourceGroupName RG1 -Ttl 300 -PrivateDnsRecords (New-AzPrivateDnsRecordConfig -IPv4Address 10.0.1.4)
 ```
 
@@ -9046,21 +10644,25 @@ New-AzPrivateDnsRecordSet -Name db -RecordType A -ZoneName contoso.internal -Res
 - `-PrivateDnsRecords` — DNS record objects to add to the record set.
 - `-IPv4Address` — IP address or IP range used by the rule or record.
 
-**Purpose:** Create a record set in a private DNS zone.
+---
 
-```powershell
+**PowerShell — Create a record set in a private DNS zone**
+
+```pwsh
 New-AzPrivateDnsRecordSet
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### VNet DNS
 
 **Azure CLI**
 
-**Purpose:** Update a virtual network, for example its DNS servers.
+**Azure CLI — Configure two custom DNS servers for a virtual network**
 
-```bash
+```shell
 az network vnet update -g RG1 -n vnet1 --dns-servers 10.0.0.4 10.0.0.5
 ```
 
@@ -9070,19 +10672,23 @@ az network vnet update -g RG1 -n vnet1 --dns-servers 10.0.0.4 10.0.0.5
 - `-n` — Name of the virtual network.
 - `--dns-servers` — IP addresses of the DNS servers used by the virtual network.
 
+---
+
 **PowerShell**
 
-**Purpose:** Set the VNet DNS server and save the VNet configuration.
+**PowerShell — Set the VNet DNS server and save the VNet configuration**
 
-```powershell
+```pwsh
 $vnet.DhcpOptions.DnsServers = @("10.0.0.4"); Set-AzVirtualNetwork
 ```
 
 **Parameters:** `$vnet.DhcpOptions.DnsServers` — DNS server list to assign before saving the VNet.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for vnet dns.
+**Parameter or command fragment — Reset a virtual network to the default Azure DNS configuration**
 
 ```text
 --dns-servers null
@@ -9090,45 +10696,55 @@ $vnet.DhcpOptions.DnsServers = @("10.0.0.4"); Set-AzVirtualNetwork
 
 **Parameters:** `--dns-servers` — Clear custom DNS server settings and return to Azure-provided DNS.
 
+---
+
 #### Private DNS Resolver
 
 **Azure CLI**
 
-**Purpose:** Create an Azure DNS Private Resolver.
+**Azure CLI — Create an Azure DNS Private Resolver**
 
-```bash
+```shell
 az dns-resolver create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an inbound endpoint that receives DNS queries.
+---
 
-```bash
+**Azure CLI — Create an inbound endpoint that receives DNS queries**
+
+```shell
 az dns-resolver inbound-endpoint create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an outbound endpoint that forwards DNS queries.
+---
 
-```bash
+**Azure CLI — Create an outbound endpoint that forwards DNS queries**
+
+```shell
 az dns-resolver outbound-endpoint create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a DNS forwarding ruleset.
+---
 
-```bash
+**Azure CLI — Create a DNS forwarding ruleset**
+
+```shell
 az dns-resolver forwarding-ruleset create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a rule that forwards DNS queries to specific DNS servers.
+---
 
-```bash
+**Azure CLI — Create a rule that forwards DNS queries to specific DNS servers**
+
+```shell
 az dns-resolver forwarding-rule create --domain-name contoso.local. --target-dns-servers '[{"ip-address":"192.168.1.10"}]'
 ```
 
@@ -9137,55 +10753,67 @@ az dns-resolver forwarding-rule create --domain-name contoso.local. --target-dns
 - `--domain-name` — DNS domain name.
 - `--target-dns-servers` — Destination DNS server IP addresses and ports.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a DNS Private Resolver.
+**PowerShell — Create a DNS Private Resolver**
 
-```powershell
+```pwsh
 New-AzDnsResolver
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a resolver inbound endpoint for receiving DNS queries.
+---
 
-```powershell
+**PowerShell — Create a resolver inbound endpoint for receiving DNS queries**
+
+```pwsh
 New-AzDnsResolverInboundEndpoint
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a resolver outbound endpoint for forwarding DNS queries.
+---
 
-```powershell
+**PowerShell — Create a resolver outbound endpoint for forwarding DNS queries**
+
+```pwsh
 New-AzDnsResolverOutboundEndpoint
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a DNS forwarding ruleset.
+---
 
-```powershell
+**PowerShell — Create a DNS forwarding ruleset**
+
+```pwsh
 New-AzDnsForwardingRuleset
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a DNS forwarding rule within a ruleset.
+---
 
-```powershell
+**PowerShell — Create a DNS forwarding rule within a ruleset**
+
+```pwsh
 New-AzDnsForwardingRulesetForwardingRule
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Load Balancer
 
 **Azure CLI**
 
-**Purpose:** Create an Azure Load Balancer.
+**Azure CLI — Create an Azure Load Balancer**
 
-```bash
+```shell
 az network lb create -g RG1 -n lb1 --sku Standard --public-ip-address pip-lb --frontend-ip-name fe --backend-pool-name be
 ```
 
@@ -9198,9 +10826,11 @@ az network lb create -g RG1 -n lb1 --sku Standard --public-ip-address pip-lb --f
 - `--frontend-ip-name` — Name of the load balancer frontend IP configuration.
 - `--backend-pool-name` — Name of the backend pool to use.
 
-**Purpose:** Create a health probe to check backend availability.
+---
 
-```bash
+**Azure CLI — Create a health probe to check backend availability**
+
+```shell
 az network lb probe create -g RG1 --lb-name lb1 -n p80 --protocol Http --port 80 --path / --interval 5 --threshold 2
 ```
 
@@ -9215,9 +10845,11 @@ az network lb probe create -g RG1 --lb-name lb1 -n p80 --protocol Http --port 80
 - `--interval` — Time between health probe checks, in seconds.
 - `--threshold` — Number of failed probes required to mark a backend as unhealthy.
 
-**Purpose:** Create a rule that distributes frontend traffic to healthy backends.
+---
 
-```bash
+**Azure CLI — Create a rule that distributes frontend traffic to healthy backends**
+
+```shell
 az network lb rule create -g RG1 --lb-name lb1 -n r80 --protocol Tcp --frontend-port 80 --backend-port 80 --frontend-ip-name fe --backend-pool-name be --probe-name p80 --load-distribution SourceIP --floating-ip true --idle-timeout 15
 ```
 
@@ -9236,9 +10868,11 @@ az network lb rule create -g RG1 --lb-name lb1 -n r80 --protocol Tcp --frontend-
 - `--floating-ip` — Enable floating IP for a load balancing rule.
 - `--idle-timeout` — Time in minutes before an idle connection closes.
 
-**Purpose:** Create a rule that forwards incoming traffic to a specific backend instance and port.
+---
 
-```bash
+**Azure CLI — Create a rule that forwards incoming traffic to a specific backend instance and port**
+
+```shell
 az network lb inbound-nat-rule create -g RG1 --lb-name lb1 -n rdp1 --protocol Tcp --frontend-port 50001 --backend-port 3389 --frontend-ip-name fe
 ```
 
@@ -9252,9 +10886,11 @@ az network lb inbound-nat-rule create -g RG1 --lb-name lb1 -n rdp1 --protocol Tc
 - `--backend-port` — Port on backend servers that receives forwarded traffic.
 - `--frontend-ip-name` — Name of the load balancer frontend IP configuration.
 
-**Purpose:** Add a NIC IP configuration to a load balancer backend pool.
+---
 
-```bash
+**Azure CLI — Add a NIC IP configuration to a load balancer backend pool**
+
+```shell
 az network nic ip-config address-pool add -g RG1 --nic-name nic1 -n ipconfig1 --lb-name lb1 --address-pool be
 ```
 
@@ -9266,17 +10902,21 @@ az network nic ip-config address-pool add -g RG1 --nic-name nic1 -n ipconfig1 --
 - `--lb-name` — Name of the load balancer.
 - `--address-pool` — Name of the load balancer backend pool.
 
-**Purpose:** Create a rule that provides outbound SNAT for a load balancer backend pool.
+---
 
-```bash
+**Azure CLI — Create a rule that provides outbound SNAT for a load balancer backend pool**
+
+```shell
 az network lb outbound-rule create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an Azure Load Balancer.
+---
 
-```bash
+**Azure CLI — Create an Azure Load Balancer**
+
+```shell
 az network lb create -n lb1 --sku Standard --public-ip-address pip-lb --frontend-ip-name fe --backend-pool-name be
 ```
 
@@ -9288,9 +10928,11 @@ az network lb create -n lb1 --sku Standard --public-ip-address pip-lb --frontend
 - `--frontend-ip-name` — Name of the load balancer frontend IP configuration.
 - `--backend-pool-name` — Name of the backend pool to use.
 
-**Purpose:** Create a health probe to check backend availability.
+---
 
-```bash
+**Azure CLI — Create a health probe to check backend availability**
+
+```shell
 az network lb probe create --protocol Http --port 80 --path /
 ```
 
@@ -9300,9 +10942,11 @@ az network lb probe create --protocol Http --port 80 --path /
 - `--port` — Port number(s) used by the service, container or health probe.
 - `--path` — HTTP URL path checked by the health probe.
 
-**Purpose:** Create a rule that distributes frontend traffic to healthy backends.
+---
 
-```bash
+**Azure CLI — Create a rule that distributes frontend traffic to healthy backends**
+
+```shell
 az network lb rule create --protocol Tcp --frontend-port 80 --backend-port 80 --probe-name p80 --load-distribution SourceIP --floating-ip true
 ```
 
@@ -9315,9 +10959,11 @@ az network lb rule create --protocol Tcp --frontend-port 80 --backend-port 80 --
 - `--load-distribution` — Load distribution method, such as default or source IP affinity.
 - `--floating-ip` — Enable floating IP for a load balancing rule.
 
-**Purpose:** Create a rule that forwards incoming traffic to a specific backend instance and port.
+---
 
-```bash
+**Azure CLI — Create a rule that forwards incoming traffic to a specific backend instance and port**
+
+```shell
 az network lb inbound-nat-rule create --frontend-port 50001 --backend-port 3389
 ```
 
@@ -9326,9 +10972,11 @@ az network lb inbound-nat-rule create --frontend-port 50001 --backend-port 3389
 - `--frontend-port` — Port on which the load balancer accepts incoming connections.
 - `--backend-port` — Port on backend servers that receives forwarded traffic.
 
-**Purpose:** Add a NIC IP configuration to a load balancer backend pool.
+---
 
-```bash
+**Azure CLI — Add a NIC IP configuration to a load balancer backend pool**
+
+```shell
 az network nic ip-config address-pool add --lb-name lb1 --address-pool be
 ```
 
@@ -9337,11 +10985,13 @@ az network nic ip-config address-pool add --lb-name lb1 --address-pool be
 - `--lb-name` — Name of the load balancer.
 - `--address-pool` — Name of the load balancer backend pool.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Load Balancer from its configuration.
+**PowerShell — Create an Azure Load Balancer from its configuration**
 
-```powershell
+```pwsh
 New-AzLoadBalancer -Name lb1 -ResourceGroupName RG1 -Location westeurope -Sku Standard -FrontendIpConfiguration $fe -BackendAddressPool $be -Probe $probe -LoadBalancingRule $rule
 ```
 
@@ -9356,25 +11006,31 @@ New-AzLoadBalancer -Name lb1 -ResourceGroupName RG1 -Location westeurope -Sku St
 - `-Probe` — Health probe configuration for the load balancer.
 - `-LoadBalancingRule` — Load balancing rule configuration object.
 
-**Purpose:** Build a frontend IP configuration for a load balancer.
+---
 
-```powershell
+**PowerShell — Build a frontend IP configuration for a load balancer**
+
+```pwsh
 New-AzLoadBalancerFrontendIpConfig
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Build a backend pool configuration for a load balancer.
+---
 
-```powershell
+**PowerShell — Build a backend pool configuration for a load balancer**
+
+```pwsh
 New-AzLoadBalancerBackendAddressPoolConfig
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Build the configuration of a load balancer health probe.
+---
 
-```powershell
+**PowerShell — Build the configuration of a load balancer health probe**
+
+```pwsh
 New-AzLoadBalancerProbeConfig -Protocol Http -Port 80 -RequestPath / -IntervalInSeconds 5 -ProbeCount 2
 ```
 
@@ -9386,9 +11042,11 @@ New-AzLoadBalancerProbeConfig -Protocol Http -Port 80 -RequestPath / -IntervalIn
 - `-IntervalInSeconds` — Time between health probe checks, in seconds.
 - `-ProbeCount` — Number of failed probes before the backend is marked unhealthy.
 
-**Purpose:** Build a load balancing rule configuration.
+---
 
-```powershell
+**PowerShell — Build a load balancing rule configuration**
+
+```pwsh
 New-AzLoadBalancerRuleConfig -Protocol Tcp -FrontendPort 80 -BackendPort 80 -EnableFloatingIP -LoadDistribution SourceIP
 ```
 
@@ -9400,25 +11058,31 @@ New-AzLoadBalancerRuleConfig -Protocol Tcp -FrontendPort 80 -BackendPort 80 -Ena
 - `-EnableFloatingIP` — Enable floating IP for a load balancing rule.
 - `-LoadDistribution` — Load distribution method, such as default or source IP affinity.
 
-**Purpose:** Add an inbound NAT rule to a load balancer configuration.
+---
 
-```powershell
+**PowerShell — Add an inbound NAT rule to a load balancer configuration**
+
+```pwsh
 Add-AzLoadBalancerInboundNatRuleConfig
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Add a NIC IP configuration to a backend address pool and save the NIC.
+---
 
-```powershell
+**PowerShell — Add a NIC IP configuration to a backend address pool and save the NIC**
+
+```pwsh
 $nic.IpConfigurations[0].LoadBalancerBackendAddressPools.Add($pool); Set-AzNetworkInterface
 ```
 
 **Parameters:** `$pool` — Backend pool object to add to the NIC configuration.
 
-**Purpose:** Create a load balancer using a frontend, backend pool, health probe and forwarding rule.
+---
 
-```powershell
+**PowerShell — Create a load balancer using a frontend, backend pool, health probe and forwarding rule**
+
+```pwsh
 New-AzLoadBalancer -Sku Standard -FrontendIpConfiguration ... -BackendAddressPool ... -Probe (New-AzLoadBalancerProbeConfig -Protocol Http -Port 80 -RequestPath /) -LoadBalancingRule (New-AzLoadBalancerRuleConfig -Protocol Tcp -FrontendPort 80 -BackendPort 80 -LoadDistribution SourceIP -EnableFloatingIP)
 ```
 
@@ -9437,9 +11101,11 @@ New-AzLoadBalancer -Sku Standard -FrontendIpConfiguration ... -BackendAddressPoo
 - `-LoadDistribution` — Load distribution method, such as default or source IP affinity.
 - `-EnableFloatingIP` — Enable floating IP for a load balancing rule.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for load balancer.
+**Parameter or command fragment — Specify the VNet, subnet and static private frontend IP for a load balancer**
 
 ```text
 --vnet-name vnet1 --subnet sub1 --private-ip-address 10.0.1.100
@@ -9451,21 +11117,25 @@ New-AzLoadBalancer -Sku Standard -FrontendIpConfiguration ... -BackendAddressPoo
 - `--subnet` — Subnet name, ID or object where the resource is placed.
 - `--private-ip-address` — Private IP address assigned to the IP configuration.
 
+---
+
 #### Application Gateway and Traffic Manager
 
 **Azure CLI**
 
-**Purpose:** Create an Azure Application Gateway for web traffic.
+**Azure CLI — Create an Application Gateway using the WAF_v2 SKU**
 
-```bash
+```shell
 az network application-gateway create --sku WAF_v2 ...
 ```
 
 **Parameters:** `--sku` — Service SKU, which sets the supported features, capacity or redundancy.
 
-**Purpose:** Create a DNS-based Traffic Manager profile.
+---
 
-```bash
+**Azure CLI — Create a DNS-based Traffic Manager profile**
+
+```shell
 az network traffic-manager profile create -n tm1 -g RG1 --routing-method Performance --unique-dns-name contoso
 ```
 
@@ -9476,9 +11146,11 @@ az network traffic-manager profile create -n tm1 -g RG1 --routing-method Perform
 - `--routing-method` — Method used by Traffic Manager to select an endpoint.
 - `--unique-dns-name` — Unique DNS name of the Traffic Manager profile.
 
-**Purpose:** Add an endpoint to an Azure Traffic Manager profile.
+---
 
-```bash
+**Azure CLI — Add an endpoint to an Azure Traffic Manager profile**
+
+```shell
 az network traffic-manager endpoint create --type azureEndpoints --target-resource-id <pip id>
 ```
 
@@ -9487,19 +11159,23 @@ az network traffic-manager endpoint create --type azureEndpoints --target-resour
 - `--type` — Traffic Manager endpoint type.
 - `--target-resource-id` — Resource ID of the target resource or VM.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create an Azure Application Gateway.
+**PowerShell — Create an Azure Application Gateway**
 
-```powershell
+```pwsh
 New-AzApplicationGateway
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a DNS-based Traffic Manager profile.
+---
 
-```powershell
+**PowerShell — Create a DNS-based Traffic Manager profile**
+
+```pwsh
 New-AzTrafficManagerProfile -TrafficRoutingMethod Priority -RelativeDnsName contoso -Ttl 30 -MonitorProtocol HTTPS -MonitorPort 443 -MonitorPath /
 ```
 
@@ -9512,13 +11188,17 @@ New-AzTrafficManagerProfile -TrafficRoutingMethod Priority -RelativeDnsName cont
 - `-MonitorPort` — Port checked by the Traffic Manager health monitor.
 - `-MonitorPath` — HTTP path checked by the health monitor or probe.
 
-**Purpose:** Add an endpoint to a Traffic Manager profile.
+---
 
-```powershell
+**PowerShell — Add an endpoint to a Traffic Manager profile**
+
+```pwsh
 New-AzTrafficManagerEndpoint
 ```
 
 **Parameters:** None shown in the source.
+
+---
 
 ## 5. Monitoring and Backup
 
@@ -9528,9 +11208,9 @@ New-AzTrafficManagerEndpoint
 
 **Azure CLI**
 
-**Purpose:** Create a Log Analytics workspace.
+**Azure CLI — Create a Log Analytics workspace**
 
-```bash
+```shell
 az monitor log-analytics workspace create -g RG1 -n law1 --retention-time 90
 ```
 
@@ -9540,17 +11220,21 @@ az monitor log-analytics workspace create -g RG1 -n law1 --retention-time 90
 - `-n` — Name of the Log Analytics workspace.
 - `--retention-time` — Number of days to retain backups or logs.
 
-**Purpose:** Change settings of a Log Analytics workspace.
+---
 
-```bash
+**Azure CLI — Set the Log Analytics workspace retention period to 365 days**
+
+```shell
 az monitor log-analytics workspace update --retention-time 365
 ```
 
 **Parameters:** `--retention-time` — Number of days to retain backups or logs.
 
-**Purpose:** Update table settings such as the log retention period.
+---
 
-```bash
+**Azure CLI — Set the Event table analytics retention to 30 days and total retention to 730 days**
+
+```shell
 az monitor log-analytics workspace table update -n Event --retention-time 30 --total-retention-time 730
 ```
 
@@ -9560,9 +11244,11 @@ az monitor log-analytics workspace table update -n Event --retention-time 30 --t
 - `--retention-time` — Number of days to retain backups or logs.
 - `--total-retention-time` — Total time in days to retain log data, including long-term retention.
 
-**Purpose:** Run a KQL query against a Log Analytics workspace.
+---
 
-```bash
+**Azure CLI — Run a KQL query against a Log Analytics workspace**
+
+```shell
 az monitor log-analytics query -w <id> --analytics-query "<consulta KQL>"
 ```
 
@@ -9571,9 +11257,11 @@ az monitor log-analytics query -w <id> --analytics-query "<consulta KQL>"
 - `-w` — Log Analytics workspace ID.
 - `--analytics-query` — KQL query to run in Log Analytics.
 
-**Purpose:** Create a Log Analytics workspace.
+---
 
-```bash
+**Azure CLI — Create a Log Analytics workspace**
+
+```shell
 az monitor log-analytics workspace create -n law1 -g RG1 --retention-time 90
 ```
 
@@ -9583,9 +11271,11 @@ az monitor log-analytics workspace create -n law1 -g RG1 --retention-time 90
 - `-g` — Name of the Azure resource group.
 - `--retention-time` — Number of days to retain backups or logs.
 
-**Purpose:** Run a KQL query against a Log Analytics workspace.
+---
 
-```bash
+**Azure CLI — Run a KQL query against a Log Analytics workspace**
+
+```shell
 az monitor log-analytics query -w <id> --analytics-query "..."
 ```
 
@@ -9594,11 +11284,13 @@ az monitor log-analytics query -w <id> --analytics-query "..."
 - `-w` — Log Analytics workspace ID.
 - `--analytics-query` — KQL query to run in Log Analytics.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Log Analytics workspace.
+**PowerShell — Create a Log Analytics workspace**
 
-```powershell
+```pwsh
 New-AzOperationalInsightsWorkspace -ResourceGroupName RG1 -Name law1 -Location westeurope -Sku PerGB2018 -RetentionInDays 90
 ```
 
@@ -9610,17 +11302,21 @@ New-AzOperationalInsightsWorkspace -ResourceGroupName RG1 -Name law1 -Location w
 - `-Sku` — Service SKU, which sets the supported features, capacity or redundancy.
 - `-RetentionInDays` — Number of days to retain backups or logs.
 
-**Purpose:** Update a Log Analytics workspace.
+---
 
-```powershell
+**PowerShell — Update a Log Analytics workspace**
+
+```pwsh
 Set-AzOperationalInsightsWorkspace -RetentionInDays 365
 ```
 
 **Parameters:** `-RetentionInDays` — Number of days to retain backups or logs.
 
-**Purpose:** Update the retention or other settings of a Log Analytics table.
+---
 
-```powershell
+**PowerShell — Set the Event table analytics retention to 30 days and total retention to 730 days**
+
+```pwsh
 Update-AzOperationalInsightsTable -TableName Event -RetentionInDays 30 -TotalRetentionInDays 730
 ```
 
@@ -9630,9 +11326,11 @@ Update-AzOperationalInsightsTable -TableName Event -RetentionInDays 30 -TotalRet
 - `-RetentionInDays` — Number of days to retain backups or logs.
 - `-TotalRetentionInDays` — Total time in days to retain log data, including long-term retention.
 
-**Purpose:** Run a KQL query against a Log Analytics workspace.
+---
 
-```powershell
+**PowerShell — Run a KQL query against a Log Analytics workspace**
+
+```pwsh
 Invoke-AzOperationalInsightsQuery -WorkspaceId <id> -Query "<consulta KQL>"
 ```
 
@@ -9641,17 +11339,21 @@ Invoke-AzOperationalInsightsQuery -WorkspaceId <id> -Query "<consulta KQL>"
 - `-WorkspaceId` — Log Analytics workspace name or resource ID.
 - `-Query` — KQL query used to retrieve or evaluate log data.
 
-**Purpose:** Create a Log Analytics workspace.
+---
 
-```powershell
+**PowerShell — Create a Log Analytics workspace**
+
+```pwsh
 New-AzOperationalInsightsWorkspace -RetentionInDays 90
 ```
 
 **Parameters:** `-RetentionInDays` — Number of days to retain backups or logs.
 
-**Purpose:** Run a KQL query against a Log Analytics workspace.
+---
 
-```powershell
+**PowerShell — Run a KQL query against a Log Analytics workspace**
+
+```pwsh
 Invoke-AzOperationalInsightsQuery -WorkspaceId <id> -Query "..."
 ```
 
@@ -9660,21 +11362,25 @@ Invoke-AzOperationalInsightsQuery -WorkspaceId <id> -Query "..."
 - `-WorkspaceId` — Log Analytics workspace name or resource ID.
 - `-Query` — KQL query used to retrieve or evaluate log data.
 
-**Purpose:** Update the retention or other settings of a Log Analytics table.
+---
 
-```powershell
+**PowerShell — Update the retention or other settings of a Log Analytics table**
+
+```pwsh
 Update-AzOperationalInsightsTable
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Diagnostic settings
 
 **Azure CLI**
 
-**Purpose:** Create diagnostic settings to send resource logs or metrics to a destination.
+**Azure CLI — Send resource logs and metrics to a Log Analytics workspace**
 
-```bash
+```shell
 az monitor diagnostic-settings create -n ds1 --resource <id> --workspace <law id> --logs '[{"categoryGroup":"allLogs","enabled":true}]' --metrics '[{"category":"AllMetrics","enabled":true}]'
 ```
 
@@ -9686,9 +11392,11 @@ az monitor diagnostic-settings create -n ds1 --resource <id> --workspace <law id
 - `--logs` — Diagnostic log categories and their enabled state.
 - `--metrics` — Metric category or metric settings to collect.
 
-**Purpose:** Create diagnostic settings to send resource logs or metrics to a destination.
+---
 
-```bash
+**Azure CLI — Send resource logs and metrics to a Log Analytics workspace**
+
+```shell
 az monitor diagnostic-settings create -n ds1 --resource <id> --workspace <id> --logs '[{"categoryGroup":"allLogs","enabled":true}]' --metrics '[{"category":"AllMetrics","enabled":true}]'
 ```
 
@@ -9700,11 +11408,13 @@ az monitor diagnostic-settings create -n ds1 --resource <id> --workspace <id> --
 - `--logs` — Diagnostic log categories and their enabled state.
 - `--metrics` — Metric category or metric settings to collect.
 
+---
+
 **PowerShell**
 
-**Purpose:** Send selected resource logs and metrics to a Log Analytics workspace.
+**PowerShell — Send selected resource logs and metrics to a Log Analytics workspace**
 
-```powershell
+```pwsh
 New-AzDiagnosticSetting -Name ds1 -ResourceId <id> -WorkspaceId <law id> -Log (New-AzDiagnosticSettingLogSettingsObject -CategoryGroup allLogs -Enabled $true) -Metric (New-AzDiagnosticSettingMetricSettingsObject -Category AllMetrics -Enabled $true)
 ```
 
@@ -9719,9 +11429,11 @@ New-AzDiagnosticSetting -Name ds1 -ResourceId <id> -WorkspaceId <law id> -Log (N
 - `-Metric` — Metric category or metric settings to collect.
 - `-Category` — Category of the budget or event.
 
-**Purpose:** Create diagnostic settings to export logs or metrics.
+---
 
-```powershell
+**PowerShell — Create diagnostic settings to export logs or metrics**
+
+```pwsh
 New-AzDiagnosticSetting -ResourceId <id> -WorkspaceId <id> -Log ... -Metric ...
 ```
 
@@ -9732,9 +11444,11 @@ New-AzDiagnosticSetting -ResourceId <id> -WorkspaceId <id> -Log ... -Metric ...
 - `-Log` — Diagnostic log categories and their enabled state.
 - `-Metric` — Metric category or metric settings to collect.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for diagnostic settings.
+**Parameter or command fragment — Specify a storage account destination for diagnostic settings**
 
 ```text
 --storage-account st1
@@ -9742,7 +11456,9 @@ New-AzDiagnosticSetting -ResourceId <id> -WorkspaceId <id> -Log ... -Metric ...
 
 **Parameters:** `--storage-account` — Storage account name or ID used by the command.
 
-**Purpose:** Original parameter fragment for diagnostic settings.
+---
+
+**Parameter or command fragment — Specify an Event Hub destination and its authorization rule**
 
 ```text
 --event-hub eh1 --event-hub-rule <auth rule id>
@@ -9753,13 +11469,15 @@ New-AzDiagnosticSetting -ResourceId <id> -WorkspaceId <id> -Log ... -Metric ...
 - `--event-hub` — Event Hub that receives diagnostic data.
 - `--event-hub-rule` — Authorization rule used to send data to Event Hubs.
 
+---
+
 #### Activity log
 
 **Azure CLI**
 
-**Purpose:** List Activity Log operations and callers from the last day.
+**Azure CLI — List Activity Log operations and callers from the last day**
 
-```bash
+```shell
 az monitor activity-log list -g RG1 --offset 1d --query "[].{op:operationName.value, who:caller}"
 ```
 
@@ -9769,11 +11487,13 @@ az monitor activity-log list -g RG1 --offset 1d --query "[].{op:operationName.va
 - `--offset` — Time range before the current time to search.
 - `--query` — Return each operation name and its caller.
 
+---
+
 **PowerShell**
 
-**Purpose:** Read events recorded in the Azure Activity Log.
+**PowerShell — Read events recorded in the Azure Activity Log**
 
-```powershell
+```pwsh
 Get-AzActivityLog -ResourceGroupName RG1 -StartTime (Get-Date).AddDays(-1)
 ```
 
@@ -9782,21 +11502,25 @@ Get-AzActivityLog -ResourceGroupName RG1 -StartTime (Get-Date).AddDays(-1)
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-StartTime` — Start of the time range to search.
 
-**Purpose:** Read Activity Log events using the command shown in the source.
+---
 
-```powershell
+**PowerShell — Read Azure Activity Log events**
+
+```pwsh
 Get-AzLog
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Alerts and Action Groups
 
 **Azure CLI**
 
-**Purpose:** Create an action group for alert notifications and actions.
+**Azure CLI — Create an alert action group with email and SMS notifications**
 
-```bash
+```shell
 az monitor action-group create -g RG1 -n ag1 --short-name ag1 --action email ops ops@contoso.com --action sms oncall 34 600000000
 ```
 
@@ -9807,9 +11531,11 @@ az monitor action-group create -g RG1 -n ag1 --short-name ag1 --action email ops
 - `--short-name` — Short action group name used in notifications.
 - `--action` — Action type and its details, such as email or SMS.
 
-**Purpose:** Create an alert that evaluates a metric condition.
+---
 
-```bash
+**Azure CLI — Create an alert that evaluates a metric condition**
+
+```shell
 az monitor metrics alert create -n cpu80 -g RG1 --scopes <vm id> --condition "avg Percentage CPU > 80" --window-size 5m --evaluation-frequency 1m --severity 2 --action <ag id>
 ```
 
@@ -9824,9 +11550,11 @@ az monitor metrics alert create -n cpu80 -g RG1 --scopes <vm id> --condition "av
 - `--severity` — Alert severity level.
 - `--action` — Action group ID to notify when the alert triggers.
 
-**Purpose:** Create an alert that evaluates a log query on a schedule.
+---
 
-```bash
+**Azure CLI — Create an alert that evaluates a log query on a schedule**
+
+```shell
 az monitor scheduled-query create -n errs -g RG1 --scopes <law id> --condition "count 'Placeholder_1' > 5" --condition-query Placeholder_1="<consulta KQL>" --window-size 15m --evaluation-frequency 5m --severity 2 --action-groups <ag id>
 ```
 
@@ -9842,9 +11570,11 @@ az monitor scheduled-query create -n errs -g RG1 --scopes <law id> --condition "
 - `--severity` — Alert severity level.
 - `--action-groups` — Action group resource ID or configuration used to send alert notifications.
 
-**Purpose:** Create an alert based on Azure Activity Log events.
+---
 
-```bash
+**Azure CLI — Create an alert based on Azure Activity Log events**
+
+```shell
 az monitor activity-log alert create -n vmdel -g RG1 --scope /subscriptions/<id> --condition category=Administrative and operationName=Microsoft.Compute/virtualMachines/delete --action-group <ag id>
 ```
 
@@ -9856,9 +11586,11 @@ az monitor activity-log alert create -n vmdel -g RG1 --scope /subscriptions/<id>
 - `--condition` — Activity Log category and operation that trigger the alert.
 - `--action-group` — Action group resource ID or configuration used to send alert notifications.
 
-**Purpose:** Create an action group for alert notifications and actions.
+---
 
-```bash
+**Azure CLI — Create an alert action group with email notifications**
+
+```shell
 az monitor action-group create -n ag1 --short-name ag1 --action email ops ops@contoso.com
 ```
 
@@ -9868,9 +11600,11 @@ az monitor action-group create -n ag1 --short-name ag1 --action email ops ops@co
 - `--short-name` — Short action group name used in notifications.
 - `--action` — Action type and its details, such as email or SMS.
 
-**Purpose:** Create an alert that evaluates a metric condition.
+---
 
-```bash
+**Azure CLI — Create an alert that evaluates a metric condition**
+
+```shell
 az monitor metrics alert create -n cpu80 --scopes <id> --condition "avg Percentage CPU > 80" --window-size 5m --evaluation-frequency 1m --action <ag id>
 ```
 
@@ -9883,35 +11617,43 @@ az monitor metrics alert create -n cpu80 --scopes <id> --condition "avg Percenta
 - `--evaluation-frequency` — How often the alert evaluates the condition.
 - `--action` — Action group ID to notify when the alert triggers.
 
-**Purpose:** Create an alert that evaluates a log query on a schedule.
+---
 
-```bash
+**Azure CLI — Create an alert that evaluates a log query on a schedule**
+
+```shell
 az monitor scheduled-query create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an alert based on Azure Activity Log events.
+---
 
-```bash
+**Azure CLI — Create an alert based on Azure Activity Log events**
+
+```shell
 az monitor activity-log alert create --condition category=Administrative and operationName=Microsoft.Compute/virtualMachines/delete
 ```
 
 **Parameters:** `--condition` — Activity Log category and operation that trigger the alert.
 
-**Purpose:** Create an alert that evaluates a metric condition.
+---
 
-```bash
+**Azure CLI — Create an alert that evaluates a metric condition**
+
+```shell
 az monitor metrics alert create
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Build an email receiver and create an action group.
+**PowerShell — Build an email receiver and create an action group**
 
-```powershell
+```pwsh
 $email = New-AzActionGroupEmailReceiverObject -Name ops -EmailAddress ops@contoso.com; New-AzActionGroup -ResourceGroupName RG1 -Name ag1 -ShortName ag1 -Location global -EmailReceiver $email
 ```
 
@@ -9924,9 +11666,11 @@ $email = New-AzActionGroupEmailReceiverObject -Name ops -EmailAddress ops@contos
 - `-Location` — Azure region where the resource is managed or created.
 - `-EmailReceiver` — Email receiver configuration for the action group.
 
-**Purpose:** Build a CPU metric condition and create an alert for CPU use above 80 percent.
+---
 
-```powershell
+**PowerShell — Build a CPU metric condition and create an alert for CPU use above 80 percent**
+
+```pwsh
 $cond = New-AzMetricAlertRuleV2Criteria -MetricName "Percentage CPU" -TimeAggregation Average -Operator GreaterThan -Threshold 80; Add-AzMetricAlertRuleV2 -Name cpu80 -ResourceGroupName RG1 -TargetResourceId <vm id> -Condition $cond -WindowSize 00:05:00 -Frequency 00:01:00 -Severity 2 -ActionGroupId <ag id>
 ```
 
@@ -9945,9 +11689,11 @@ $cond = New-AzMetricAlertRuleV2Criteria -MetricName "Percentage CPU" -TimeAggreg
 - `-Severity` — Alert severity level.
 - `-ActionGroupId` — Action group resource ID or configuration used to send alert notifications.
 
-**Purpose:** Create a scheduled alert that triggers when the log query returns more than five results.
+---
 
-```powershell
+**PowerShell — Create a scheduled alert that triggers when the log query returns more than five results**
+
+```pwsh
 New-AzScheduledQueryRule -Name errs -ResourceGroupName RG1 -Location westeurope -Scope <law id> -CriterionAllOf (New-AzScheduledQueryRuleConditionObject -Query '<consulta KQL>' -TimeAggregation Count -Operator GreaterThan -Threshold 5) -WindowSize 00:15:00 -EvaluationFrequency 00:05:00 -Severity 2 -ActionGroupResourceId <ag id>
 ```
 
@@ -9967,9 +11713,11 @@ New-AzScheduledQueryRule -Name errs -ResourceGroupName RG1 -Location westeurope 
 - `-Severity` — Alert severity level.
 - `-ActionGroupResourceId` — Action group resource ID or configuration used to send alert notifications.
 
-**Purpose:** Create an Activity Log alert for VM deletion operations.
+---
 
-```powershell
+**PowerShell — Create an Activity Log alert for VM deletion operations**
+
+```pwsh
 New-AzActivityLogAlert -Name vmdel -ResourceGroupName RG1 -Scope /subscriptions/<id> -Condition (New-AzActivityLogAlertAlertRuleAnyOfOrLeafConditionObject -Equal Administrative -Field category),(... -Equal Microsoft.Compute/virtualMachines/delete -Field operationName) -Action (New-AzActivityLogAlertActionGroupObject -Id <ag id>)
 ```
 
@@ -9984,53 +11732,65 @@ New-AzActivityLogAlert -Name vmdel -ResourceGroupName RG1 -Scope /subscriptions/
 - `-Action` — Action group configuration to execute when the alert triggers.
 - `-Id` — Identifier of the object or resource.
 
-**Purpose:** Illustrate creating an action group with an email receiver.
+---
 
-```powershell
+**PowerShell — Illustrate creating an action group with an email receiver**
+
+```pwsh
 New-AzActionGroup -EmailReceiver (New-AzActionGroupEmailReceiverObject ...)
 ```
 
 **Parameters:** `-EmailReceiver` — Email receiver configuration for the action group.
 
-**Purpose:** Illustrate creating a metric alert with a condition.
+---
 
-```powershell
+**PowerShell — Illustrate creating a metric alert with a condition**
+
+```pwsh
 Add-AzMetricAlertRuleV2 -Condition (New-AzMetricAlertRuleV2Criteria ...)
 ```
 
 **Parameters:** `-Condition` — Condition that must be met to trigger the rule or alert.
 
-**Purpose:** Create a scheduled log query alert.
+---
 
-```powershell
+**PowerShell — Create a scheduled log query alert**
+
+```pwsh
 New-AzScheduledQueryRule
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create an alert for matching Activity Log events.
+---
 
-```powershell
+**PowerShell — Create an alert for matching Activity Log events**
+
+```pwsh
 New-AzActivityLogAlert
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create or update a metric alert rule.
+---
 
-```powershell
+**PowerShell — Create or update a metric alert rule**
+
+```pwsh
 Add-AzMetricAlertRuleV2
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Azure Monitor Agent and DCR
 
 **Azure CLI**
 
-**Purpose:** Install or update a VM extension.
+**Azure CLI — Install the Azure Monitor Windows Agent and enable automatic upgrades**
 
-```bash
+```shell
 az vm extension set -n AzureMonitorWindowsAgent --publisher Microsoft.Azure.Monitor --vm-name vm1 -g RG1 --enable-auto-upgrade true
 ```
 
@@ -10042,17 +11802,21 @@ az vm extension set -n AzureMonitorWindowsAgent --publisher Microsoft.Azure.Moni
 - `-g` — Name of the Azure resource group.
 - `--enable-auto-upgrade` — Allow automatic upgrades of the VM extension.
 
-**Purpose:** Create a rule that defines which monitoring data to collect.
+---
 
-```bash
+**Azure CLI — Create a rule that defines which monitoring data to collect**
+
+```shell
 az monitor data-collection rule create ... --rule-file dcr.json
 ```
 
 **Parameters:** `--rule-file` — Path to the file containing the data collection rule.
 
-**Purpose:** Associate a data collection rule with a monitored resource.
+---
 
-```bash
+**Azure CLI — Associate a data collection rule with a monitored resource**
+
+```shell
 az monitor data-collection rule association create -n a1 --rule-id <dcr id> --resource <vm id>
 ```
 
@@ -10062,9 +11826,11 @@ az monitor data-collection rule association create -n a1 --rule-id <dcr id> --re
 - `--rule-id` — Resource ID of the data collection rule.
 - `--resource` — Resource ID associated with the data collection rule.
 
-**Purpose:** Install or update a VM extension.
+---
 
-```bash
+**Azure CLI — Install the Azure Monitor Windows Agent**
+
+```shell
 az vm extension set -n AzureMonitorWindowsAgent --publisher Microsoft.Azure.Monitor ...
 ```
 
@@ -10073,19 +11839,23 @@ az vm extension set -n AzureMonitorWindowsAgent --publisher Microsoft.Azure.Moni
 - `-n` — Name or type of the VM extension.
 - `--publisher` — Publisher of the VM extension.
 
-**Purpose:** Associate a data collection rule with a monitored resource.
+---
 
-```bash
+**Azure CLI — Associate a data collection rule with a monitored resource**
+
+```shell
 az monitor data-collection rule association create
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Install or update an Azure VM extension.
+**PowerShell — Install the Azure Monitor Windows Agent and enable automatic upgrades**
 
-```powershell
+```pwsh
 Set-AzVMExtension -Publisher Microsoft.Azure.Monitor -ExtensionType AzureMonitorWindowsAgent -Name AMA -EnableAutomaticUpgrade $true ...
 ```
 
@@ -10096,17 +11866,21 @@ Set-AzVMExtension -Publisher Microsoft.Azure.Monitor -ExtensionType AzureMonitor
 - `-Name` — Name of the VM extension.
 - `-EnableAutomaticUpgrade` — Allow automatic upgrades of the VM extension.
 
-**Purpose:** Create a data collection rule for Azure Monitor.
+---
 
-```powershell
+**PowerShell — Create a data collection rule for Azure Monitor**
+
+```pwsh
 New-AzDataCollectionRule
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Associate a data collection rule with a monitored resource.
+---
 
-```powershell
+**PowerShell — Associate a data collection rule with a monitored resource**
+
+```pwsh
 New-AzDataCollectionRuleAssociation -TargetResourceId <vm id> -DataCollectionRuleId <dcr id> -AssociationName a1
 ```
 
@@ -10116,9 +11890,11 @@ New-AzDataCollectionRuleAssociation -TargetResourceId <vm id> -DataCollectionRul
 - `-DataCollectionRuleId` — Resource ID of the data collection rule.
 - `-AssociationName` — Name of the data collection rule association.
 
-**Purpose:** Install or update an Azure VM extension.
+---
 
-```powershell
+**PowerShell — Install the Azure Monitor Windows Agent**
+
+```pwsh
 Set-AzVMExtension -Publisher Microsoft.Azure.Monitor -ExtensionType AzureMonitorWindowsAgent ...
 ```
 
@@ -10127,21 +11903,25 @@ Set-AzVMExtension -Publisher Microsoft.Azure.Monitor -ExtensionType AzureMonitor
 - `-Publisher` — Publisher of the VM extension.
 - `-ExtensionType` — Type of VM extension to install.
 
-**Purpose:** Associate a data collection rule with a monitored resource.
+---
 
-```powershell
+**PowerShell — Associate a data collection rule with a monitored resource**
+
+```pwsh
 New-AzDataCollectionRuleAssociation
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Network Watcher
 
 **Azure CLI**
 
-**Purpose:** Enable or configure Network Watcher in an Azure region.
+**Azure CLI — Enable Network Watcher in West Europe**
 
-```bash
+```shell
 az network watcher configure -l westeurope --enabled true
 ```
 
@@ -10150,17 +11930,21 @@ az network watcher configure -l westeurope --enabled true
 - `-l` — Azure region of the resource or operation.
 - `--enabled` — Turn the specified feature or configuration on or off.
 
-**Purpose:** Create a connection monitor to track network reachability and performance.
+---
 
-```bash
+**Azure CLI — Create a connection monitor to track network reachability and performance**
+
+```shell
 az network watcher connection-monitor create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Start a packet capture on a target VM.
+---
 
-```bash
+**Azure CLI — Start a packet capture on a target VM**
+
+```shell
 az network watcher packet-capture create -g RG1 --vm vm1 -n pc1 --storage-account st1 --time-limit 300
 ```
 
@@ -10172,9 +11956,11 @@ az network watcher packet-capture create -g RG1 --vm vm1 -n pc1 --storage-accoun
 - `--storage-account` — Storage account name or ID used by the command.
 - `--time-limit` — Maximum duration of the packet capture in seconds.
 
-**Purpose:** Test connectivity from an Azure source to a destination.
+---
 
-```bash
+**Azure CLI — Test connectivity from an Azure source to a destination**
+
+```shell
 az network watcher test-connectivity --source-resource vm1 --dest-address www.contoso.com --dest-port 443
 ```
 
@@ -10184,9 +11970,11 @@ az network watcher test-connectivity --source-resource vm1 --dest-address www.co
 - `--dest-address` — Destination address or hostname for a connectivity test.
 - `--dest-port` — Destination IP address or port for the network test.
 
-**Purpose:** Create a VNet flow log to record network flow information.
+---
 
-```bash
+**Azure CLI — Create a VNet flow log to record network flow information**
+
+```shell
 az network watcher flow-log create --vnet vnet1 --storage-account st1 --workspace law1 --traffic-analytics true
 ```
 
@@ -10197,9 +11985,11 @@ az network watcher flow-log create --vnet vnet1 --storage-account st1 --workspac
 - `--workspace` — Log Analytics workspace name or resource ID.
 - `--traffic-analytics` — Enable or disable analysis of VNet flow log data.
 
-**Purpose:** Check whether NSG rules allow or deny a specific traffic flow.
+---
 
-```bash
+**Azure CLI — Check whether the NSG allows inbound TCP traffic to port 3389**
+
+```shell
 az network watcher test-ip-flow --vm vm1 --direction Inbound --protocol TCP --local 10.0.1.4:3389 --remote 203.0.113.5:60000
 ```
 
@@ -10211,59 +12001,73 @@ az network watcher test-ip-flow --vm vm1 --direction Inbound --protocol TCP --lo
 - `--local` — Local IP address and port for the IP flow test.
 - `--remote` — Remote IP address and port for the IP flow test.
 
-**Purpose:** Identify the next hop used to reach a destination IP address.
+---
 
-```bash
+**Azure CLI — Identify the next hop used to reach a destination IP address**
+
+```shell
 az network watcher show-next-hop
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Test connectivity from an Azure source to a destination.
+---
 
-```bash
+**Azure CLI — Test connectivity from an Azure source to a destination**
+
+```shell
 az network watcher test-connectivity
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Start a packet capture on a target VM.
+---
 
-```bash
+**Azure CLI — Start a packet capture on a target VM**
+
+```shell
 az network watcher packet-capture create
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Check whether NSG rules allow or deny a specific traffic flow.
+---
 
-```bash
+**Azure CLI — Check whether NSG rules allow or deny a specific traffic flow**
+
+```shell
 az network watcher test-ip-flow
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Get a Network Watcher resource.
+**PowerShell — Get a Network Watcher resource**
 
-```powershell
+```pwsh
 Get-AzNetworkWatcher
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a connection monitor.
+---
 
-```powershell
+**PowerShell — Create a connection monitor**
+
+```pwsh
 New-AzNetworkWatcherConnectionMonitor
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a packet capture session in Network Watcher.
+---
 
-```powershell
+**PowerShell — Create a packet capture session in Network Watcher**
+
+```pwsh
 New-AzNetworkWatcherPacketCapture -NetworkWatcher $nw -TargetVirtualMachineId <id> -PacketCaptureName pc1 -StorageAccountId <id> -TimeLimitInSeconds 300
 ```
 
@@ -10275,35 +12079,43 @@ New-AzNetworkWatcherPacketCapture -NetworkWatcher $nw -TargetVirtualMachineId <i
 - `-StorageAccountId` — Storage account name or ID used by the command.
 - `-TimeLimitInSeconds` — Maximum duration of the packet capture in seconds.
 
-**Purpose:** Check whether NSG rules allow or deny a specific traffic flow.
+---
 
-```powershell
+**PowerShell — Check whether NSG rules allow or deny a specific traffic flow**
+
+```pwsh
 Test-AzNetworkWatcherIPFlow
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Test connectivity from an Azure source to a destination.
+---
 
-```powershell
+**PowerShell — Test connectivity from an Azure source to a destination**
+
+```pwsh
 Test-AzNetworkWatcherConnectivity
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a packet capture session in Network Watcher.
+---
 
-```powershell
+**PowerShell — Create a packet capture session in Network Watcher**
+
+```pwsh
 New-AzNetworkWatcherPacketCapture
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### KQL Queries
 
 **KQL**
 
-**Purpose:** Show the latest heartbeat time reported by each computer in the last hour.
+**KQL — Show the latest heartbeat time reported by each computer in the last hour**
 
 ```kusto
 Heartbeat | where TimeGenerated > ago(1h) | summarize LastBeat = max(TimeGenerated) by Computer
@@ -10315,7 +12127,9 @@ Heartbeat | where TimeGenerated > ago(1h) | summarize LastBeat = max(TimeGenerat
 - `ago(1h)` — Look back one hour.
 - `max(TimeGenerated) by Computer` — Return the latest heartbeat for each computer.
 
-**Purpose:** Plot average processor use for each computer in five-minute intervals.
+---
+
+**KQL — Plot average processor use for each computer in five-minute intervals**
 
 ```kusto
 Perf | where ObjectName == "Processor" and CounterName == "% Processor Time"
@@ -10330,7 +12144,9 @@ Perf | where ObjectName == "Processor" and CounterName == "% Processor Time"
 - `avg(CounterValue)` — Calculate the average CPU value.
 - `render timechart` — Display the results over time.
 
-**Purpose:** Find the ten groups of computer and event source with the most errors in the last day.
+---
+
+**KQL — Find the ten groups of computer and event source with the most errors in the last day**
 
 ```kusto
 Event | where EventLevelName == "Error" and TimeGenerated > ago(24h) | summarize count() by Computer, Source | top 10 by count_
@@ -10344,7 +12160,9 @@ Event | where EventLevelName == "Error" and TimeGenerated > ago(24h) | summarize
 - `count() by Computer, Source` — Count errors by computer and source.
 - `top 10 by count_` — Return the ten groups with the highest counts.
 
-**Purpose:** Find successful Azure management deletion operations and their callers.
+---
+
+**KQL — Find successful Azure management deletion operations and their callers**
 
 ```kusto
 AzureActivity | where OperationNameValue has "delete" and ActivityStatusValue == "Success"
@@ -10358,7 +12176,9 @@ AzureActivity | where OperationNameValue has "delete" and ActivityStatusValue ==
 - `ActivityStatusValue == "Success"` — Keep successful operations.
 - `project` — Return the selected columns.
 
-**Purpose:** Show the minimum available memory recorded for each computer.
+---
+
+**KQL — Show the minimum available memory recorded for each computer**
 
 ```kusto
 InsightsMetrics | where Name == "AvailableMB" | summarize min(Val) by Computer
@@ -10370,7 +12190,9 @@ InsightsMetrics | where Name == "AvailableMB" | summarize min(Val) by Computer
 - `Name == "AvailableMB"` — Select available memory.
 - `min(Val) by Computer` — Return the minimum value for each computer.
 
-**Purpose:** Count storage blob requests with HTTP status codes of 400 or higher.
+---
+
+**KQL — Count storage blob requests with HTTP status codes of 400 or higher**
 
 ```kusto
 StorageBlobLogs | where StatusCode >= 400 | summarize count() by StatusText, bin(TimeGenerated, 1h)
@@ -10383,7 +12205,9 @@ StorageBlobLogs | where StatusCode >= 400 | summarize count() by StatusText, bin
 - `count()` — Count matching requests.
 - `bin(TimeGenerated, 1h)` — Group records into one-hour intervals.
 
-**Purpose:** Search the available tables for vm-sql01 over the last day.
+---
+
+**KQL — Search the available tables for vm-sql01 over the last day**
 
 ```kusto
 search "vm-sql01" | where TimeGenerated > ago(1d) | distinct $table
@@ -10395,15 +12219,17 @@ search "vm-sql01" | where TimeGenerated > ago(1d) | distinct $table
 - `ago(1d)` — Look back one day.
 - `distinct $table` — List the different tables containing matches.
 
+---
+
 ### 5.2. Backup and Site Recovery
 
 #### Recovery Services vault
 
 **Azure CLI**
 
-**Purpose:** Create a Recovery Services vault.
+**Azure CLI — Create a Recovery Services vault**
 
-```bash
+```shell
 az backup vault create -n rsv1 -g RG1 -l westeurope
 ```
 
@@ -10413,9 +12239,11 @@ az backup vault create -n rsv1 -g RG1 -l westeurope
 - `-g` — Name of the Azure resource group.
 - `-l` — Azure region of the resource or operation.
 
-**Purpose:** Change backup properties such as redundancy and cross-region restore.
+---
 
-```bash
+**Azure CLI — Set geo-redundant backup storage and enable cross-region restore**
+
+```shell
 az backup vault backup-properties set -n rsv1 -g RG1 --backup-storage-redundancy GeoRedundant --cross-region-restore-flag true
 ```
 
@@ -10426,17 +12254,21 @@ az backup vault backup-properties set -n rsv1 -g RG1 --backup-storage-redundancy
 - `--backup-storage-redundancy` — Redundancy option for backup storage, such as geo-redundant storage.
 - `--cross-region-restore-flag` — Enable or disable restore in the paired secondary region when supported.
 
-**Purpose:** Change backup properties such as redundancy and cross-region restore.
+---
 
-```bash
+**Azure CLI — Enable soft delete for the Recovery Services vault**
+
+```shell
 az backup vault backup-properties set --soft-delete-feature-state Enable
 ```
 
 **Parameters:** `--soft-delete-feature-state` — Enable or disable soft delete for backup data.
 
-**Purpose:** Change backup properties such as redundancy and cross-region restore.
+---
 
-```bash
+**Azure CLI — Set geo-redundant backup storage and enable cross-region restore**
+
+```shell
 az backup vault backup-properties set --backup-storage-redundancy GeoRedundant --cross-region-restore-flag true
 ```
 
@@ -10445,11 +12277,13 @@ az backup vault backup-properties set --backup-storage-redundancy GeoRedundant -
 - `--backup-storage-redundancy` — Redundancy option for backup storage, such as geo-redundant storage.
 - `--cross-region-restore-flag` — Enable or disable restore in the paired secondary region when supported.
 
+---
+
 **PowerShell**
 
-**Purpose:** Create a Recovery Services vault.
+**PowerShell — Create a Recovery Services vault**
 
-```powershell
+```pwsh
 New-AzRecoveryServicesVault -Name rsv1 -ResourceGroupName RG1 -Location westeurope
 ```
 
@@ -10459,17 +12293,21 @@ New-AzRecoveryServicesVault -Name rsv1 -ResourceGroupName RG1 -Location westeuro
 - `-ResourceGroupName` — Name of the Azure resource group.
 - `-Location` — Azure region where the resource is managed or created.
 
-**Purpose:** Select a Recovery Services vault for later backup commands.
+---
 
-```powershell
+**PowerShell — Select a Recovery Services vault for later backup commands**
+
+```pwsh
 Set-AzRecoveryServicesVaultContext -Vault $v
 ```
 
 **Parameters:** `-Vault` — Recovery Services vault object or resource ID.
 
-**Purpose:** Change properties of a Recovery Services vault.
+---
 
-```powershell
+**PowerShell — Change properties of a Recovery Services vault**
+
+```pwsh
 Set-AzRecoveryServicesBackupProperty -Vault $v -BackupStorageRedundancy GeoRedundant
 ```
 
@@ -10478,33 +12316,41 @@ Set-AzRecoveryServicesBackupProperty -Vault $v -BackupStorageRedundancy GeoRedun
 - `-Vault` — Recovery Services vault object or resource ID.
 - `-BackupStorageRedundancy` — Redundancy option for backup storage, such as geo-redundant storage.
 
-**Purpose:** Download a vault credentials file for registration or backup.
+---
 
-```powershell
+**PowerShell — Download a vault credentials file for registration or backup**
+
+```pwsh
 Get-AzRecoveryServicesVaultSettingsFile -Backup
 ```
 
 **Parameters:** `-Backup` — Request a vault credentials file for backup operations.
 
-**Purpose:** Create a Recovery Services vault.
+---
 
-```powershell
+**PowerShell — Create a Recovery Services vault**
+
+```pwsh
 New-AzRecoveryServicesVault
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Select a Recovery Services vault for later backup commands.
+---
 
-```powershell
+**PowerShell — Select a Recovery Services vault for later backup commands**
+
+```pwsh
 Set-AzRecoveryServicesVaultContext
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for recovery services vault.
+**Parameter or command fragment — Identify a Recovery Services vault by its resource ID**
 
 ```text
 -VaultId
@@ -10512,13 +12358,15 @@ Set-AzRecoveryServicesVaultContext
 
 **Parameters:** `-VaultId` — Recovery Services vault object or resource ID.
 
+---
+
 #### Restore
 
 **Azure CLI**
 
-**Purpose:** List available backup recovery points.
+**Azure CLI — List available backup recovery points**
 
-```bash
+```shell
 az backup recoverypoint list -v rsv1 -g RG1 -c vm1 -i vm1 --backup-management-type AzureIaasVM
 ```
 
@@ -10530,9 +12378,11 @@ az backup recoverypoint list -v rsv1 -g RG1 -c vm1 -i vm1 --backup-management-ty
 - `-i` — Name of the protected backup item.
 - `--backup-management-type` — Type of backup workload.
 
-**Purpose:** Restore VM disks from a selected backup recovery point.
+---
 
-```bash
+**Azure CLI — Restore VM disks from a selected backup recovery point**
+
+```shell
 az backup restore restore-disks -v rsv1 -g RG1 -c vm1 -i vm1 --rp-name <rp> --storage-account st1 --target-resource-group RG-restore
 ```
 
@@ -10546,17 +12396,21 @@ az backup restore restore-disks -v rsv1 -g RG1 -c vm1 -i vm1 --rp-name <rp> --st
 - `--storage-account` — Storage account name or ID used by the command.
 - `--target-resource-group` — Resource group where the restored or target resources are placed.
 
-**Purpose:** List available backup recovery points.
+---
 
-```bash
+**Azure CLI — List available backup recovery points**
+
+```shell
 az backup recoverypoint list
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Restore VM disks from a selected backup recovery point.
+---
 
-```bash
+**Azure CLI — Restore VM disks from a selected backup recovery point**
+
+```shell
 az backup restore restore-disks --rp-name <rp> --storage-account st1 --target-resource-group RG2
 ```
 
@@ -10566,19 +12420,23 @@ az backup restore restore-disks --rp-name <rp> --storage-account st1 --target-re
 - `--storage-account` — Storage account name or ID used by the command.
 - `--target-resource-group` — Resource group where the restored or target resources are placed.
 
+---
+
 **PowerShell**
 
-**Purpose:** Change properties of a Recovery Services vault.
+**PowerShell — Change properties of a Recovery Services vault**
 
-```powershell
+```pwsh
 Set-AzRecoveryServicesBackupProperty -EnableCrossRegionRestore
 ```
 
 **Parameters:** `-EnableCrossRegionRestore` — Enable or disable restore in the paired secondary region when supported.
 
-**Purpose:** Get recovery points for the backup item and restore the selected point.
+---
 
-```powershell
+**PowerShell — Get recovery points for the backup item and restore the selected point**
+
+```pwsh
 $rp = Get-AzRecoveryServicesBackupRecoveryPoint -Item $item; Restore-AzRecoveryServicesBackupItem -RecoveryPoint $rp[0] -StorageAccountName st1 -StorageAccountResourceGroupName RG1 -TargetResourceGroupName RG-restore
 ```
 
@@ -10591,9 +12449,11 @@ $rp = Get-AzRecoveryServicesBackupRecoveryPoint -Item $item; Restore-AzRecoveryS
 - `-TargetResourceGroupName` — Resource group where the restored or target resources are placed.
 - `$rp[0]` — First recovery point in the retrieved collection.
 
-**Purpose:** Stop backup protection for an item.
+---
 
-```powershell
+**PowerShell — Stop backup protection for an item**
+
+```pwsh
 Disable-AzRecoveryServicesBackupProtection -Item $item [-RemoveRecoveryPoints -Force]
 ```
 
@@ -10603,33 +12463,41 @@ Disable-AzRecoveryServicesBackupProtection -Item $item [-RemoveRecoveryPoints -F
 - `-RemoveRecoveryPoints` — Delete existing backup recovery points when disabling protection.
 - `-Force` — Proceed without the normal confirmation prompt when supported.
 
-**Purpose:** List available backup recovery points for an item.
+---
 
-```powershell
+**PowerShell — List available backup recovery points for an item**
+
+```pwsh
 Get-AzRecoveryServicesBackupRecoveryPoint
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Restore a protected backup item from a recovery point.
+---
 
-```powershell
+**PowerShell — Restore a protected backup item from a recovery point**
+
+```pwsh
 Restore-AzRecoveryServicesBackupItem
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Stop backup protection for an item.
+---
 
-```powershell
+**PowerShell — Stop backup protection for an item**
+
+```pwsh
 Disable-AzRecoveryServicesBackupProtection [-RemoveRecoveryPoints]
 ```
 
 **Parameters:** `-RemoveRecoveryPoints` — Delete existing backup recovery points when disabling protection.
 
+---
+
 **Original Command Fragments**
 
-**Purpose:** Original parameter fragment for restore.
+**Parameter or command fragment — Specify that restored VM disks should be unmanaged disks**
 
 ```text
 -RestoreAsUnmanagedDisks
@@ -10637,7 +12505,9 @@ Disable-AzRecoveryServicesBackupProtection [-RemoveRecoveryPoints]
 
 **Parameters:** `-RestoreAsUnmanagedDisks` — Request restoration as unmanaged disks where supported.
 
-**Purpose:** Original parameter fragment for restore.
+---
+
+**Parameter or command fragment — Request restoration to a secondary region**
 
 ```text
 -RestoreToSecondaryRegion
@@ -10645,7 +12515,9 @@ Disable-AzRecoveryServicesBackupProtection [-RemoveRecoveryPoints]
 
 **Parameters:** `-RestoreToSecondaryRegion` — Restore backup data in the secondary region.
 
-**Purpose:** Original parameter fragment for restore.
+---
+
+**Parameter or command fragment — Select the original location as the restore destination**
 
 ```text
 --restore-mode OriginalLocation
@@ -10653,13 +12525,15 @@ Disable-AzRecoveryServicesBackupProtection [-RemoveRecoveryPoints]
 
 **Parameters:** `--restore-mode` — Where the backup is restored, such as the original location.
 
+---
+
 #### Policies
 
 **Azure CLI**
 
-**Purpose:** List backup policies in a Recovery Services vault.
+**Azure CLI — List backup policies in a Recovery Services vault**
 
-```bash
+```shell
 az backup policy list -v rsv1 -g RG1
 ```
 
@@ -10668,9 +12542,11 @@ az backup policy list -v rsv1 -g RG1
 - `-v` — Name of the Recovery Services vault.
 - `-g` — Name of the Azure resource group.
 
-**Purpose:** Create a backup policy in a Recovery Services vault.
+---
 
-```bash
+**Azure CLI — Create a backup policy in a Recovery Services vault**
+
+```shell
 az backup policy create -n p1 -v rsv1 -g RG1 --backup-management-type AzureIaasVM --policy @policy.json
 ```
 
@@ -10682,27 +12558,33 @@ az backup policy create -n p1 -v rsv1 -g RG1 --backup-management-type AzureIaasV
 - `--backup-management-type` — Type of backup workload.
 - `--policy` — JSON backup policy definition file.
 
-**Purpose:** Update a backup policy.
+---
 
-```bash
+**Azure CLI — Update a backup policy**
+
+```shell
 az backup policy set
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Get a backup protection policy.
+**PowerShell — Get a backup protection policy**
 
-```powershell
+```pwsh
 Get-AzRecoveryServicesBackupProtectionPolicy -Name DefaultPolicy
 ```
 
 **Parameters:** `-Name` — Name of the backup policy to retrieve.
 
-**Purpose:** Build the backup schedule and retention settings, then create a backup policy.
+---
 
-```powershell
+**PowerShell — Build the backup schedule and retention settings, then create a backup policy**
+
+```pwsh
 $sched = Get-AzRecoveryServicesBackupSchedulePolicyObject -WorkloadType AzureVM -PolicySubType Enhanced; $ret = Get-AzRecoveryServicesBackupRetentionPolicyObject -WorkloadType AzureVM; New-AzRecoveryServicesBackupProtectionPolicy -Name p1 -WorkloadType AzureVM -SchedulePolicy $sched -RetentionPolicy $ret
 ```
 
@@ -10714,13 +12596,15 @@ $sched = Get-AzRecoveryServicesBackupSchedulePolicyObject -WorkloadType AzureVM 
 - `-SchedulePolicy` — Backup schedule configuration object.
 - `-RetentionPolicy` — Backup retention policy object.
 
+---
+
 #### Protect VMs and Run On-demand Backups
 
 **Azure CLI**
 
-**Purpose:** Enable Azure Backup for a virtual machine.
+**Azure CLI — Enable Azure Backup for a virtual machine**
 
-```bash
+```shell
 az backup protection enable-for-vm -v rsv1 -g RG1 --vm vm1 --policy-name DefaultPolicy
 ```
 
@@ -10731,9 +12615,11 @@ az backup protection enable-for-vm -v rsv1 -g RG1 --vm vm1 --policy-name Default
 - `--vm` — Target virtual machine name or object.
 - `--policy-name` — Name of the backup policy or stored access policy.
 
-**Purpose:** Start an on-demand backup of a protected item.
+---
 
-```bash
+**Azure CLI — Start an on-demand backup of a protected item**
+
+```shell
 az backup protection backup-now -v rsv1 -g RG1 -c vm1 -i vm1 --backup-management-type AzureIaasVM --retain-until 31-12-2026
 ```
 
@@ -10746,27 +12632,33 @@ az backup protection backup-now -v rsv1 -g RG1 -c vm1 -i vm1 --backup-management
 - `--backup-management-type` — Type of backup workload.
 - `--retain-until` — Date until which the on-demand backup is kept.
 
-**Purpose:** Start an on-demand backup of a protected item.
+---
 
-```bash
+**Azure CLI — Start an on-demand backup of a protected item**
+
+```shell
 az backup protection backup-now
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Enable Azure Backup for a virtual machine.
+---
 
-```bash
+**Azure CLI — Enable Azure Backup for a virtual machine**
+
+```shell
 az backup protection enable-for-vm
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** Enable backup protection for a selected workload.
+**PowerShell — Enable Azure Backup for vm1 using the selected policy**
 
-```powershell
+```pwsh
 Enable-AzRecoveryServicesBackupProtection -Policy $pol -Name vm1 -ResourceGroupName RG1
 ```
 
@@ -10776,53 +12668,65 @@ Enable-AzRecoveryServicesBackupProtection -Policy $pol -Name vm1 -ResourceGroupN
 - `-Name` — Name of the virtual machine to protect.
 - `-ResourceGroupName` — Name of the Azure resource group.
 
-**Purpose:** Start an on-demand backup of a protected item.
+---
 
-```powershell
+**PowerShell — Start an on-demand backup of a protected item**
+
+```pwsh
 Backup-AzRecoveryServicesBackupItem -Item $item
 ```
 
 **Parameters:** `-Item` — Backup item object to protect, restore or manage.
 
-**Purpose:** Change properties of a Recovery Services vault.
+---
 
-```powershell
+**PowerShell — Change properties of a Recovery Services vault**
+
+```pwsh
 Set-AzRecoveryServicesBackupProperty -BackupStorageRedundancy GeoRedundant
 ```
 
 **Parameters:** `-BackupStorageRedundancy` — Redundancy option for backup storage, such as geo-redundant storage.
 
-**Purpose:** Start an on-demand backup of a protected item.
+---
 
-```powershell
+**PowerShell — Start an on-demand backup of a protected item**
+
+```pwsh
 Backup-AzRecoveryServicesBackupItem
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Enable backup protection for a selected workload.
+---
 
-```powershell
+**PowerShell — Enable backup protection for a selected workload**
+
+```pwsh
 Enable-AzRecoveryServicesBackupProtection
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Azure Files and MARS
 
 **Azure CLI**
 
-**Purpose:** Prepare access to files from a VM backup recovery point for file recovery.
+**Azure CLI — Prepare access to files from a VM backup recovery point for file recovery**
 
-```bash
+```shell
 az backup restore files mount-rp
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Enable Azure Backup for an Azure file share.
+---
 
-```bash
+**Azure CLI — Enable Azure Backup for an Azure file share**
+
+```shell
 az backup protection enable-for-azurefileshare -v rsv1 -g RG1 --storage-account st1 --azure-file-share share1 --policy-name p1
 ```
 
@@ -10834,11 +12738,13 @@ az backup protection enable-for-azurefileshare -v rsv1 -g RG1 --storage-account 
 - `--azure-file-share` — Name of the Azure file share.
 - `--policy-name` — Name of the backup policy or stored access policy.
 
+---
+
 **PowerShell**
 
-**Purpose:** Enable backup protection for a selected workload.
+**PowerShell — Enable Azure Backup for an Azure file share using the selected policy**
 
-```powershell
+```pwsh
 Enable-AzRecoveryServicesBackupProtection -WorkloadType AzureFiles -Name share1 -StorageAccountName st1 -Policy $pol
 ```
 
@@ -10849,13 +12755,15 @@ Enable-AzRecoveryServicesBackupProtection -WorkloadType AzureFiles -Name share1 
 - `-StorageAccountName` — Name of the storage account.
 - `-Policy` — Backup protection policy assigned to the workload.
 
+---
+
 #### Stop Protection and Manage Jobs
 
 **Azure CLI**
 
-**Purpose:** Stop backup protection for an item.
+**Azure CLI — Stop backup protection, optionally deleting backup data**
 
-```bash
+```shell
 az backup protection disable -v rsv1 -g RG1 -c vm1 -i vm1 [--delete-backup-data true]
 ```
 
@@ -10867,9 +12775,11 @@ az backup protection disable -v rsv1 -g RG1 -c vm1 -i vm1 [--delete-backup-data 
 - `-i` — Name of the protected backup item.
 - `--delete-backup-data` — Control whether backup data is deleted when protection stops.
 
-**Purpose:** List backup and restore jobs.
+---
 
-```bash
+**Azure CLI — List backup and restore jobs**
+
+```shell
 az backup job list -v rsv1 -g RG1 -o table
 ```
 
@@ -10879,79 +12789,97 @@ az backup job list -v rsv1 -g RG1 -o table
 - `-g` — Name of the Azure resource group.
 - `-o` — Output format, such as table, JSON or TSV.
 
-**Purpose:** Recover a soft-deleted backup item.
+---
 
-```bash
+**Azure CLI — Recover a soft-deleted backup item**
+
+```shell
 az backup protection undelete
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Stop backup protection for an item.
+---
 
-```bash
+**Azure CLI — Stop backup protection, optionally deleting backup data**
+
+```shell
 az backup protection disable [--delete-backup-data true]
 ```
 
 **Parameters:** `--delete-backup-data` — Control whether backup data is deleted when protection stops.
 
-**Purpose:** List backup and restore jobs.
+---
 
-```bash
+**Azure CLI — List backup and restore jobs**
+
+```shell
 az backup job list
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 **PowerShell**
 
-**Purpose:** List or retrieve backup and restore jobs.
+**PowerShell — List backup jobs that are currently in progress**
 
-```powershell
+```pwsh
 Get-AzRecoveryServicesBackupJob -Status InProgress
 ```
 
 **Parameters:** `-Status` — Filter backup jobs by their current status, or return VM runtime status.
 
-**Purpose:** Restore a soft-deleted backup item.
+---
 
-```powershell
+**PowerShell — Restore a soft-deleted backup item**
+
+```pwsh
 Undo-AzRecoveryServicesBackupItemDeletion
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** List or retrieve backup and restore jobs.
+---
 
-```powershell
+**PowerShell — List or retrieve backup and restore jobs**
+
+```pwsh
 Get-AzRecoveryServicesBackupJob
 ```
 
 **Parameters:** None shown in the source.
 
+---
+
 #### Site Recovery
 
 **PowerShell**
 
-**Purpose:** Create a Site Recovery fabric that represents the recovery infrastructure.
+**PowerShell — Create a Site Recovery fabric that represents the recovery infrastructure**
 
-```powershell
+```pwsh
 New-AzRecoveryServicesAsrFabric
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Map Site Recovery protection containers using a replication policy.
+---
 
-```powershell
+**PowerShell — Map Site Recovery protection containers using a replication policy**
+
+```pwsh
 New-AzRecoveryServicesAsrProtectionContainerMapping
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a replication policy for Azure Site Recovery.
+---
 
-```powershell
+**PowerShell — Create a Site Recovery policy with 24-hour recovery point retention and four-hour application-consistent snapshots**
+
+```pwsh
 New-AzRecoveryServicesAsrPolicy -AzureToAzure -RecoveryPointRetentionInHours 24 -ApplicationConsistentSnapshotFrequencyInHours 4
 ```
 
@@ -10961,49 +12889,61 @@ New-AzRecoveryServicesAsrPolicy -AzureToAzure -RecoveryPointRetentionInHours 24 
 - `-RecoveryPointRetentionInHours` — Number of hours to keep Site Recovery recovery points.
 - `-ApplicationConsistentSnapshotFrequencyInHours` — Time between application-consistent recovery snapshots, in hours.
 
-**Purpose:** Enable replication for a protected workload in Site Recovery.
+---
 
-```powershell
+**PowerShell — Enable replication for a protected workload in Site Recovery**
+
+```pwsh
 New-AzRecoveryServicesAsrReplicationProtectedItem
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Test Site Recovery failover without switching the production workload.
+---
 
-```powershell
+**PowerShell — Test Site Recovery failover without switching the production workload**
+
+```pwsh
 Start-AzRecoveryServicesAsrTestFailoverJob
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Start an unplanned failover using Azure Site Recovery.
+---
 
-```powershell
+**PowerShell — Start an unplanned failover using Azure Site Recovery**
+
+```pwsh
 Start-AzRecoveryServicesAsrUnplannedFailoverJob -Direction PrimaryToRecovery
 ```
 
 **Parameters:** `-Direction` — Direction in which Site Recovery failover will run.
 
-**Purpose:** Commit a successful Site Recovery failover.
+---
 
-```powershell
+**PowerShell — Commit a successful Site Recovery failover**
+
+```pwsh
 Start-AzRecoveryServicesAsrCommitFailoverJob
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Change the replication direction of a protected workload.
+---
 
-```powershell
+**PowerShell — Change the replication direction of a protected workload**
+
+```pwsh
 Update-AzRecoveryServicesAsrProtectionDirection
 ```
 
 **Parameters:** None shown in the source.
 
-**Purpose:** Create a replication policy for Azure Site Recovery.
+---
 
-```powershell
+**PowerShell — Create a Site Recovery policy with 24-hour recovery point retention**
+
+```pwsh
 New-AzRecoveryServicesAsrPolicy -AzureToAzure -RecoveryPointRetentionInHours 24
 ```
 
@@ -11012,10 +12952,14 @@ New-AzRecoveryServicesAsrPolicy -AzureToAzure -RecoveryPointRetentionInHours 24
 - `-AzureToAzure` — Use Azure-to-Azure disaster recovery.
 - `-RecoveryPointRetentionInHours` — Number of hours to keep Site Recovery recovery points.
 
-**Purpose:** Start an unplanned failover using Azure Site Recovery.
+---
 
-```powershell
+**PowerShell — Start an unplanned failover using Azure Site Recovery**
+
+```pwsh
 Start-AzRecoveryServicesAsrUnplannedFailoverJob
 ```
 
 **Parameters:** None shown in the source.
+
+---
