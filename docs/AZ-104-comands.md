@@ -1,6 +1,6 @@
-# AZ-104 — Commands
+# AZ-104 - Commands
 
-> Commands taken only from AZ-104-cheatsheets.pdf (67 pages).
+> Commands taken from AZ-104-cheatsheets.pdf (67 pages).
 
 
 ## Table of Contents
@@ -447,16 +447,6 @@ az rest --method post --url https://graph.microsoft.com/v1.0/invitations --body 
 ---
 
 **PowerShell**
-
-**PowerShell — Invite an external user to the tenant**
-
-```pwsh
-New-MgInvitation
-```
-
-**Parameters:** None shown in the source.
-
----
 
 **PowerShell — Invite an external user to the tenant**
 

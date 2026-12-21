@@ -1,0 +1,46 @@
+name: Fault Injection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: medicore-infrastructure
+  cancel-in-progress: false
+
+jobs:
+  inject-fault:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r fault-injection/requirements.txt
+
+      - name: Azure authentication
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Execute fault injector
+        run: python3 fault-injection/fault-injector.py
+
+      - name: Save experiment results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fault-injection-results
+          path: fault-injection/results/
+          retention-days: 30
