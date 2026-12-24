@@ -14,7 +14,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
 }
 
 resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: 'cd190b40-45fd-4f65-a997-e1eab4896cc1'
+  name: guid(keyVault.id, principalId, secretsUserRoleId)
   scope: keyVault
 
   properties: {

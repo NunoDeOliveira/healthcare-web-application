@@ -12,6 +12,7 @@ import argparse
 import getpass
 import os
 import uuid
+import sys
 
 import pyodbc
 
@@ -40,8 +41,10 @@ def main():
     server = os.environ["AZURE_SQL_SERVER"]
     database = os.environ["AZURE_SQL_DATABASE"]
     print(f"Database: {server}/{database}")
-    login = input("SQL administrator LOGIN (not Entra email): ").strip()
-    password = getpass.getpass("SQL administrator password: ")
+    login = "medicoreadmin"
+    password = getpass.getpass("SQL administrator password: ") if sys.stdin.isatty() else sys.stdin.readline().rstrip("\r\n")
+    if not password:
+        raise RuntimeError("Missing SQL administrator password")
     # Escape ODBC connection-string delimiter characters in administrator credentials.
     login_escaped = login.replace("}", "}}")
     password_escaped = password.replace("}", "}}")
@@ -68,6 +71,10 @@ def main():
         # For service principals and managed identities, the SID uses CLIENT ID (not object ID).
         client_id = uuid.UUID(args.client_id)
         sid = "0x" + client_id.bytes_le.hex()
+        if exists:
+            cur.execute("SELECT sid FROM sys.database_principals WHERE name=?", PRINCIPAL)
+            if bytes(cur.fetchone()[0]) != client_id.bytes_le:
+                raise RuntimeError("Existing SQL user has a different identity SID")
         if not exists:
             cur.execute(f"CREATE USER [{PRINCIPAL}] WITH SID = {sid}, TYPE = E")
             print(f"Created Entra database principal {PRINCIPAL}")

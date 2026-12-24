@@ -30,3 +30,15 @@ node_modules/
 .secrets/
 *.pfx
 *.pem
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Temporary backups
+*.bak
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example

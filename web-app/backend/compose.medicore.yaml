@@ -7,7 +7,7 @@ services:
     container_name: medicore-backend
     restart: unless-stopped
     environment:
-      AZURE_SQL_SERVER: sql-medicore-bf4d3048.database.windows.net
+      AZURE_SQL_SERVER: ${AZURE_SQL_SERVER:?Missing SQL server}
       AZURE_SQL_DATABASE: sqldb-medicore
       NO_PROXY: 169.254.169.254,localhost,127.0.0.1
       no_proxy: 169.254.169.254,localhost,127.0.0.1

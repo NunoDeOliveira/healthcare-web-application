@@ -1,6 +1,7 @@
 """Preview or delete only the MediCore workload resource groups."""
 
 import argparse
+import os
 import json
 import shlex
 import subprocess
@@ -43,11 +44,16 @@ def run():
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
 
-    account = json.loads(az('az account show --output json'))
-    if account['name'] != 'Azure for Students':
-        raise RuntimeError(f'Wrong subscription: {account["name"]}')
+    subscription = os.environ.get("SUSCRIP")
 
-    subscription = account['id']
+    if not subscription:
+        raise RuntimeError("Missing SUSCRIP variable.")
+
+    account = json.loads(az('az account show --output json'))
+
+    if account["id"] != subscription or account["state"] != "Enabled":
+        raise RuntimeError("Active subscription mismatch or disabled.")
+
     print(f'Azure subscription: {account["name"]}', flush=True)
 
     existing = []
@@ -106,14 +112,17 @@ def run():
     """
     active_parent = json.loads(az(command))
 
-    command = f"""
-    az deployment group list
-      --resource-group rg-medicore-app
-      --subscription {subscription}
-      --query "[?name=='deploy-app-service-plan' && (properties.provisioningState=='Running' || properties.provisioningState=='Accepted')].name"
-      --output json
-    """
-    active_child = json.loads(az(command)) if 'rg-medicore-app' in existing else []
+    active_child = []
+
+    for group in existing:
+        command = f"""
+        az deployment group list
+          --resource-group {group}
+          --subscription {subscription}
+          --query "[?properties.provisioningState=='Running' || properties.provisioningState=='Accepted'].name"
+          --output json
+        """
+        active_child.extend(json.loads(az(command)))
 
     if active_parent or active_child:
         raise RuntimeError('MediCore deployment is active. Deletion blocked.')
@@ -123,6 +132,8 @@ def run():
     #########################################################################################
 
     print('\nWARNING: All resources and data in these groups will be deleted.')
+    print("Azure SQL database and its data will be deleted.")
+    print("Protected foundation: rg-medicore-sec will be preserved.")
     print('Resource groups:', ', '.join(existing))
 
     confirmation = getpass('Enter your Azure subscription ID to confirm deletion: ').strip()

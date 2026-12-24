@@ -21,3 +21,5 @@ resource publicIPAddresses_public_ip_agw_name_resource 'Microsoft.Network/public
     }
   }
 }
+
+output publicIpId string = publicIPAddresses_public_ip_agw_name_resource.id

@@ -70,3 +70,18 @@ resource database 'Microsoft.Sql/servers/databases@2023-08-01' = if (deployDatab
     isLedgerOn: false
   }
 }
+
+param entraAdmin object
+
+resource entraAdministrator 'Microsoft.Sql/servers/administrators@2023-08-01' = {
+  parent: servers_sql_medicore_name_resource
+  name: 'ActiveDirectory'
+  properties: {
+    administratorType: 'ActiveDirectory'
+    login: entraAdmin.login
+    sid: entraAdmin.sid
+    tenantId: entraAdmin.tenantId
+  }
+}
+
+output sqlServerId string = servers_sql_medicore_name_resource.id

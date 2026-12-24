@@ -23,6 +23,14 @@ param managedIdentityId string
 @description('Key Vault secret URI for the TLS certificate')
 param certificateSecretId string
 
+param sshSourceCidr string
+param sshPublicKey string
+param appServiceSku string
+param frontendName string
+param sqlServerName string
+param keyVaultName string
+param sqlEntraAdmin object
+
 // Tags parameters
 param tagResourceGroup object = {
   Project: 'p01-web'
@@ -81,6 +89,9 @@ module nsgPe './networking/nsg-pe.bicep' = {
 module nsgBackend './networking/nsg-backend.bicep' = {
   name: 'deploy-nsg-backend'
   scope: rgNetwork
+  params: {
+    sshSourceCidr: sshSourceCidr
+  }
 }
 
 //=======================================//
@@ -141,10 +152,11 @@ module publicIpAgw './networking/public-ip-agw.bicep' = {
 
 // Resource group created previously
 // The F1 plan is created by the workload, not referenced as 'existing'.
-module appServicePlanF1 './application/app-service-plan-f1.bicep' = {
+module appServicePlanF1 './application/app-service-plan.bicep' = {
   name: 'deploy-app-service-plan-f1'
   scope: rgApp
   params: {
+    appServiceSku: appServiceSku
     location: resourceGroupLocation
   }
 }
@@ -154,70 +166,12 @@ module frontend './application/app-service-frontend.bicep' = {
   name: 'deploy-medicore-frontend'
   scope: rgApp
   params: {
-    appName: 'medicore-frontend'
+    appName: frontendName
     location: resourceGroupLocation
     appServicePlanId: appServicePlanF1.outputs.appServicePlanId
   }
 }
 
-/*
-//=======================================//
-// Security - Azure Key Vault
-//=======================================//
-
-module keyVault '../foundation/security/key-vault.bicep' = {
-  name: 'deploy-medicore-key-vault'
-  scope: rgSecurity
-
-  params: {
-    keyVaultName: 'kv-medicarecore'
-    location: resourceGroupLocation
-  }
-}
-*/
-
-/*
-//=======================================//
-// Application - App Service Plan
-//=======================================//
-
-module appServicePlan './application/app-service-plan.bicep' = {
-  name: 'deploy-app-service-plan'
-  scope: rgApp
-
-  params: {
-    location: resourceGroupLocation
-  }
-}
-
-//=======================================//
-// Application - Frontend
-//=======================================//
-
-module frontend './application/app-service-frontend.bicep' = {
-  name: 'deploy-medicore-frontend'
-  scope: rgApp
-
-  dependsOn: [
-    appServicePlan
-    vnet
-  ]
-}
-
-//=======================================//
-// Application - Backend
-//=======================================//
-
-module backend './application/app-service-backend.bicep' = {
-  name: 'deploy-medicore-backend'
-  scope: rgApp
-
-  dependsOn: [
-    appServicePlan
-    vnet
-  ]
-} 
-*/
 
 //=======================================//
 // Application - Azure SQL Database
@@ -230,6 +184,8 @@ module azureSql './application/azure-sql.bicep' = if (deploySql) {
   params: {
     location: resourceGroupLocation
     administratorPassword: sqlAdminPassword
+    servers_sql_medicore_name: sqlServerName
+    entraAdmin: sqlEntraAdmin
   }
 }
 
@@ -241,7 +197,12 @@ module azureSql './application/azure-sql.bicep' = if (deploySql) {
 
 module peDb './networking/pe-db.bicep' = if (deploySql) {
   name: 'deploy-pe-db'
+
+
   scope: rgNetwork
+  params: {
+    servers_sql_medicore_externalid: azureSql!.outputs.sqlServerId
+  }
 
   dependsOn: [
     vnet
@@ -265,7 +226,7 @@ module peKv './networking/pe-kv.bicep' = {
   params: {
     privateEndpointName: 'pe-kv'
     location: resourceGroupLocation
-    keyVaultName: 'kv-medicarecore'
+    keyVaultName: keyVaultName
     keyVaultResourceGroup: rgSecurity.name
     vnetName: 'medicore-vnet'
     subnetName: 'pe-subnet'
@@ -291,6 +252,9 @@ module applicationGateway './networking/app-gw.bicep' = {
     managedIdentityId: managedIdentityId
     certificateSecretId: certificateSecretId
     frontendFqdn: frontend.outputs.frontendFqdn
+    virtualNetworks_medicore_vnet_externalid: vnet.outputs.vnetId
+    publicIPAddresses_public_ip_agw_externalid: publicIpAgw.outputs.publicIpId
+    backendPrivateIp: backendNic.outputs.privateIpAddress
   }
 
   dependsOn: [
@@ -301,4 +265,25 @@ module applicationGateway './networking/app-gw.bicep' = {
     frontend
     peKv
   ]
+}
+
+// Backend network interface
+module backendNic './application/nic-backend.bicep' = {
+  name: 'deploy-backend-nic'
+  scope: rgApp
+  params: {
+    location: resourceGroupLocation
+    subnetId: vnet.outputs.backendSubnetId
+  }
+}
+
+// Backend virtual machine
+module backendVm './application/vm-backend.bicep' = {
+  name: 'deploy-backend-vm'
+  scope: rgApp
+  params: {
+    location: resourceGroupLocation
+    backendNicId: backendNic.outputs.nicId
+    sshPublicKey: sshPublicKey
+  }
 }

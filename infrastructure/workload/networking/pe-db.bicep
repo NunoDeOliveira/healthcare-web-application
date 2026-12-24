@@ -1,6 +1,6 @@
 param privateEndpoints_pe_db_name string = 'pe-db'
 
-param servers_sql_medicore_externalid string = '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-medicore-app/providers/Microsoft.Sql/servers/sql-medicore-bf4d3048'
+param servers_sql_medicore_externalid string
 
 param virtualNetworks_medicore_vnet_externalid string = '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-medicore-net/providers/Microsoft.Network/virtualNetworks/medicore-vnet'
 

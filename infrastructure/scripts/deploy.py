@@ -4,9 +4,15 @@ import argparse
 import json
 import os
 import shlex
+import shutil
+import socket
+import ssl
+import urllib.parse
+import urllib.request
 import subprocess
 import sys
 import time
+import ipaddress
 from getpass import getpass
 from pathlib import Path
 
@@ -17,12 +23,22 @@ from pathlib import Path
 
 PARAMETERS = Path(__file__).resolve().parents[1] / 'parameters/workload.bicepparam'
 PARENT = 'medicore-workload'
-CHILD = 'deploy-app-service-plan'
+CHILD = 'deploy-app-service-plan-f1'
 GROUP = 'rg-medicore-app'
 ACTIVE = ('Running', 'Accepted')
 FINISHED = ('Succeeded', 'Failed', 'Canceled')
 POLL_SECONDS = 30
 MAX_FAILURES = 3
+
+# Permanent Foundation resources and public DNS configuration.
+FOUNDATION_IDENTITY_RG = 'rg-medicore-sec'
+FOUNDATION_IDENTITY_NAME = 'id-app-gw-kv'
+KV_NAME = os.environ.get("KV_NAME")
+CERT_SECRET_ID = f"https://{KV_NAME}.vault.azure.net/secrets/cert-medicorecare"
+DOMAIN = 'medicorecare.duckdns.org'
+PUBLIC_IP_RG = 'rg-medicore-net'
+PUBLIC_IP_NAME = 'public-ip-agw'
+TOKEN_FILE = Path.home() / '.config/medicore/duckdns-token'
 
 
 #####################################################################
@@ -30,8 +46,13 @@ MAX_FAILURES = 3
 #####################################################################
 
 def az(command, missing_ok=False):
+    args = shlex.split(command)
+
+    if args[1] != "account" and "--subscription" not in args:
+        args.extend(["--subscription", os.environ["SUSCRIP"]])
+
     result = subprocess.run(
-        shlex.split(command),
+        args,
         capture_output=True,
         text=True
     )
@@ -46,6 +67,104 @@ def az(command, missing_ok=False):
         raise RuntimeError(result.stderr.strip() or 'Azure CLI command failed.')
 
     return json.loads(result.stdout) if result.stdout.strip() else {}
+
+
+############################################################
+# Foundation references and DNS/TLS post-deployment checks
+############################################################
+
+def foundation_parameters(environment):
+    # The user-assigned managed identity is retained in Foundation.
+    identity = az(
+        f'az identity show -g {FOUNDATION_IDENTITY_RG} -n {FOUNDATION_IDENTITY_NAME} '
+        '--query id --output json'
+    )
+    if not identity:
+        raise RuntimeError('Foundation managed identity not found.')
+    environment['MEDICORE_MANAGED_IDENTITY_ID'] = identity
+    environment['MEDICORE_CERTIFICATE_SECRET_ID'] = CERT_SECRET_ID
+    print(f'Foundation identity: {FOUNDATION_IDENTITY_NAME}', flush=True)
+    print(f'Certificate secret: {CERT_SECRET_ID}', flush=True)
+
+
+def require_duckdns_token():
+    if not TOKEN_FILE.is_file():
+        raise RuntimeError(f'Missing DuckDNS token file: {TOKEN_FILE}')
+    token = TOKEN_FILE.read_text().strip()
+    if not token:
+        raise RuntimeError(f'Empty DuckDNS token file: {TOKEN_FILE}')
+    return token
+
+
+def update_duckdns(ip, token):
+    query = urllib.parse.urlencode({
+        'domains': 'medicorecare', 'token': token, 'ip': ip,
+    })
+    url = 'https://www.duckdns.org/update?' + query
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            reply = response.read().decode('ascii', errors='replace').strip()
+    except OSError as error:
+        raise RuntimeError(f'DuckDNS request failed: {error}') from error
+    if reply != 'OK':
+        raise RuntimeError(f'DuckDNS returned {reply!r}; check account, domain and token.')
+    print(f'DuckDNS: {DOMAIN} -> {ip} (OK)', flush=True)
+
+
+def validate_dns(ip):
+    # Public resolvers can lag briefly after DuckDNS returns OK.
+    for attempt in range(12):
+        if shutil.which('dig'):
+            resolved = []
+            for nameserver in ('1.1.1.1', '8.8.8.8'):
+                check = subprocess.run(
+                    ['dig', '+short', 'A', DOMAIN, '@' + nameserver],
+                    capture_output=True, text=True, timeout=10,
+                )
+                resolved.append(set(check.stdout.split()) if check.returncode == 0 else set())
+            match = all(ip in records for records in resolved)
+        else:
+            try:
+                match = ip in socket.gethostbyname_ex(DOMAIN)[2]
+            except OSError:
+                match = False
+        if match:
+            print(f'DNS: {DOMAIN} resolves to {ip}', flush=True)
+            return
+        print(f'DNS propagation not finished ({attempt + 1}/12)', flush=True)
+        time.sleep(10)
+    raise RuntimeError('DNS still does not resolve to the new gateway IP.')
+
+
+def validate_tls(ip):
+    # Connect to the new gateway IP with SNI and full CA/hostname validation.
+    context = ssl.create_default_context()
+    for attempt in range(12):
+        try:
+            with socket.create_connection((ip, 443), timeout=12) as connection:
+                with context.wrap_socket(connection, server_hostname=DOMAIN) as tls:
+                    print(f'TLS: certificate valid for {DOMAIN}; {tls.version()}', flush=True)
+                    return
+        except (OSError, ssl.SSLError) as error:
+            print(f'TLS not ready ({attempt + 1}/12): {error}', flush=True)
+            time.sleep(10)
+    raise RuntimeError('HTTPS listener did not present a valid certificate for the domain.')
+
+
+def post_deploy():
+    token = require_duckdns_token()
+    ip = az(
+        f'az network public-ip show -g {PUBLIC_IP_RG} -n {PUBLIC_IP_NAME} '
+        '--query ipAddress --output json'
+    )
+    if not isinstance(ip, str) or not ip.strip():
+        raise RuntimeError('Application Gateway public IP is not available.')
+    print(f'Application Gateway public IP: {ip}', flush=True)
+    update_duckdns(ip, token)
+    validate_dns(ip)
+    validate_tls(ip)
+    print('DNS + TLS validation passed.', flush=True)
+    print('Backend health and /api/centers require the VM and FastAPI running.', flush=True)
 
 
 ############################################################
@@ -257,28 +376,106 @@ def monitor(subscription, started_new=False):
 # Validate subscription and preview the deployment
 ##########################################################################################################
 
+def prepare_foundation(subscription, execute):
+    exists = az(
+        f"az group exists --name {FOUNDATION_IDENTITY_RG} "
+        f"--subscription {subscription} --output json"
+    )
+
+    if exists:
+        print("Foundation group already exists. Verify existing resources.")
+        return 0
+
+    template = PARAMETERS.parents[1] / "foundation/security-main.bicep"
+
+    command = [
+        "az", "deployment", "sub",
+        "create" if execute else "what-if",
+        "--subscription", subscription,
+        "--location", "spaincentral",
+        "--template-file", str(template),
+        "--parameters", f"keyVaultName={KV_NAME}"
+    ]
+
+    if execute:
+        if input("Type DEPLOY FOUNDATION: ") != "DEPLOY FOUNDATION":
+            return 1
+
+    subprocess.run(command, check=True)
+    return 0
+
+
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--prepare-foundation', action='store_true')
     args = parser.parse_args()
 
     if not PARAMETERS.is_file():
         raise RuntimeError(f'Missing parameter file: {PARAMETERS}')
 
-    account = az('az account show --output json')
-    if account['name'] != 'Azure for Students':
-        raise RuntimeError(f'Wrong subscription: {account["name"]}')
+    subscription = os.environ.get("SUSCRIP")
+    sku = os.environ.get("APP_SERV")
 
-    subscription = account['id']
-    print('Subscription: Azure for Students', flush=True)
+    if not subscription:
+        raise RuntimeError("Missing SUSCRIP variable.")
+
+    if sku not in ("F1", "B1"):
+        raise RuntimeError("APP_SERV must be F1 or B1.")
+
+    account = az('az account show --output json')
+
+    if account["id"] != subscription or account["state"] != "Enabled":
+        raise RuntimeError("Active subscription mismatch or disabled.")
+
+    print(f'Subscription: {account["name"]}', flush=True)
+    print(f'App Service SKU: {sku}', flush=True)
 
     environment = os.environ.copy()
+    if not KV_NAME:
+        raise RuntimeError("Missing KV_NAME variable.")
+
+    if args.prepare_foundation:
+        return prepare_foundation(subscription, args.execute)
+
+    foundation_parameters(environment)
+    admin = az(
+        "az ad signed-in-user show "
+        "--query '{login:userPrincipalName,sid:id}' --output json"
+    )
+
+    admin["tenantId"] = account["tenantId"]
+
+    if not all(admin.get(k) for k in ("login", "sid", "tenantId")):
+        raise RuntimeError("Invalid Entra administrator configuration.")
+
+    environment["MEDICORE_SQL_ENTRA_ADMIN"] = json.dumps(admin)
+    print(f'SQL Entra administrator: {admin["login"]}', flush=True)
+
+    ssh_key = Path.home() / ".ssh/id_ed25519_medicore.pub"
+    if not ssh_key.is_file():
+        raise RuntimeError(f"Missing SSH public key: {ssh_key}")
+    environment["MEDICORE_SSH_PUBLIC_KEY"] = ssh_key.read_text().strip()
+
+    public_ip = urllib.request.urlopen(
+        'https://api.ipify.org',
+        timeout=10
+    ).read().decode().strip()
+
+    environment['MEDICORE_SSH_CIDR'] = (
+        f'{ipaddress.IPv4Address(public_ip)}/32'
+    )
+    print('SSH source:', environment['MEDICORE_SSH_CIDR'])
+
     if args.execute:
-        password = getpass('Azure SQL administrator password: ')
-        if not password:
-            raise RuntimeError('SQL administrator password cannot be empty.')
-        environment['MEDICORE_SQL_ADMIN_PASSWORD'] = password
-        del password
+        require_duckdns_token()
+
+    password = getpass('Azure SQL administrator password: ')
+    if not password:
+        raise RuntimeError('SQL administrator password cannot be empty.')
+
+    environment['MEDICORE_SQL_ADMIN_PASSWORD'] = password
+    del password
 
     command = f"""
     az deployment sub what-if
@@ -322,7 +519,14 @@ def run():
         subprocess.run(shlex.split(command), check=True, env=environment)
         started_new = True
 
-    return monitor(subscription, started_new)
+    result = monitor(subscription, started_new)
+    if result == 0:
+        subprocess.run(["bash", str(Path(__file__).with_name("deploy-backend.sh"))], check=True, env=environment)
+        subprocess.run(["bash", str(Path(__file__).with_name("deploy-frontend.sh"))], check=True)
+        print('\nPOST-DEPLOY: DuckDNS and TLS', flush=True)
+        post_deploy()
+        subprocess.run([sys.executable, str(Path(__file__).with_name("test-deployment.py"))], check=True)
+    return result
 
 
 #################################################################################################

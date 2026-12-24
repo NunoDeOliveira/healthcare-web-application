@@ -2,10 +2,10 @@
 param applicationGateways_app_gw_name string = 'app-gw'
 
 @description('Existing virtual network resource ID')
-param virtualNetworks_medicore_vnet_externalid string = '/subscriptions/6de510f8-831e-4c02-9f58-a3b95d33fae1/resourceGroups/rg-medicore-net/providers/Microsoft.Network/virtualNetworks/medicore-vnet'
+param virtualNetworks_medicore_vnet_externalid string
 
 @description('Existing public IP resource ID')
-param publicIPAddresses_public_ip_agw_externalid string = '/subscriptions/6de510f8-831e-4c02-9f58-a3b95d33fae1/resourceGroups/rg-medicore-net/providers/Microsoft.Network/publicIPAddresses/public-ip-agw'
+param publicIPAddresses_public_ip_agw_externalid string
 
 @description('Resource ID of the user-assigned managed identity')
 param managedIdentityId string
@@ -160,6 +160,9 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
           validateCertChainAndExpiry: true
           validateSNI: true
           requestTimeout: 20
+          probe: {
+            id: '${appGwId}/probes/probe-backend'
+          }
         }
       }
     ]
@@ -272,8 +275,26 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
 
     routingRules: []
 
-    // Custom probes will be configured after App Services deployment.
-    probes: []
+    // Health probe for the FastAPI backend.
+    probes: [
+      {
+        name: 'probe-backend'
+        id: '${appGwId}/probes/probe-backend'
+        properties: {
+          protocol: 'Http'
+          host: backendPrivateIp
+          path: '/health'
+          interval: 30
+          timeout: 20
+          unhealthyThreshold: 3
+          match: {
+            statusCodes: [
+              '200-399'
+            ]
+          }
+        }
+      }
+    ]
 
     rewriteRuleSets: []
 

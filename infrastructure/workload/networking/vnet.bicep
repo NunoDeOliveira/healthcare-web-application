@@ -124,3 +124,7 @@ resource medicoreVnet 'Microsoft.Network/virtualNetworks@2025-09-01' = {
     enableDdosProtection: false
   }
 }
+
+output backendSubnetId string = '${medicoreVnet.id}/subnets/backend-subnet'
+
+output vnetId string = medicoreVnet.id

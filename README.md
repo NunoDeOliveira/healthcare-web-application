@@ -23,13 +23,13 @@ Booking an appointment involves multiple network connections, protocols, and ser
 
 ### 1.3 Design Requirements
 
-- **Hosting:** Azure App Service for the frontend and backend, and Azure SQL Database for data storage.
+- **Hosting:** Azure App Service for the frontend, an Virtual Machine running the backend, and Azure SQL Database for data storage.
 - **Networking:** Provide DNS resolution, private connectivity, network segmentation and TLS encryption to protect communications and limit public exposure.
 - **Observability:** Centralise logs, metrics and distributed traces using Azure Monitor, Application Insights, OpenTelemetry and Log Analytics to support incident detection and diagnosis.
 - **Security and Governance:** Control access and administrative operations using Microsoft Entra ID, RBAC, Managed Identities, Azure Policy and Resource Locks.
 
 > **Note:** The infrastructure will be managed using the Azure portal and Azure CLI.
-> Azure configurations will be exported to Bicep templates, allowing resources to be deployed when needed and removed when not in use to reduce costs.
+> Infrastructure provisioning, application deployment and resource deletion are automated using Bicep, Python, Bash and Azure CLI to reduce operational effort and cloud costs.
 > Application updates will be deployed using CI/CD pipelines.
 
 ---
@@ -50,6 +50,7 @@ The architecture uses a Virtual Network (VNet) with four separate subnets:
 
 > This architecture is adapted from Microsoft's [Baseline web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
 > For more details about how subnets segmentation, check [Healthcare Web Networking](./docs/healthcare-web-networking.md) 
+> For further details, see [Deployment Automation](./docs/how-automate-deployment.md).
 
 
 ---
@@ -94,7 +95,7 @@ Apply additional security and governance controls and repeat selected fault inje
 - Azure CLI authentication (`az login`)
 - Required Azure RBAC permissions
 
-### Deployment
+### Deployment of MediCore infrastructure
 
 From root directory of project execute: 
 
@@ -107,10 +108,10 @@ If there are not errors. Deploy the infrastructure.
 python3 infrastructure/scripts/deploy.py --execute
 ```
 
-### Destroy infrastructure
+### Destroy MediCore infrastructure
 
 ```bash
-python3 infrastructure/scripts/destroy.py
+python3 infrastructure/scripts/destroy.py --execute
 ```
 
 
