@@ -14,12 +14,15 @@ param managedIdentityId string
 @secure()
 param certificateSecretId string
 
+@description('Default hostname of the frontend App Service')
+param frontendFqdn string
+
+@description('Private IP of the backend VM')
+param backendPrivateIp string = '10.0.1.84'
+
 // Application Gateway resource ID.
 // Using resourceId() avoids referencing the resource from its own declaration.
-var appGwId = resourceId(
-  'Microsoft.Network/applicationGateways',
-  applicationGateways_app_gw_name
-)
+var appGwId = resourceId('Microsoft.Network/applicationGateways', applicationGateways_app_gw_name)
 
 resource applicationGateways_app_gw_name_resource 'Microsoft.Network/applicationGateways@2025-09-01' = {
   name: applicationGateways_app_gw_name
@@ -40,7 +43,6 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
   }
 
   properties: {
-
     sku: {
       name: 'Standard_v2'
       tier: 'Standard_v2'
@@ -111,7 +113,7 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
         properties: {
           backendAddresses: [
             {
-              fqdn: 'medicore-frontend.azurewebsites.net'
+              fqdn: frontendFqdn
             }
           ]
         }
@@ -122,7 +124,7 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
         properties: {
           backendAddresses: [
             {
-              fqdn: 'medicore-backend.azurewebsites.net'
+              ipAddress: backendPrivateIp
             }
           ]
         }
@@ -150,10 +152,10 @@ resource applicationGateways_app_gw_name_resource 'Microsoft.Network/application
         name: 'settings-backend'
         id: '${appGwId}/backendHttpSettingsCollection/settings-backend'
         properties: {
-          port: 443
-          protocol: 'Https'
+          port: 80
+          protocol: 'Http'
           cookieBasedAffinity: 'Disabled'
-          pickHostNameFromBackendAddress: true
+          pickHostNameFromBackendAddress: false
           dedicatedBackendConnection: false
           validateCertChainAndExpiry: true
           validateSNI: true

@@ -29,9 +29,24 @@ resource networkSecurityGroups_nsg_pe_name_resource 'Microsoft.Network/networkSe
           protocol: 'Tcp'
           sourcePortRange: '*'
           destinationPortRange: '1433'
-          sourceAddressPrefix: '10.0.1.0/26'
+          sourceAddressPrefix: '10.0.1.80/28'
           destinationAddressPrefix: '*'
           description: 'Allow backend subnet to access Azure SQL private endpoint'
+        }
+      }
+
+      {
+        name: 'Allow-Backend-KeyVault'
+        properties: {
+          priority: 120
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Tcp'
+          sourcePortRange: '*'
+          destinationPortRange: '443'
+          sourceAddressPrefix: '10.0.1.80/28'
+          destinationAddressPrefix: '*'
+          description: 'Allow backend subnet to access Key Vault'
         }
       }
     ]

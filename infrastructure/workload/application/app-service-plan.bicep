@@ -26,3 +26,5 @@ resource serverfarms_asp_medicore_app_name_resource 'Microsoft.Web/serverfarms@2
     asyncScalingEnabled: false
   }
 }
+
+output appServicePlanId string = serverfarms_asp_medicore_app_name_resource.id

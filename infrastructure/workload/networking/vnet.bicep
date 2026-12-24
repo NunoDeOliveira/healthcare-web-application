@@ -4,7 +4,7 @@ param location string = 'spaincentral'
 param nsgAppGwName string = 'nsg-app-gw'
 param nsgAppIntName string = 'nsg-app-int'
 param nsgPeName string = 'nsg-pe'
-param nsgDiagName string = 'nsg-diag'
+param nsgBackendName string = 'nsg-backend'
 
 // Reference existing Network Security Groups
 resource nsgAppGw 'Microsoft.Network/networkSecurityGroups@2025-09-01' existing = {
@@ -19,8 +19,8 @@ resource nsgPe 'Microsoft.Network/networkSecurityGroups@2025-09-01' existing = {
   name: nsgPeName
 }
 
-resource nsgDiag 'Microsoft.Network/networkSecurityGroups@2025-09-01' existing = {
-  name: nsgDiagName
+resource nsgBackend 'Microsoft.Network/networkSecurityGroups@2025-09-01' existing = {
+  name: nsgBackendName
 }
 
 // Virtual Network
@@ -38,7 +38,7 @@ resource medicoreVnet 'Microsoft.Network/virtualNetworks@2025-09-01' = {
   properties: {
     addressSpace: {
       addressPrefixes: [
-        '10.0.0.0/16'
+        '10.0.0.0/23'
       ]
     }
 
@@ -92,7 +92,7 @@ resource medicoreVnet 'Microsoft.Network/virtualNetworks@2025-09-01' = {
         name: 'pe-subnet'
         properties: {
           addressPrefixes: [
-            '10.0.1.64/27'
+            '10.0.1.64/28'
           ]
           networkSecurityGroup: {
             id: nsgPe.id
@@ -104,13 +104,13 @@ resource medicoreVnet 'Microsoft.Network/virtualNetworks@2025-09-01' = {
         }
       }
       {
-        name: 'diag-subnet'
+        name: 'backend-subnet'
         properties: {
           addressPrefixes: [
-            '10.0.1.96/28'
+            '10.0.1.80/28'
           ]
           networkSecurityGroup: {
-            id: nsgDiag.id
+            id: nsgBackend.id
           }
           delegations: []
           privateEndpointNetworkPolicies: 'Disabled'

@@ -31,7 +31,6 @@ param tagResourceGroup object = {
   CostCenter: 'IT-001'
 }
 
-
 //=======================================//
 // Resource Groups
 //=======================================//
@@ -79,8 +78,8 @@ module nsgPe './networking/nsg-pe.bicep' = {
   scope: rgNetwork
 }
 
-module nsgDiag './networking/nsg-diag.bicep' = {
-  name: 'deploy-nsg-diag'
+module nsgBackend './networking/nsg-backend.bicep' = {
+  name: 'deploy-nsg-backend'
   scope: rgNetwork
 }
 
@@ -100,7 +99,7 @@ module vnet './networking/vnet.bicep' = {
     nsgAppGw
     nsgAppInt
     nsgPe
-    nsgDiag
+    nsgBackend
   ]
 }
 
@@ -126,7 +125,6 @@ module privateDnsSql './networking/private-dns-sql.bicep' = {
   ]
 }
 
-
 //=======================================//
 // Networking - Public IP
 //=======================================//
@@ -136,49 +134,31 @@ module publicIpAgw './networking/public-ip-agw.bicep' = {
   scope: rgNetwork
 }
 
-
 /////////////////////////////////////////////////
 //=======================================//
-// Application - App Services F1
+// Application - Frontend F1
 //=======================================//
 
 // Resource group created previously
-resource rgAppF1 'Microsoft.Resources/resourceGroups@2025-04-01' existing = {
-  name: 'rg-medicarecore-app'
+// The F1 plan is created by the workload, not referenced as 'existing'.
+module appServicePlanF1 './application/app-service-plan-f1.bicep' = {
+  name: 'deploy-app-service-plan-f1'
+  scope: rgApp
+  params: {
+    location: resourceGroupLocation
+  }
 }
 
-// Existing Linux F1 App Service Plan
-resource planF1 'Microsoft.Web/serverfarms@2024-11-01' existing = {
-  name: 'ASP-rgmedicarecoreapp-91fa'
-  scope: rgAppF1
-}
-
-// Frontend F1
-module frontendF1 './application2/frontend-f1.bicep' = {
-  name: 'deploy-medicore-frontend-f1'
-  scope: rgAppF1
-
+// Use the reusable frontend module (no old Plan ID or generated hostnames).
+module frontend './application/app-service-frontend.bicep' = {
+  name: 'deploy-medicore-frontend'
+  scope: rgApp
   params: {
     appName: 'medicore-frontend'
     location: resourceGroupLocation
-    appServicePlanId: planF1.id
+    appServicePlanId: appServicePlanF1.outputs.appServicePlanId
   }
 }
-
-// Backend F1
-module backendF1 './application2/backend-f1.bicep' = {
-  name: 'deploy-medicore-backend-f1'
-  scope: rgAppF1
-
-  params: {
-    appName: 'medicore-backend'
-    location: resourceGroupLocation
-    appServicePlanId: planF1.id
-  }
-}
-////////////////////////////////////////////////////
-
-
 
 /*
 //=======================================//
@@ -253,30 +233,11 @@ module azureSql './application/azure-sql.bicep' = if (deploySql) {
   }
 }
 
-
 //===========================================//
 // Networking - Private endpoints
 //============================================//
 
-module peFrontend './networking/pe-frontend.bicep' = {
-  name: 'deploy-pe-frontend'
-  scope: rgNetwork
-  dependsOn: [
-    vnet
-    frontend
-    privateDns
-  ]
-}
-
-module peBackend './networking/pe-backend.bicep' = {
-  name: 'deploy-pe-backend'
-  scope: rgNetwork
-  dependsOn: [
-    vnet
-    backend
-    privateDns
-  ]
-}
+// peFrontend disabled: F1 does not support App Service Private Endpoint.
 
 module peDb './networking/pe-db.bicep' = if (deploySql) {
   name: 'deploy-pe-db'
@@ -286,6 +247,14 @@ module peDb './networking/pe-db.bicep' = if (deploySql) {
     vnet
     azureSql
     privateDnsSql
+  ]
+}
+
+module privateDnsKv './networking/private-dns-kv.bicep' = {
+  name: 'deploy-private-dns-kv'
+  scope: rgNetwork
+  dependsOn: [
+    vnet
   ]
 }
 
@@ -305,10 +274,10 @@ module peKv './networking/pe-kv.bicep' = {
 
   dependsOn: [
     vnet
-    keyVault
+    privateDnsKv
+    //keyVault
   ]
 }
-
 
 //=======================================//
 // Networking - Application Gateway
@@ -321,6 +290,7 @@ module applicationGateway './networking/app-gw.bicep' = {
   params: {
     managedIdentityId: managedIdentityId
     certificateSecretId: certificateSecretId
+    frontendFqdn: frontend.outputs.frontendFqdn
   }
 
   dependsOn: [
@@ -328,14 +298,7 @@ module applicationGateway './networking/app-gw.bicep' = {
     publicIpAgw
     //peFrontend
     //peBackend
-    frontendF1
-    backendF1
+    frontend
     peKv
   ]
 }
-
-
-
-
-
-

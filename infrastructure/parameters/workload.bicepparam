@@ -7,6 +7,8 @@ param rgNetworkName = 'rg-medicore-net'
 param rgMonitorName = 'rg-medicore-monitor'
 param deploySql = true
 param sqlAdminPassword = readEnvironmentVariable('MEDICORE_SQL_ADMIN_PASSWORD', '')
+param managedIdentityId = readEnvironmentVariable('MEDICORE_MANAGED_IDENTITY_ID')
+param certificateSecretId = readEnvironmentVariable('MEDICORE_CERTIFICATE_SECRET_ID')
 
 // Set true only once app-service-plan.bicep has been integrated into main.bicep.
 

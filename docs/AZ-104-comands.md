@@ -12953,3 +12953,11 @@ Start-AzRecoveryServicesAsrUnplannedFailoverJob
 **Parameters:** None shown in the source.
 
 ---
+
+**Format the bicep code**
+
+```shell
+az bicep format --file nsg-pe.bicep
+```
+
+

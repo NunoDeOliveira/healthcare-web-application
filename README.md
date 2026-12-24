@@ -39,7 +39,7 @@ Booking an appointment involves multiple network connections, protocols, and ser
 
 ![MediCore Health - Azure Architecture](./docs/medicore-web.png)
 
-> MediCore Health architecture on Microsoft Azure.
+       *MediCore Health architecture on Microsoft Azure.*
 
 The architecture uses a Virtual Network (VNet) with four separate subnets:
 
@@ -48,7 +48,9 @@ The architecture uses a Virtual Network (VNet) with four separate subnets:
 - **pe-subnet:** Provides private access to App Services, Azure SQL Database and Key Vault through Private Endpoints.
 - **diag-subnet:** Hosts a Linux VM for network traffic analysis and troubleshooting.
 
-This architecture is adapted from Microsoft's [Baseline web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
+> This architecture is adapted from Microsoft's [Baseline web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) [8].
+> For more details about how subnets segmentation, check [Healthcare Web Networking](./docs/healthcare-web-networking.md) 
+
 
 ---
 
@@ -68,7 +70,7 @@ Perform a test appointment booking and analyse the protocols and communications 
 
 ### 3.2. Fault Injection & Troubleshooting
 
-Inject controlled faults using Chaosd and Chaos Toolkit and load tests with K6. Investigate alerts, identify root causes, apply corrective actions and measure diagnosis and recovery times.
+Inject controlled faults using Chaosd, Chaos Toolkit and load tests with K6. Investigate alerts, identify root causes, apply corrective actions and measure diagnosis and recovery times.
 
 
 ### 3.3. Governance Testing & Data protection
@@ -94,13 +96,21 @@ Apply additional security and governance controls and repeat selected fault inje
 
 ### Deployment
 
+From root directory of project execute: 
+
+```bash
+python3 infrastructure/scripts/deploy.py
 ```
-python deploy.py
+If there are not errors. Deploy the infrastructure.
+
+```bash
+python3 infrastructure/scripts/deploy.py --execute
 ```
+
 ### Destroy infrastructure
 
-```
-python destroy.py
+```bash
+python3 infrastructure/scripts/destroy.py
 ```
 
 
@@ -129,25 +139,28 @@ https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
 - [8] Microsoft. Baseline highly available zone-redundant web application. Architecture Center<br>
 https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
 
-- [9] Microsoft. Configuración de una aplicación de App Service Microsoft Learn<br>
+- [9] Microsoft. Azure virtual networks and subnets. Azure Networking documentation.<br>
+https://learn.microsoft.com/en-us/azure/networking/design-guide/vnets-subnets
+
+- [10] Microsoft. Configuración de una aplicación de App Service Microsoft Learn<br>
 https://learn.microsoft.com/en-us/azure/app-service/configure-common
 
-- [10] Microsoft. Secure your Azure App Service deployment Microsoft Learn<br>
+- [11] Microsoft. Secure your Azure App Service deployment Microsoft Learn<br>
 https://learn.microsoft.com/en-us/azure/app-service/overview-security
 
-- [11] GitHub. azure-quickstart-templates<br>
+- [12] GitHub. azure-quickstart-templates<br>
 https://github.com/Azure/azure-quickstart-templates
 
-- [12] Microsoft. Bicep documentation.<br>
+- [13] Microsoft. Bicep documentation.<br>
 https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install
 
-- [13] Microsoft. What is Azure Application Gateway integration with Azure App Service?<br>
+- [14] Microsoft. What is Azure Application Gateway integration with Azure App Service?<br>
 https://learn.microsoft.com/en-us/azure/app-service/overview-app-gateway-integration
 
-- [14] Microsoft. Delete Azure resources at scale using a script. Azure CLI<br>
+- [15] Microsoft. Delete Azure resources at scale using a script. Azure CLI<br>
 https://learn.microsoft.com/en-us/cli/azure/get-started-tutorial-4-delete-resources?view=azure-cli-latest&tabs=bash
 
-- [15] venv — Creation of virtual environments:<br>
+- [16] venv — Creation of virtual environments:<br>
 https://docs.python.org/3/library/venv.html
 
 

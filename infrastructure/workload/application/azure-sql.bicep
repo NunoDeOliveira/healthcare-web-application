@@ -1,5 +1,5 @@
 @description('SQL logical server name')
-param servers_sql_medicore_name string = 'sql-medicore'
+param servers_sql_medicore_name string = 'sql-medicore-bf4d3048'
 
 @description('SQL database name')
 param databaseName string = 'sqldb-medicore'
@@ -41,7 +41,7 @@ resource servers_sql_medicore_name_resource 'Microsoft.Sql/servers@2023-08-01' =
 
     // Public endpoint remains enabled temporarily.
     // No broad firewall rule is created.
-    publicNetworkAccess: 'Enabled'
+    publicNetworkAccess: 'Disabled'
     restrictOutboundNetworkAccess: 'Disabled'
   }
 }

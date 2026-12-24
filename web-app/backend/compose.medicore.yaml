@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.medicore
+    image: medicore-api:local
+    container_name: medicore-backend
+    restart: unless-stopped
+    environment:
+      AZURE_SQL_SERVER: sql-medicore-bf4d3048.database.windows.net
+      AZURE_SQL_DATABASE: sqldb-medicore
+      NO_PROXY: 169.254.169.254,localhost,127.0.0.1
+      no_proxy: 169.254.169.254,localhost,127.0.0.1
+    ports:
+      - "10.0.1.84:80:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
